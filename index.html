@@ -1,125 +1,598 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Effective Engineering Group</title>
-<meta name="description" content="BIM, AutoCAD and Revit training, books and learning resources from Effective Engineering Group.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#10263c; --blue:#1d5fa6; --line:#c9d6e4; --paper:#f5f8fc; --white:#ffffff; --amber:#e8a317;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"IBM Plex Sans","Noto Sans Myanmar",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-header{background:var(--white);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.15rem;text-decoration:none}
-nav{display:flex;gap:22px;font-size:.95rem}
-nav a{text-decoration:none;color:#3a5470}
-nav a:hover{color:var(--blue)}
+<title>Effective Engineering Group</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#071e3d;
+    --secondary:#1f4287;
+    --accent:#d4af37;
+    --light:#f8f9fc;
+    --dark:#0f172a;
+    --text:#374151;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7fb;
+    color:var(--text);
+    line-height:1.8;
+}
+
+/* NAVIGATION */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+
+    backdrop-filter:blur(20px);
+    background:rgba(7,30,61,.92);
+}
+
+.nav-container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 0;
+}
+
+.logo{
+    color:white;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+/* HERO */
 
 .hero{
-  background-color:var(--ink);color:var(--white);
-  background-image:
-    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
-  background-size:32px 32px;
-  padding:96px 0 88px;
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+    rgba(7,30,61,.85),
+    rgba(7,30,61,.85)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
 }
-.hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;max-width:14ch}
-.hero p{margin-top:20px;max-width:56ch;font-size:1.1rem;color:#d4e0ee}
-.hero .mm{margin-top:10px;font-size:1rem;color:#aebfd2}
-.btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none}
-.btn.main{background:var(--amber);color:var(--ink)}
-.btn.alt{border:1px solid #6f8aa8;color:var(--white)}
-.btn:hover{filter:brightness(1.08)}
 
-section{padding:72px 0}
-h2{font-family:Fraunces,serif;font-size:1.9rem;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.item{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--blue);padding:22px 22px 24px}
-.item h3{font-size:1.1rem;margin-bottom:8px}
-.item p{color:#46607a;font-size:.97rem}
+.hero-content{
+    width:90%;
+    max-width:900px;
+}
 
-.about{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.about p{max-width:68ch;margin-bottom:14px;color:#30495f}
+.hero h1{
+    font-size:4rem;
+    line-height:1.2;
+    margin-bottom:20px;
+}
 
-.contact p{margin-bottom:10px}
-.contact a{color:var(--blue);font-weight:600}
+.hero p{
+    font-size:1.2rem;
+    opacity:.9;
+    margin-bottom:12px;
+}
 
-footer{background:var(--ink);color:#aebfd2;padding:28px 0;font-size:.9rem}
-@media (max-width:560px){nav{gap:14px;font-size:.88rem}.hero{padding:64px 0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero-buttons{
+    margin-top:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 34px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    margin:10px;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--accent);
+    color:white;
+}
+
+.btn-outline{
+    border:2px solid white;
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SECTION */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    font-size:2.5rem;
+    color:var(--primary);
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.section-subtitle{
+    text-align:center;
+    max-width:800px;
+    margin:auto auto 50px;
+}
+
+/* ABOUT */
+
+.about{
+    background:white;
+}
+
+.about-card{
+    max-width:1100px;
+    margin:auto;
+
+    background:white;
+    padding:50px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 15px 50px rgba(0,0,0,.08);
+}
+
+.about-card p{
+    margin-bottom:20px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.stat{
+    background:#f8fafc;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+}
+
+.stat h3{
+    color:var(--secondary);
+    font-size:2rem;
+}
+
+/* SERVICES */
+
+.services{
+    background:#f7f9fc;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    transition:.3s;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+/* PROJECTS */
+
+.projects{
+    background:white;
+}
+
+/* BOOKS */
+
+.books{
+    background:#f7f9fc;
+}
+
+.book-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.book-category{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+}
+
+.book-category h3{
+    color:var(--secondary);
+    margin-bottom:15px;
+}
+
+/* CTA */
+
+.cta{
+    background:
+    linear-gradient(135deg,
+    #071e3d,
+    #1f4287);
+
+    color:white;
+    text-align:center;
+}
+
+.cta h2{
+    font-size:2.8rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:800px;
+    margin:auto;
+}
+
+/* FOOTER */
+
+footer{
+    background:#06162d;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer a{
+    color:#d4af37;
+    text-decoration:none;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+nav ul{
+    display:none;
+}
+
+.section-title{
+    font-size:2rem;
+}
+
+.about-card{
+    padding:30px;
+}
+
+}
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top">Effective Engineering Group</a>
-    <nav aria-label="Main">
-      <a href="#learn">Learn</a>
-      <a href="books.html">eBooks</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<nav>
+<div class="nav-container">
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <h1>Learn BIM and CAD the practical way.</h1>
-      <p>Courses, books and step-by-step guides for engineers, modellers and drafters.</p>
-      <p class="mm">BIM၊ AutoCAD၊ Revit တို့ကို လက်တွေ့အသုံးချနိုင်အောင် သင်ကြားပေးပါတယ်။</p>
-      <div class="btns">
-        <a class="btn main" href="#learn">See what we teach</a>
-        <a class="btn alt" href="#contact">Get in touch</a>
-      </div>
-    </div>
-  </div>
+<div class="logo">
+Effective Engineering Group
+</div>
 
-  <section id="learn">
-    <div class="wrap">
-      <h2>What we teach</h2>
-      <div class="grid">
-        <div class="item"><h3>BIM</h3><p>Modelling workflow, standards and common problems with practical fixes.</p></div>
-        <div class="item"><h3>AutoCAD</h3><p>From drawing basics to power-user tools such as Express Tools.</p></div>
-        <div class="item"><h3>Revit</h3><p>Building models, families, sheets and documentation.</p></div>
-        <div class="item"><h3>Navisworks</h3><p>Model review, coordination and clash detection.</p></div>
-      </div>
-    </div>
-  </section>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#books">Books</a></li>
+</ul>
 
-  <section id="about" class="about">
-    <div class="wrap">
-      <h2>About us</h2>
-      <p>Effective Engineering Group is a training school and publisher of engineering books and learning materials in Myanmar language.</p>
-      <p>Our lessons are written for people who work on real projects, so every topic is explained with examples you can follow on your own computer.</p>
-    </div>
-  </section>
+</div>
+</nav>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p>Join our Telegram channel for new lessons and announcements:
-        <a href="https://t.me/YOUR_CHANNEL">t.me/YOUR_CHANNEL</a></p>
-      <p>Email: <a href="mailto:info@effectivegroup.org">info@effectivegroup.org</a></p>
-    </div>
-  </section>
-</main>
+<section class="hero">
+<div class="hero-content">
+
+<h1>Effective Engineering Group</h1>
+
+<p>
+Engineering Excellence Since 2012
+</p>
+
+<p>
+Architecture • BIM • CAD • MEP • AI • Technical Publishing
+</p>
+
+<div class="hero-buttons">
+<a href="#about" class="btn btn-primary">
+Explore Our Story
+</a>
+
+<a href="https://www.effectivegroup.org"
+class="btn btn-outline">
+Visit Website
+</a>
+</div>
+
+</div>
+</section>
+
+<section id="about" class="about">
+
+<h2 class="section-title">
+About Effective Engineering Group
+</h2>
+
+<div class="about-card">
+
+<p>
+Effective Engineering Group ဟာ Effective Engineering Training Center မှ ပေါက်ဖွားလာသော Engineering Professional Group တစ်ခုဖြစ်ပြီး ၂၀၁၂ ခုနှစ်တွင် စတင်တည်ထောင်ခဲ့ပါသည်။
+</p>
+
+<p>
+AEC (Architecture, Engineering & Construction) Industry အတွက် Design, Drafting နှင့် Modelling Services များကို လက်တွေ့လုပ်ငန်းခွင်အတွေ့အကြုံများဖြင့် ဖြည့်ဆည်းပေးရန် ရည်ရွယ်၍ တည်ထောင်ခဲ့ခြင်းဖြစ်ပါသည်။
+</p>
+
+<p>
+High-Rise Buildings, Shopping Centers, Interior Design Projects, Oil & Gas Process Piping Works, Warehouse Facilities, Steel Structure Buildings, Home & Hotel Design Visualization Projects များအပါအဝင် Project အမျိုးမျိုးကို တာဝန်ယူဆောင်ရွက်ပေးခဲ့ပါသည်။
+</p>
+
+<p>
+Project Services များအပြင် Technical Book Publishing လုပ်ငန်းများကိုလည်း ဆောင်ရွက်လျက်ရှိပြီး IT, BIM, CAD, AI နှင့် Engineering ဆိုင်ရာ စာပေများကို ထုတ်ဝေလျက်ရှိပါသည်။
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<h3>2012</h3>
+<p>Founded</p>
+</div>
+
+<div class="stat">
+<h3>AEC</h3>
+<p>Project Services</p>
+</div>
+
+<div class="stat">
+<h3>BIM</h3>
+<p>Engineering Solutions</p>
+</div>
+
+<div class="stat">
+<h3>AI</h3>
+<p>Technical Publishing</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="services" class="services">
+
+<h2 class="section-title">
+Our Services
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Architecture Design</h3>
+<p>
+Building design development and drafting solutions.
+</p>
+</div>
+
+<div class="card">
+<h3>BIM Modelling</h3>
+<p>
+Revit-based BIM workflow implementation and modelling.
+</p>
+</div>
+
+<div class="card">
+<h3>MEP Engineering</h3>
+<p>
+Mechanical, Electrical & Plumbing documentation.
+</p>
+</div>
+
+<div class="card">
+<h3>Oil & Gas Piping</h3>
+<p>
+Process piping modelling and engineering support.
+</p>
+</div>
+
+<div class="card">
+<h3>Steel Structures</h3>
+<p>
+Structural detailing and fabrication documentation.
+</p>
+</div>
+
+<div class="card">
+<h3>Visualization</h3>
+<p>
+Architectural rendering and presentation visualization.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects" class="projects">
+
+<h2 class="section-title">
+Project Experience
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>High Rise Buildings</h3>
+</div>
+
+<div class="card">
+<h3>Shopping Centers</h3>
+</div>
+
+<div class="card">
+<h3>Interior Design</h3>
+</div>
+
+<div class="card">
+<h3>Oil & Gas Facilities</h3>
+</div>
+
+<div class="card">
+<h3>Warehouse Projects</h3>
+</div>
+
+<div class="card">
+<h3>Hotel & Residential Design</h3>
+</div>
+
+</div>
+
+</section>
+
+<section id="books" class="books">
+
+<h2 class="section-title">
+Other Books by Author
+</h2>
+
+<div class="book-list">
+
+<div class="book-category">
+<h3>CAD USER REFERENCES GUIDE</h3>
+<ul>
+<li>AutoCAD Power User Guide</li>
+<li>CAD Manager Handbook</li>
+<li>AutoCAD Express Tools User Reference Guide</li>
+<li>YQArch AutoCAD Plugin User Reference Guide</li>
+<li>Building A Four-Storey Building Using YQArch</li>
+</ul>
+</div>
+
+<div class="book-category">
+<h3>BIM SERIES</h3>
+<ul>
+<li>BIM Modelling Handbook</li>
+<li>What and Why BIM?</li>
+<li>Revit Power User Guide</li>
+<li>Revit MEP User Reference Guide</li>
+<li>Navisworks for BIM Complete Use Guide</li>
+<li>Tekla Structures Getting Started Guide</li>
+</ul>
+</div>
+
+<div class="book-category">
+<h3>MULTI-AI PRACTITIONER</h3>
+<ul>
+<li>Co-Working With AI</li>
+<li>Multi-AI Edge</li>
+<li>M&E Engineering Practical Guide Book</li>
+<li>Process Piping Engineer Practical Guide Book</li>
+</ul>
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<h2>
+Engineering • BIM • Publishing
+</h2>
+
+<p>
+Delivering engineering solutions, BIM services and technical knowledge sharing since 2012.
+</p>
+
+<br><br>
+
+<a href="https://www.effectivegroup.org"
+class="btn btn-primary">
+Explore Projects
+</a>
+
+</section>
 
 <footer>
-  <div class="wrap">&copy; 2026 Effective Engineering Group. All rights reserved.</div>
+
+<h3>Effective Engineering Group</h3>
+
+<p>
+Engineering Excellence Since 2012
+</p>
+
+<p>
+<a href="https://www.effectivegroup.org">
+www.effectivegroup.org
+</a>
+</p>
+
+<p style="margin-top:15px;">
+© 2026 Effective Engineering Group. All Rights Reserved.
+</p>
+
 </footer>
 
 </body>
