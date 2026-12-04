@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eBooks | Effective Engineering Group</title>
+<meta name="description" content="BIM, AutoCAD, Revit and Navisworks eBooks by Aung Myat Kyaw, Effective Engineering Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10263c;--blue:#1d5fa6;--line:#c9d6e4;--paper:#f5f8fc;--white:#fff;--amber:#e8a317}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans","Noto Sans Myanmar",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+header{background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.15rem;text-decoration:none}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;color:#3a5470}
+nav a:hover,nav a[aria-current]{color:var(--blue)}
+nav a[aria-current]{font-weight:600}
+
+.intro{background-color:var(--ink);color:var(--white);padding:64px 0 56px;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:32px 32px}
+.intro h1{font-family:Fraunces,serif;font-size:clamp(2rem,5vw,3rem);line-height:1.15}
+.intro p{margin-top:14px;max-width:58ch;color:#d4e0ee}
+.intro .mm{margin-top:8px;color:#aebfd2}
+
+.shelf{padding:56px 0 72px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.book{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:var(--white);
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:24px 24px}
+.cover b{font-family:Fraunces,serif;font-size:1.3rem;line-height:1.2}
+.cover span{margin-top:6px;font-size:.85rem;opacity:.85}
+.c1{background-color:#10263c}.c2{background-color:#1d5fa6}.c3{background-color:#1f6b52}
+.c4{background-color:#6a3a1f}.c5{background-color:#4a2a6b}.c6{background-color:#9b2f3a}
+.c7{background-color:#2f4f5f}.c8{background-color:#3f4a1f}
+.body{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.body p{color:#46607a;font-size:.96rem}
+.buy{margin-top:auto;display:inline-block;align-self:flex-start;padding:10px 18px;border-radius:6px;background:var(--amber);color:var(--ink);font-weight:600;text-decoration:none}
+.buy:hover{filter:brightness(1.08)}
+
+.how{background:var(--white);border-top:1px solid var(--line);padding:48px 0}
+.how h2{font-family:Fraunces,serif;font-size:1.6rem;margin-bottom:14px}
+.how p{max-width:66ch;color:#30495f;margin-bottom:10px}
+.how a{color:var(--blue);font-weight:600}
+
+footer{background:var(--ink);color:#aebfd2;padding:28px 0;font-size:.9rem}
+@media (max-width:560px){nav{gap:14px;font-size:.88rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Effective Engineering Group</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="books.html" aria-current="page">eBooks</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="wrap">
+      <h1>eBooks</h1>
+      <p>Practical guides on BIM, AutoCAD, Revit and Navisworks, written by Aung Myat Kyaw.</p>
+      <p class="mm">အင်ဂျင်နီယာလုပ်ငန်းခွင်အတွက် လက်တွေ့အသုံးချနိုင်တဲ့ စာအုပ်များ။</p>
+    </div>
+  </div>
+
+  <section class="shelf" aria-label="Book list">
+    <div class="wrap">
+      <div class="books">
+
+        <article class="book">
+          <div class="cover c1"><b>100 BIM Problems: How to Solve Them</b><span>BIM</span></div>
+          <div class="body">
+            <p>One hundred common BIM problems, each explained with its cause and a clear way to fix it.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c2"><b>BIM Modeller Handbook</b><span>BIM</span></div>
+          <div class="body">
+            <p>A complete handbook for BIM modellers, covering the knowledge and habits needed on real projects.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c3"><b>Revit Power User Guide</b><span>Revit</span></div>
+          <div class="body">
+            <p>Move beyond the basics in Revit with a structured guide in five parts, from fundamentals to advanced workflows.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c4"><b>AutoCAD Power User Guide</b><span>AutoCAD</span></div>
+          <div class="body">
+            <p>Understand AutoCAD objects, layers and the tools that make drafting faster and cleaner.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c5"><b>AutoCAD Express Tools Reference Guide</b><span>AutoCAD</span></div>
+          <div class="body">
+            <p>A ten-chapter reference to Express Tools, with each command explained for everyday drawing work.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c6"><b>Navisworks User Guide</b><span>Navisworks</span></div>
+          <div class="body">
+            <p>Ten chapters on model review and coordination, starting from the very first step.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c7"><b>Drawing a Four-Storey Building Using YQArch Plugin</b><span>AutoCAD plugin</span></div>
+          <div class="body">
+            <p>Follow one project from start to finish and draw a complete four-storey building with the YQArch plugin.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c8"><b>The Multi-AI Edge</b><span>Multi-AI Practitioner Series, Volume 2</span></div>
+          <div class="body">
+            <p>A practitioner's guide to working with several AI tools together to get better results.</p>
+            <a class="buy" href="https://t.me/YOUR_CHANNEL">Get this book</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How to buy</h2>
+      <p>Tap <b>Get this book</b> to message us on Telegram. We will confirm the price and payment method, then send your eBook.</p>
+      <p>Questions? Email <a href="mailto:info@effectivegroup.org">info@effectivegroup.org</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Effective Engineering Group. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
