@@ -20,12 +20,12 @@ type Inquiry = {
   message: string;
 };
 const blank: Inquiry = {
-  name: "",
-  email: "",
-  company: "",
-  service: "",
-  budget: "",
-  message: "",
+  name: "Aung Myat Kyaw",
+  email: "aung.myatkyaw@effectivegroup.org",
+  company: "Effective Engineering Group",
+  service: "Commercial project",
+  budget: "Exploring an idea",
+  message: "We will build your future with all affords",
 };
 
 function downloadBrief(values: Inquiry) {
@@ -119,7 +119,12 @@ export default function Contact() {
             <span className="status-dot" />
             <div>
               <strong>A conversation is the first step.</strong>
-              <p>Company contact details will appear here when provided.</p>
+              <p>
+                Effective Engineering Group · {" "}
+                <a href="mailto:aung.myatkyaw@effectivegroup.org">
+                  aung.myatkyaw@effectivegroup.org
+                </a>
+              </p>
             </div>
           </div>
         </aside>
