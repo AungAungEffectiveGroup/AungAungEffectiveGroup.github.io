@@ -1,0 +1,83 @@
+import React from "react";
+import { renderToString } from "react-dom/server";
+import { Router } from "wouter";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import App from "../client/src/App";
+
+const pages = [
+  {
+    route: "/",
+    title: "Effective Engineering Group — Engineering Excellence",
+    description:
+      "Engineering excellence since 2012. Explore an integrated approach to structural, civil, MEP engineering and project consultancy.",
+  },
+  {
+    route: "/services",
+    title: "Engineering Services — Effective Engineering Group",
+    description:
+      "Explore structural, civil, MEP engineering and project consultancy capabilities through a coordinated approach to the built environment.",
+  },
+  {
+    route: "/projects",
+    title: "Project Showcase — Effective Engineering Group",
+    description:
+      "Explore architectural references for commercial, infrastructure, industrial and residential engineering. Discover what integrated design can make possible.",
+  },
+  {
+    route: "/books",
+    title: "Books & Resources — Effective Engineering Group",
+    description:
+      "Explore free sample engineering resources: project briefing, structural design foundations, and coordination of building systems.",
+  },
+  {
+    route: "/contact",
+    title: "Start a Conversation — Effective Engineering Group",
+    description:
+      "Prepare a clear engineering project inquiry. Outline your goals, requirements, and the expertise you need for your next project.",
+  },
+];
+
+function escape(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+const output = path.resolve("dist/public");
+const template = await readFile(path.join(output, "index.html"), "utf8");
+for (const page of pages) {
+  const body = renderToString(
+    <Router ssrPath={page.route}>
+      <App />
+    </Router>
+  );
+  let html = template
+    .replace(/<title>.*?<\/title>/s, `<title>${escape(page.title)}</title>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  for (const [key, value] of [
+    ["description", page.description],
+    ["og:title", page.title],
+    ["og:description", page.description],
+    ["twitter:title", page.title],
+    ["twitter:description", page.description],
+  ]) {
+    const attr = key.startsWith("og:") ? "property" : "name";
+    html = html.replace(
+      new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*/?>`),
+      `<meta ${attr}="${key}" content="${escape(value)}" />`
+    );
+  }
+  if (page.route === "/") {
+    await writeFile(path.join(output, "index.html"), html);
+  } else {
+    const dir = path.join(output, page.route.slice(1));
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, "index.html"), html);
+    await writeFile(path.join(output, page.route.slice(1) + ".html"), html);
+  }
+  console.log(
+    `Prerendered ${page.route}: ${body.length} characters of page content`
+  );
+}

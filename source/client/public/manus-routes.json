@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/services", "title": "Services" },
+    { "path": "/projects", "title": "Projects" },
+    { "path": "/books", "title": "Books" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/index.html", "title": "Home" },
+    { "path": "/services.html", "title": "Services" },
+    { "path": "/projects.html", "title": "Projects" },
+    { "path": "/books.html", "title": "Books" },
+    { "path": "/contact.html", "title": "Contact" }
+  ]
+}

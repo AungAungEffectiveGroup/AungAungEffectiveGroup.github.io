@@ -1,56 +1,57 @@
 # Effective Engineering Group
 
-Official website of Effective Engineering Group: BIM, AutoCAD, Revit and Navisworks training, plus eBooks by Aung Myat Kyaw.
+Premium charcoal-and-copper website for Effective Engineering Group, with dark mode by default and an optional light theme. The original tagline, “Engineering Excellence Since 2012,” is preserved.
 
-**Live site:** https://effectivegroup.org
+**Live site:** https://effectivegroup.org/
 
-## About
+GitHub Pages serves the compiled static site from the `main` branch, repository root. `CNAME` preserves the custom domain; `.nojekyll` allows the compiled assets to be served without Jekyll processing. Domain, DNS, email records, and Pages hosting settings have not been changed.
 
-This repository holds the source of the website. It is a static site (plain HTML and CSS) hosted free on GitHub Pages, so there is no build step and no server to maintain.
+## Pages and content
 
-## Pages
+The website includes Home, Services, Projects, Books, and Contact. Clean page URLs and the original `.html` URLs are supported. Service sections expand, project examples can be filtered and opened for details, and the Books page contains three original downloadable sample resources.
 
-| File | Page |
-|---|---|
-| `index.html` | Home page: what we teach, about us, contact |
-| `books.html` | eBooks catalogue |
-| `CNAME` | Tells GitHub Pages to serve the site at `effectivegroup.org` |
+The uploaded starter archive did not include detailed company services, verified projects, book catalogues, or contact information. The new site therefore labels its capabilities as proposed, its project showcase as illustrative, and its resources as original samples. These replace the previous website content as explicitly approved. The Contact form creates a local downloadable inquiry brief; it does not send messages.
 
-## Project structure
+## Repository layout
 
+The root contains the built, ready-to-serve website: `index.html`, page directories and `.html` aliases, `assets/`, `images/`, and `resources/`. Editable React/TypeScript source lives in `source/`. Production pages include initial HTML text and route-specific metadata.
+
+## Edit and rebuild
+
+Use Node.js 22.12 or newer and pnpm 10.18.0.
+
+```sh
+cd source
+npx --yes pnpm@10.18.0 install --frozen-lockfile
+npx --yes pnpm@10.18.0 check
+npx --yes pnpm@10.18.0 build:static
+cp -a dist/public/. ../
+cd ..
+git add .
+git commit -m "Update website"
+git push origin main
 ```
-.
-├── index.html
-├── books.html
-├── CNAME
-└── README.md
-```
 
-## How to update the site
+Run these commands in this repository's working copy. The copy command preserves the root `CNAME`, `source/`, and Git history. GitHub Pages rebuilds automatically after `main` is updated. No GitHub Actions workflow, hosting source, or DNS changes are required.
 
-1. Open the file you want to change in this repository.
-2. Click the pencil icon (**Edit this file**), make your change, and click **Commit changes**.
-3. Wait one to three minutes. GitHub Pages rebuilds the site automatically.
+Page components are in `source/client/src/pages/`, the visual system is in `source/client/src/index.css`, and editable text and showcase data are in `source/client/src/data/content.ts`. Sample downloads live in `source/client/public/resources/`. Photography provenance and content boundaries are documented in `source/CONTENT_NOTES.md`. Manus-only runtime configuration and debug exports are omitted from the standalone GitHub Pages build.
 
-To add a new page, create a new `.html` file (for example `courses.html`) and link to it from the menu in `index.html` and `books.html`.
+## Existing company contact information
 
-### Add a new eBook
+The previous repository README supplied these contacts, retained here for reference:
 
-In `books.html`, copy one `<article class="book">...</article>` block, then change the title, the short description, the cover colour class (`c1` to `c8`), and the link on the button.
+Email: aung.myatkyaw@effectivegroup.org
 
-## Hosting setup
+Telegram: https://t.me/uaungmyatkyaw
 
-- **Hosting:** GitHub Pages, deployed from the `main` branch, `/ (root)` folder.
-- **Domain:** `effectivegroup.org`, with DNS managed in Cloudflare.
-- **DNS records:** four `A` records pointing to GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and a `CNAME` for `www` pointing to `aungaungeffectivegroup.github.io`. Proxy status is set to **DNS only**.
-- **Email:** Zoho Mail, using the existing `MX` and `TXT` records. Do not delete these.
-- **HTTPS:** enabled under **Settings → Pages → Enforce HTTPS**.
+These have not yet been wired into the new website's inquiry form. Existing Zoho Mail MX/TXT records are unchanged.
 
-## Contact
+## Manus project relationship
 
-- Email: aung.myatkyaw@effectivegroup.org
-- Telegram: https://t.me/uaungmyatkyaw
+This repository received a direct GitHub update after explicit destination and replacement confirmation. The Webdev project remains in its Manus-managed repository. There is no automatic two-way repository sync; future updates must be copied and committed intentionally.
+
+GitHub commit history is preserved. No force-push was used, and the repository was not deleted or recreated.
 
 ## Copyright
 
-&copy; 2026 Effective Engineering Group. All rights reserved. The book titles, descriptions and other content on this site may not be copied or redistributed without permission.
+© 2026 Effective Engineering Group. All rights reserved. Original company content remains subject to its owner's permissions. Sample resources include their own general-information notices; reference photography is covered by the source licenses noted in `source/CONTENT_NOTES.md`.
