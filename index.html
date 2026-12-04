@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective Engineering Group</title>
+<meta name="description" content="BIM, AutoCAD and Revit training, books and learning resources from Effective Engineering Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10263c; --blue:#1d5fa6; --line:#c9d6e4; --paper:#f5f8fc; --white:#ffffff; --amber:#e8a317;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans","Noto Sans Myanmar",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+header{background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.15rem;text-decoration:none}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;color:#3a5470}
+nav a:hover{color:var(--blue)}
+
+.hero{
+  background-color:var(--ink);color:var(--white);
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  padding:96px 0 88px;
+}
+.hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;max-width:14ch}
+.hero p{margin-top:20px;max-width:56ch;font-size:1.1rem;color:#d4e0ee}
+.hero .mm{margin-top:10px;font-size:1rem;color:#aebfd2}
+.btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none}
+.btn.main{background:var(--amber);color:var(--ink)}
+.btn.alt{border:1px solid #6f8aa8;color:var(--white)}
+.btn:hover{filter:brightness(1.08)}
+
+section{padding:72px 0}
+h2{font-family:Fraunces,serif;font-size:1.9rem;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.item{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--blue);padding:22px 22px 24px}
+.item h3{font-size:1.1rem;margin-bottom:8px}
+.item p{color:#46607a;font-size:.97rem}
+
+.about{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about p{max-width:68ch;margin-bottom:14px;color:#30495f}
+
+.contact p{margin-bottom:10px}
+.contact a{color:var(--blue);font-weight:600}
+
+footer{background:var(--ink);color:#aebfd2;padding:28px 0;font-size:.9rem}
+@media (max-width:560px){nav{gap:14px;font-size:.88rem}.hero{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Effective Engineering Group</a>
+    <nav aria-label="Main">
+      <a href="#learn">Learn</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Learn BIM and CAD the practical way.</h1>
+      <p>Courses, books and step-by-step guides for engineers, modellers and drafters.</p>
+      <p class="mm">BIM၊ AutoCAD၊ Revit တို့ကို လက်တွေ့အသုံးချနိုင်အောင် သင်ကြားပေးပါတယ်။</p>
+      <div class="btns">
+        <a class="btn main" href="#learn">See what we teach</a>
+        <a class="btn alt" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div class="wrap">
+      <h2>What we teach</h2>
+      <div class="grid">
+        <div class="item"><h3>BIM</h3><p>Modelling workflow, standards and common problems with practical fixes.</p></div>
+        <div class="item"><h3>AutoCAD</h3><p>From drawing basics to power-user tools such as Express Tools.</p></div>
+        <div class="item"><h3>Revit</h3><p>Building models, families, sheets and documentation.</p></div>
+        <div class="item"><h3>Navisworks</h3><p>Model review, coordination and clash detection.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2>About us</h2>
+      <p>Effective Engineering Group is a training school and publisher of engineering books and learning materials in Myanmar language.</p>
+      <p>Our lessons are written for people who work on real projects, so every topic is explained with examples you can follow on your own computer.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Join our Telegram channel for new lessons and announcements:
+        <a href="https://t.me/YOUR_CHANNEL">t.me/YOUR_CHANNEL</a></p>
+      <p>Email: <a href="mailto:info@effectivegroup.org">info@effectivegroup.org</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Effective Engineering Group. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
