@@ -48,8 +48,8 @@ In `books.html`, copy one `<article class="book">...</article>` block, then chan
 
 ## Contact
 
-- Email: info@effectivegroup.org
-- Telegram: https://t.me/YOUR_CHANNEL
+- Email: aung.myatkyaw@effectivegroup.org
+- Telegram: https://t.me/uaungmyatkyaw
 
 ## Copyright
 
