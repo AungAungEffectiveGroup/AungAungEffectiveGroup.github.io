@@ -261,7 +261,46 @@ export const ebookCatalog: {
       "Appendices — checklists, glossary and command quick reference",
     ],
   },
-  { number: "03", title: "AutoCAD Power Users Guide", status: "coming-soon" },
+  {
+    number: "03",
+    title: "Mastering AutoCAD Power User Guide — Volume 1",
+    status: "free",
+    cover: "/books/autocad-power-user-guide-volume-1-cover.png",
+    file: "/books/03-autocad-power-user-guide-volume-1.pdf",
+    description:
+      "A practical, workflow-oriented guide to AutoCAD Objects, Properties and Layers for experienced Modellers and Drafters progressing toward Power User level.",
+    about:
+      "This is not a beginner guide. It is written for AutoCAD users with hands-on experience who want to progress toward Power User level by connecting Objects, Information, Standards, Workflow, Output and Quality Control. English AutoCAD technical terms are preserved with Myanmar explanations, and Volume 1 can be studied on its own or as part of the complete Mastering AutoCAD Power User Guide set.",
+    chapters: [
+      "Chapter 01 — Understanding AutoCAD Objects",
+      "Chapter 02 — Layers",
+      "Chapter 03 — Object Selection, Filtering & Management",
+    ],
+  },
+  {
+    number: "03.2",
+    title: "Mastering AutoCAD Power User Guide — Volume 2: Text, Blocks & Dimensions",
+    status: "paid",
+    description: "Paid volume — Chapters 04–06: Text, Blocks & Dimensions.",
+  },
+  {
+    number: "03.3",
+    title: "Mastering AutoCAD Power User Guide — Volume 3: Xrefs, Fields & Dynamic Information",
+    status: "paid",
+    description: "Paid volume — Chapters 07–08: Xrefs, Fields & Dynamic Information.",
+  },
+  {
+    number: "03.4",
+    title: "Mastering AutoCAD Power User Guide — Volume 4: Professional CAD Standards & Automation",
+    status: "paid",
+    description: "Paid volume — Chapters 09–11: Professional CAD Standards & Automation.",
+  },
+  {
+    number: "03.5",
+    title: "Mastering AutoCAD Power User Guide — Volume 5: Plot, Publish, Troubleshooting & Quality Control",
+    status: "paid",
+    description: "Paid volume — Chapters 12–13: Plot, Publish, Troubleshooting & Quality Control.",
+  },
   { number: "05", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
   { number: "06", title: "Navisworks Manage User Reference Guide", status: "coming-soon" },
   { number: "07", title: "YQArch AutoCAD Plugin User Reference Guide", status: "coming-soon" },

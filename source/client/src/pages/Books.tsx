@@ -15,6 +15,7 @@ export default function Books() {
   const [selected, setSelected] = useState<(typeof books)[number] | null>(null);
   const featuredBook = ebookCatalog[0];
   const paidBook = ebookCatalog[1];
+  const powerUserBook = ebookCatalog[2];
 
   return (
     <>
@@ -89,11 +90,54 @@ export default function Books() {
         </article>
       </section>
 
+      <section className="shell paid-book-detail power-user-book-detail">
+        <div className="paid-book-cover-wrap">
+          <img src={powerUserBook.cover} alt={`${powerUserBook.title} cover`} />
+        </div>
+        <div className="paid-book-copy">
+          <div className="library-label">
+            <BookOpen size={19} />
+            <span>BOOK 03 / VOLUME 1 / FREE PDF</span>
+            <span className="library-free">A4 PORTRAIT EDITION</span>
+          </div>
+          <h2>{powerUserBook.title}</h2>
+          <p className="ebook-lede">{powerUserBook.description}</p>
+          <div className="paid-book-actions">
+            <a href={powerUserBook.file} download className="button button-copper">
+              Download free Volume 1 <Download size={17} />
+            </a>
+          </div>
+          <p className="ebook-note">Volume 1 is free. Volumes 2–5 are planned as paid editions.</p>
+        </div>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">ABOUT THIS BOOK</span>
+          <p>{powerUserBook.about}</p>
+        </article>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">VOLUME SET STRUCTURE</span>
+          <ol className="ebook-toc-list">
+            <li><span>01</span>Volume 1 — Chapters 01–03: AutoCAD Objects, Properties &amp; Layers</li>
+            <li><span>02</span>Volume 2 — Chapters 04–06: Text, Blocks &amp; Dimensions</li>
+            <li><span>03</span>Volume 3 — Chapters 07–08: Xrefs, Fields &amp; Dynamic Information</li>
+            <li><span>04</span>Volume 4 — Chapters 09–11: Professional CAD Standards &amp; Automation</li>
+            <li><span>05</span>Volume 5 — Chapters 12–13: Plot, Publish, Troubleshooting &amp; Quality Control</li>
+          </ol>
+        </article>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">TABLE OF CONTENTS / VOLUME 1</span>
+          <ol className="ebook-toc-list">
+            {powerUserBook.chapters?.map((chapter, index) => (
+              <li key={chapter}><span>{String(index + 1).padStart(2, "0")}</span>{chapter}</li>
+            ))}
+          </ol>
+        </article>
+      </section>
+
       <section className="shell catalogue-section">
         <div className="library-label">
           <BookOpen size={19} />
           <span>COMPLETE EBOOK CATALOGUE</span>
-          <span className="library-free">14 TITLES</span>
+          <span className="library-free">{ebookCatalog.length} TITLES</span>
         </div>
         <div className="catalogue-list">
           {ebookCatalog.map(book => (
