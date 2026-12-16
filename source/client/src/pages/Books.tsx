@@ -9,14 +9,13 @@ import {
 } from "lucide-react";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
 import Modal from "@/components/site/Modal";
-import { books, ebookCatalog } from "@/data/content";
+import { books, ebookCatalog, powerUserVolumes } from "@/data/content";
 
 export default function Books() {
   const [selected, setSelected] = useState<(typeof books)[number] | null>(null);
   const featuredBook = ebookCatalog[0];
   const paidBook = ebookCatalog[1];
   const powerUserBook = ebookCatalog[2];
-  const powerUserVolumes = ebookCatalog.slice(3, 7);
 
   return (
     <>

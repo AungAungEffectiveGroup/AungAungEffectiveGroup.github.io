@@ -277,6 +277,29 @@ export const ebookCatalog: {
       "Chapter 03 — Object Selection, Filtering & Management",
     ],
   },
+  { number: "04", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
+  { number: "05", title: "Autodesk Revit MEP User Reference Guide", status: "coming-soon" },
+  { number: "06", title: "Navisworks Manage User Reference Guide", status: "coming-soon" },
+  { number: "07", title: "Getting Started with Tekla Structures", status: "coming-soon" },
+  { number: "08", title: "Tekla Structures Steel Detailing Guide for Advanced User", status: "coming-soon" },
+  { number: "09", title: "YQArch AutoCAD Plugin User Reference Guide", status: "coming-soon" },
+  { number: "10", title: "Building A Four-Storey Building Using YQArch", status: "coming-soon" },
+  { number: "11", title: "BIM Modeller Handbook", status: "coming-soon" },
+  { number: "12", title: "What and Why BIM?", status: "coming-soon" },
+  { number: "13", title: "100 BIM Problems: How to Solve Them — Vol. 1 & 2", status: "coming-soon" },
+  { number: "14", title: "Co-Working With Multi-AI", status: "coming-soon" },
+  { number: "15", title: "Multi-AI Edge", status: "coming-soon" },
+];
+
+export const powerUserVolumes: {
+  number: string;
+  title: string;
+  status: "paid";
+  cover: string;
+  price: string;
+  description: string;
+  chapters: string[];
+}[] = [
   {
     number: "03.2",
     title: "Mastering AutoCAD Power User Guide — Volume 2: Text, Blocks & Dimensions",
@@ -511,16 +534,6 @@ export const ebookCatalog: {
       "13.15 Annotation Scale-Related Issues",
     ],
   },
-  { number: "05", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
-  { number: "06", title: "Navisworks Manage User Reference Guide", status: "coming-soon" },
-  { number: "07", title: "YQArch AutoCAD Plugin User Reference Guide", status: "coming-soon" },
-  { number: "08", title: "BIM Modeller Handbook", status: "coming-soon" },
-  { number: "09", title: "What and Why BIM?", status: "coming-soon" },
-  { number: "10", title: "100 BIM Problems: How to Solve Them — Vol. 1 & 2", status: "coming-soon" },
-  { number: "11", title: "Co-Working With Multi-AI", status: "coming-soon" },
-  { number: "12", title: "Multi-AI Edge", status: "coming-soon" },
-  { number: "13", title: "Getting Started with Tekla Structures", status: "coming-soon" },
-  { number: "14", title: "Tekla Structures Steel Detailing Guide for Advanced Users", status: "coming-soon" },
 ];
 
 export const process: {
