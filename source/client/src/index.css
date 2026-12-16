@@ -2582,12 +2582,15 @@ img {
 .catalogue-section {
   padding-bottom: 95px;
 }
+.catalogue-section-top {
+  padding-top: 20px;
+}
 .catalogue-list {
   border-top: 1px solid var(--line);
 }
 .catalogue-row {
   display: grid;
-  grid-template-columns: 50px minmax(0, 1fr) auto 36px;
+  grid-template-columns: 50px minmax(0, 1fr) auto auto 36px;
   gap: 18px;
   align-items: center;
   min-height: 78px;
@@ -2640,6 +2643,60 @@ img {
 }
 .sample-resources-section {
   border-top: 1px solid var(--line);
+}
+.home-ebooks-section {
+  background: var(--surface-deep);
+  border-block: 1px solid var(--line);
+}
+.home-ebooks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.home-ebook-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--background);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.home-ebook-card:hover {
+  border-color: var(--copper);
+  transform: translateY(-4px);
+}
+.home-ebook-cover {
+  aspect-ratio: 0.72;
+  max-height: 330px;
+  overflow: hidden;
+  background: #1c1d1a;
+}
+.home-ebook-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-ebook-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+  color: var(--copper);
+  font-size: 8px;
+  letter-spacing: 0.11em;
+}
+.home-ebook-meta span:last-child {
+  text-align: right;
+}
+.home-ebook-card h3 {
+  margin: 12px 0 14px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.home-ebook-card > .text-link {
+  font-size: 10px;
 }
 .power-user-volume-set {
   padding: 20px 0 95px;
@@ -2733,6 +2790,10 @@ img {
   .power-user-volume-grid {
     grid-template-columns: 1fr;
   }
+  .home-ebooks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
 }
 @media (max-width: 560px) {
   .ebook-feature h2 {
@@ -2754,7 +2815,7 @@ img {
     padding: 18px;
   }
   .catalogue-row {
-    grid-template-columns: 34px minmax(0, 1fr) 32px;
+    grid-template-columns: 34px minmax(0, 1fr) 32px 32px;
     gap: 10px;
   }
   .catalogue-status {
@@ -2764,6 +2825,31 @@ img {
   .catalogue-download {
     grid-column: 3;
     grid-row: 1 / span 2;
+  }
+  .catalogue-buy {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+  .home-ebooks-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .home-ebook-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 14px;
+  }
+  .home-ebook-cover {
+    grid-row: 1 / span 3;
+    max-height: none;
+  }
+  .home-ebook-meta {
+    margin-top: 0;
+  }
+  .home-ebook-card h3 {
+    margin: 9px 0 10px;
+    font-size: 18px;
   }
 }
 

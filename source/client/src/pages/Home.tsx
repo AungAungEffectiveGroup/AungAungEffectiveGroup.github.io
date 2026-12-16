@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ArrowDown,
+  BookOpen,
   Layers3,
   Building2,
   Cable,
@@ -10,7 +11,7 @@ import {
   Plus,
 } from "lucide-react";
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
-import { services, projects } from "@/data/content";
+import { services, projects, ebookCatalog } from "@/data/content";
 const icons = [Layers3, Building2, Cable, Compass];
 
 export default function Home() {
@@ -144,6 +145,41 @@ export default function Home() {
               </Link>
             );
           })}
+        </div>
+      </section>
+      <section className="home-ebooks-section section">
+        <div className="shell">
+          <div className="section-top">
+            <div>
+              <div className="eyebrow">
+                <BookOpen size={18} />
+                eBOOKS WRITTEN BY AUNG MYAT KYAW
+              </div>
+              <h2>
+                Practical knowledge.
+                <br />
+                <em>Shared clearly.</em>
+              </h2>
+            </div>
+            <Link href="/books" className="text-link">
+              View the complete catalogue <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="home-ebooks-grid">
+            {ebookCatalog.slice(0, 3).map(book => (
+              <Link href="/books" className="home-ebook-card" key={book.number}>
+                <div className="home-ebook-cover">
+                  {book.cover ? <img src={book.cover} alt={`${book.title} cover`} loading="lazy" /> : null}
+                </div>
+                <div className="home-ebook-meta">
+                  <span>BOOK {book.number}</span>
+                  <span>{book.status === "free" ? "FREE PDF" : book.price ?? "PAID VERSION"}</span>
+                </div>
+                <h3>{book.title}</h3>
+                <span className="text-link">Explore book <ArrowUpRight size={16} /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <section className="work-section section">
