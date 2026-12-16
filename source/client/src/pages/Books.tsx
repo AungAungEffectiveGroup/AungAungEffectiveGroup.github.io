@@ -150,7 +150,7 @@ export default function Books() {
                 <img src={volume.cover} alt={`${volume.title} cover`} />
               </div>
               <div className="power-user-volume-copy">
-                <span className="ebook-kicker">{volume.number} / PAID VERSION</span>
+                <span className="ebook-kicker">{volume.number} / {volume.price ?? "PAID VERSION"}</span>
                 <h3>{volume.title}</h3>
                 <p>{volume.description}</p>
                 <a href="/payment" className="text-link">

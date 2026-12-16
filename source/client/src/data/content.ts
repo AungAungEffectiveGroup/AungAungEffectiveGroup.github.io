@@ -282,6 +282,7 @@ export const ebookCatalog: {
     title: "Mastering AutoCAD Power User Guide — Volume 2: Text, Blocks & Dimensions",
     status: "paid",
     cover: "/books/autocad-power-user-guide-volume-2-cover.png",
+    price: "MMK 15,000",
     description: "Paid volume — Chapters 04–06: Text, Blocks & Dimensions.",
     chapters: [
       "Chapter 04 — Text & Information Management",
@@ -336,6 +337,7 @@ export const ebookCatalog: {
     title: "Mastering AutoCAD Power User Guide — Volume 3: Xrefs, Fields & Dynamic Information",
     status: "paid",
     cover: "/books/autocad-power-user-guide-volume-3-cover.png",
+    price: "MMK 15,000",
     description: "Paid volume — Chapters 07–08: Xrefs, Fields & Dynamic Information.",
     chapters: [
       "Chapter 07 — External References (Xref)",
@@ -375,6 +377,7 @@ export const ebookCatalog: {
     title: "Mastering AutoCAD Power User Guide — Volume 4: Professional CAD Standards & Automation",
     status: "paid",
     cover: "/books/autocad-power-user-guide-volume-4-cover.png",
+    price: "MMK 15,000",
     description: "Paid volume — Chapters 09–11: Professional CAD Standards & Automation.",
     chapters: [
       "Chapter 09 — Professional Template",
@@ -460,6 +463,7 @@ export const ebookCatalog: {
     title: "Mastering AutoCAD Power User Guide — Volume 5: Plot, Publish, Troubleshooting & Quality Control",
     status: "paid",
     cover: "/books/autocad-power-user-guide-volume-5-cover.png",
+    price: "MMK 15,000",
     description: "Paid volume — Chapters 12–13: Plot, Publish, Troubleshooting & Quality Control.",
     chapters: [
       "Chapter 12 — Plot & Publish",
