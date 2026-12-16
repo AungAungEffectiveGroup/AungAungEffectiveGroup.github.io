@@ -2635,6 +2635,83 @@ img {
 .sample-resources-section {
   border-top: 1px solid var(--line);
 }
+.power-user-volume-set {
+  padding: 20px 0 95px;
+  border-top: 1px solid var(--line);
+}
+.volume-set-intro {
+  max-width: 720px;
+  margin: -12px 0 30px;
+  font-size: 13px;
+}
+.power-user-volume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.power-user-volume-card {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.018);
+}
+.power-user-volume-cover {
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: #1c1d1a;
+  box-shadow: 8px 8px 0 rgba(174, 126, 85, 0.13);
+}
+.power-user-volume-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.power-user-volume-copy h3 {
+  margin: 14px 0 10px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.power-user-volume-copy p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.power-user-volume-copy .text-link {
+  margin-top: 16px;
+  font-size: 10px;
+}
+.volume-toc-details {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.volume-toc-details summary {
+  padding: 14px 0;
+  color: var(--copper);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.volume-toc-list {
+  display: grid;
+  gap: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 0 4px 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.volume-toc-list li {
+  padding: 7px 0 7px 4px;
+  border-top: 1px solid var(--line);
+}
 @media (max-width: 800px) {
   .ebook-feature {
     grid-template-columns: 1fr;
@@ -2645,6 +2722,9 @@ img {
     width: min(100%, 330px);
   }
   .ebook-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .power-user-volume-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2661,6 +2741,11 @@ img {
   }
   .ebook-detail-panel {
     padding: 24px;
+  }
+  .power-user-volume-card {
+    grid-template-columns: minmax(100px, 145px) minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
   }
   .catalogue-row {
     grid-template-columns: 34px minmax(0, 1fr) 32px;

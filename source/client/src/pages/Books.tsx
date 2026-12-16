@@ -16,6 +16,7 @@ export default function Books() {
   const featuredBook = ebookCatalog[0];
   const paidBook = ebookCatalog[1];
   const powerUserBook = ebookCatalog[2];
+  const powerUserVolumes = ebookCatalog.slice(3, 7);
 
   return (
     <>
@@ -131,6 +132,40 @@ export default function Books() {
             ))}
           </ol>
         </article>
+      </section>
+
+      <section className="shell power-user-volume-set">
+        <div className="library-label">
+          <BookOpen size={19} />
+          <span>MASTERING AUTOCAD POWER USER GUIDE / VOLUMES 2–5</span>
+          <span className="library-free">PAID EDITIONS</span>
+        </div>
+        <p className="volume-set-intro">
+          The following volume covers and contents are taken from the Master Table of Contents included in Volume 1. Contact us for paid-volume availability.
+        </p>
+        <div className="power-user-volume-grid">
+          {powerUserVolumes.map(volume => (
+            <article className="power-user-volume-card" key={volume.number}>
+              <div className="power-user-volume-cover">
+                <img src={volume.cover} alt={`${volume.title} cover`} />
+              </div>
+              <div className="power-user-volume-copy">
+                <span className="ebook-kicker">{volume.number} / PAID VERSION</span>
+                <h3>{volume.title}</h3>
+                <p>{volume.description}</p>
+                <a href="/payment" className="text-link">
+                  Contact to get this volume <ArrowUpRight size={17} />
+                </a>
+                <details className="volume-toc-details">
+                  <summary>View full table of contents</summary>
+                  <ol className="volume-toc-list">
+                    {volume.chapters?.map(chapter => <li key={chapter}>{chapter}</li>)}
+                  </ol>
+                </details>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="shell catalogue-section">
