@@ -166,11 +166,18 @@ export default function Home() {
             </Link>
           </div>
           <div className="home-ebooks-grid">
-            {ebookCatalog.slice(0, 3).map(book => (
+            {ebookCatalog.filter(book => book.number.includes(".")).map(book => (
               <Link href="/books" className="home-ebook-card" key={book.number}>
-                <div className="home-ebook-cover">
-                  {book.cover ? <img src={book.cover} alt={`${book.title} cover`} loading="lazy" /> : null}
-                </div>
+                {book.cover ? (
+                  <div className="home-ebook-cover">
+                    <img src={book.cover} alt={`${book.title} cover`} loading="lazy" />
+                  </div>
+                ) : (
+                  <div className="home-ebook-cover home-ebook-cover-placeholder">
+                    <strong>{book.number}</strong>
+                    <span>COMING SOON</span>
+                  </div>
+                )}
                 <div className="home-ebook-meta">
                   <span>BOOK {book.number}</span>
                   <span>{book.status === "free" ? "FREE PDF" : book.price ?? "PAID VERSION"}</span>

@@ -2675,6 +2675,26 @@ img {
   height: 100%;
   object-fit: cover;
 }
+.home-ebook-cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px dashed var(--border);
+  color: var(--copper);
+  text-align: center;
+}
+.home-ebook-cover-placeholder strong {
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 450;
+  letter-spacing: -0.05em;
+}
+.home-ebook-cover-placeholder span {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
 .home-ebook-meta {
   display: flex;
   justify-content: space-between;
