@@ -263,7 +263,7 @@ export const ebookCatalog: {
   },
   {
     number: "03",
-    title: "Mastering AutoCAD Power User Guide — Volume 1",
+    title: "Mastering AutoCAD Power User Guide — Volume 1: AutoCAD Objects, Properties & Layers",
     status: "free",
     cover: "/books/autocad-power-user-guide-volume-1-cover.png",
     file: "/books/03-autocad-power-user-guide-volume-1.pdf",
