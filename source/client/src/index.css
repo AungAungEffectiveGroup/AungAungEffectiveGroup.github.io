@@ -2675,3 +2675,138 @@ img {
     grid-row: 1 / span 2;
   }
 }
+
+.catalogue-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  color: var(--copper);
+  border: 1px solid var(--copper);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.catalogue-buy:hover {
+  color: var(--bg);
+  background: var(--copper);
+}
+.catalogue-status.paid {
+  color: var(--copper);
+}
+.payment-page {
+  padding-top: 42px;
+  padding-bottom: 100px;
+}
+.payment-back {
+  margin-bottom: 52px;
+}
+.payment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 360px);
+  gap: 70px;
+  align-items: center;
+  padding: 36px 0 90px;
+  border-top: 1px solid var(--line);
+}
+.payment-page h1 {
+  margin: 18px 0 24px;
+  font-family: var(--display);
+  font-size: clamp(52px, 8vw, 100px);
+  font-weight: 450;
+  line-height: 0.91;
+  letter-spacing: -0.06em;
+}
+.payment-page h1 em {
+  color: var(--copper);
+  font-style: normal;
+}
+.payment-intro {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.payment-price {
+  margin-top: 28px;
+  color: var(--copper);
+  font-family: var(--display);
+  font-size: 34px;
+}
+.payment-notice {
+  display: flex;
+  gap: 14px;
+  max-width: 580px;
+  margin: 26px 0;
+  padding: 18px;
+  border: 1px solid rgba(174, 126, 85, 0.45);
+  background: rgba(174, 126, 85, 0.08);
+}
+.payment-notice svg {
+  flex: 0 0 auto;
+  color: var(--copper);
+}
+.payment-notice p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.payment-cover-wrap {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #1c1d1a;
+  box-shadow: 15px 15px 0 rgba(174, 126, 85, 0.16);
+  transform: rotate(1deg);
+}
+.payment-cover-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.payment-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.payment-details-grid article {
+  padding: 30px;
+  border: 1px solid var(--line);
+}
+.payment-details-grid h2 {
+  margin: 17px 0;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+.payment-details-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 800px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+  .payment-cover-wrap {
+    width: min(100%, 330px);
+    justify-self: center;
+  }
+  .payment-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .catalogue-buy {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .payment-details-grid article {
+    padding: 24px;
+  }
+}

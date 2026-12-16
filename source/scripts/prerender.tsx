@@ -38,6 +38,12 @@ const pages = [
     description:
       "Prepare a clear engineering project inquiry. Outline your goals, requirements and the expertise you need for your next project.",
   },
+  {
+    route: "/payment",
+    title: "Buy CAD Manager Handbook — Effective Engineering Group",
+    description:
+      "Temporary payment information for CAD Manager Handbook, priced at MMK 20,000.",
+  },
 ];
 
 function escape(value: string) {

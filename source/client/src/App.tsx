@@ -7,6 +7,7 @@ import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import Books from "./pages/Books";
 import Contact from "./pages/Contact";
+import Payment from "./pages/Payment";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
             <Route path="/projects" component={Projects} />
             <Route path="/books" component={Books} />
             <Route path="/contact" component={Contact} />
+            <Route path="/payment" component={Payment} />
             <Route path="/index.html" component={Home} />
             <Route path="/services.html" component={Services} />
             <Route path="/projects.html" component={Projects} />

@@ -205,10 +205,11 @@ export const books: {
 export const ebookCatalog: {
   number: string;
   title: string;
-  status: "free" | "coming-soon";
+  status: "free" | "paid" | "coming-soon";
   cover?: string;
   file?: string;
   sampleFile?: string;
+  price?: string;
   description?: string;
   chapters?: string[];
 }[] = [
@@ -235,7 +236,15 @@ export const ebookCatalog: {
       "Command Reference",
     ],
   },
-  { number: "02", title: "CAD Manager Handbook", status: "coming-soon" },
+  {
+    number: "02",
+    title: "CAD Manager Handbook",
+    status: "paid",
+    cover: "/books/cad-manager-handbook-cover.png",
+    price: "MMK 20,000",
+    description:
+      "A professional CAD management guide. Full book details and payment instructions will be added temporarily when the PDF and payment account information are provided.",
+  },
   { number: "03", title: "AutoCAD Power Users Guide", status: "coming-soon" },
   { number: "05", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
   { number: "06", title: "Navisworks Manage User Reference Guide", status: "coming-soon" },

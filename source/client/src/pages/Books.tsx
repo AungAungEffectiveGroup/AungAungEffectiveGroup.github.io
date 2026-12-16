@@ -100,11 +100,20 @@ export default function Books() {
               <span className="catalogue-number">{book.number}</span>
               <h2>{book.title}</h2>
               <span className={`catalogue-status ${book.status}`}>
-                {book.status === "free" ? "FREE NOW" : "COMING SOON"}
+                {book.status === "free"
+                  ? "FREE NOW"
+                  : book.status === "paid"
+                    ? book.price ?? "PAID"
+                    : "COMING SOON"}
               </span>
               {book.file && (
                 <a href={book.file} download className="catalogue-download" aria-label={`Download ${book.title}`}>
                   <Download size={17} />
+                </a>
+              )}
+              {book.status === "paid" && (
+                <a href="/payment" className="catalogue-buy">
+                  Buy <ArrowUpRight size={15} />
                 </a>
               )}
             </article>
