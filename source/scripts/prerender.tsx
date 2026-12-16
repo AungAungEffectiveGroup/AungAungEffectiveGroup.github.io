@@ -40,9 +40,9 @@ const pages = [
   },
   {
     route: "/payment",
-    title: "Buy CAD Manager Handbook — Effective Engineering Group",
+    title: "Contact for CAD Manager Handbook — Effective Engineering Group",
     description:
-      "Temporary payment information for CAD Manager Handbook, priced at MMK 20,000.",
+      "Contact Effective Engineering Group through social media to get the CAD Manager Handbook, priced at MMK 20,000.",
   },
 ];
 

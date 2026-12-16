@@ -1,12 +1,12 @@
-import { ArrowLeft, ArrowUpRight, CreditCard } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MessageCircle, Phone, Send, Users } from "lucide-react";
 import { PageMeta } from "@/components/site/Layout";
 
 export default function Payment() {
   return (
     <>
       <PageMeta
-        title="Buy CAD Manager Handbook — Effective Engineering Group"
-        description="Temporary payment information page for CAD Manager Handbook, priced at MMK 20,000."
+        title="Contact for CAD Manager Handbook — Effective Engineering Group"
+        description="Contact Effective Engineering Group to get the CAD Manager Handbook, priced at MMK 20,000."
       />
       <section className="shell payment-page">
         <a href="/books" className="text-link payment-back">
@@ -14,24 +14,35 @@ export default function Payment() {
         </a>
         <div className="payment-layout">
           <div>
-            <span className="eyebrow"><span /> TEMPORARY PAYMENT PAGE</span>
+            <span className="eyebrow"><span /> BOOK CONTACT / SOCIAL MEDIA</span>
             <h1>CAD Manager<br /><em>Handbook.</em></h1>
             <p className="payment-intro">
               A professional CAD management guide for managers, coordinators and technical teams.
             </p>
             <div className="payment-price">MMK 20,000</div>
             <div className="payment-notice">
-              <CreditCard size={19} />
+              <Users size={19} />
               <p>
-                Payment instructions are being prepared. This temporary page records the book and price only. The final payment method and delivery process will be added after the payment account details are confirmed.
+                Please contact Effective Engineering Group through one of the social channels below to ask about the book, availability and delivery. Payment instructions are not shown on this page.
               </p>
             </div>
             <a href="/books/cad-manager-handbook-sample-chapters.pdf" target="_blank" rel="noreferrer" className="text-link payment-sample-link">
               Read the 47-page sample edition <ArrowUpRight size={17} />
             </a>
-            <a href="/contact" className="button button-copper">
-              Request payment details <ArrowUpRight size={17} />
-            </a>
+            <div className="social-contact-grid">
+              <a href="https://t.me/uaungmyatkyaw" target="_blank" rel="noreferrer" className="social-contact-link">
+                <Send size={18} /><span>Telegram<small>@uaungmyatkyaw</small></span><ArrowUpRight size={15} />
+              </a>
+              <a href="https://www.facebook.com/Effective.Engineering.Design" target="_blank" rel="noreferrer" className="social-contact-link">
+                <MessageCircle size={18} /><span>Facebook<small>Effective Engineering Design</small></span><ArrowUpRight size={15} />
+              </a>
+              <a href="https://wa.me/959421017201" target="_blank" rel="noreferrer" className="social-contact-link">
+                <Phone size={18} /><span>WhatsApp<small>+95 942 101 7201</small></span><ArrowUpRight size={15} />
+              </a>
+              <a href="viber://chat?number=%2B959421017201" className="social-contact-link">
+                <Phone size={18} /><span>Viber<small>+95 942 101 7201</small></span><ArrowUpRight size={15} />
+              </a>
+            </div>
           </div>
           <div className="payment-cover-wrap">
             <img src="/books/cad-manager-handbook-cover.png" alt="CAD Manager Handbook cover" />
@@ -46,10 +57,10 @@ export default function Payment() {
             </p>
           </article>
           <article>
-            <span className="ebook-panel-label">SAMPLE EDITION</span>
-            <h2>47 pages to preview</h2>
+            <span className="ebook-panel-label">CONTACT OPTIONS</span>
+            <h2>Ask about the book</h2>
             <p>
-              The sample includes the About This Book page, full contents, Preface, CAD Manager responsibilities and CAD Standards chapters. Payment instructions will be added after the payment account information is confirmed.
+              Send a message through Telegram, Facebook, WhatsApp or Viber. The social links are provided for book enquiries and customer contact.
             </p>
           </article>
         </div>

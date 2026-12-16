@@ -136,7 +136,7 @@ export default function Books() {
           <p className="ebook-lede">{paidBook.description}</p>
           <div className="paid-book-actions">
             <a href="/payment" className="button button-copper">
-              Buy this book <ArrowUpRight size={17} />
+              Contact to get this book <ArrowUpRight size={17} />
             </a>
             <a href={paidBook.sampleFile} target="_blank" rel="noreferrer" className="button button-outline">
               Read sample chapters <ArrowUpRight size={17} />
