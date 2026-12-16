@@ -5,28 +5,116 @@ import {
   Download,
   BookOpen,
   Check,
+  FileText,
 } from "lucide-react";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
 import Modal from "@/components/site/Modal";
-import { books } from "@/data/content";
+import { books, ebookCatalog } from "@/data/content";
 
 export default function Books() {
   const [selected, setSelected] = useState<(typeof books)[number] | null>(null);
+  const featuredBook = ebookCatalog[0];
+
   return (
     <>
       <PageMeta
         title="Books & Resources — Effective Engineering Group"
-        description="Explore free sample engineering resources: project briefing, structural design foundations, and coordination of building systems."
+        description="Explore the Effective Engineering Group eBook catalogue, including the free AutoCAD Express Tools User Reference Guide."
       />
       <PageHeading
         eyebrow="THE KNOWLEDGE LIBRARY"
         title="Knowledge, shared."
         accent="Better thinking, built in."
-        description="Ideas worth keeping close. A collection of practical starting points for the curious, the considered, and the next generation of engineers."
+        description="Practical guides for CAD, BIM, design technology and the people who use them every day."
       />
-      <section className="shell books-section">
+
+      <section className="shell ebook-feature">
+        <div className="ebook-feature-copy">
+          <div className="library-label">
+            <BookOpen size={19} />
+            <span>FEATURED EBOOK / FREE VERSION</span>
+          </div>
+          <span className="ebook-kicker">EFFECTIVE ENGINEERING GROUP · 01</span>
+          <h2>{featuredBook.title}</h2>
+          <p className="ebook-lede">
+            {featuredBook.description}
+          </p>
+          <p className="ebook-about">
+            This guide is organised around the What, Why and How of Express Tools. It is designed as a practical reference for AutoCAD users who want to understand and apply ready-made tools without treating the book as a programming or API manual.
+          </p>
+          <div className="ebook-actions">
+            <a href={featuredBook.file} download className="button button-copper">
+              Download free eBook <Download size={17} />
+            </a>
+            <a href={featuredBook.sampleFile} target="_blank" rel="noreferrer" className="button button-outline">
+              Read sample chapter <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <p className="ebook-note">
+            Free educational version. Redistribution and resale are not permitted.
+          </p>
+        </div>
+        <div className="ebook-cover-wrap">
+          <img
+            src={featuredBook.cover}
+            alt={`${featuredBook.title} cover`}
+            className="ebook-cover-image"
+          />
+        </div>
+      </section>
+
+      <section className="shell ebook-details-grid">
+        <article className="ebook-detail-panel">
+          <span className="ebook-panel-label">ABOUT THIS BOOK</span>
+          <h3>Reference first. Practice next.</h3>
+          <p>
+            Written by Aung Myat Kyaw and published by Effective Engineering Group, this free version brings together AutoCAD Express Tools in a category-based reference format. Each command is presented to help readers understand what it does, why it is useful and how it can fit into a practical CAD workflow.
+          </p>
+          <p>
+            The book is intended for educational use and is not a substitute for official Autodesk documentation, professional advice or project-specific standards.
+          </p>
+        </article>
+        <article className="ebook-detail-panel">
+          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
+          <h3>Inside the guide</h3>
+          <ol className="ebook-toc-list">
+            {featuredBook.chapters?.map((chapter, index) => (
+              <li key={chapter}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {chapter}
+              </li>
+            ))}
+          </ol>
+        </article>
+      </section>
+
+      <section className="shell catalogue-section">
         <div className="library-label">
           <BookOpen size={19} />
+          <span>COMPLETE EBOOK CATALOGUE</span>
+          <span className="library-free">14 TITLES</span>
+        </div>
+        <div className="catalogue-list">
+          {ebookCatalog.map(book => (
+            <article className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
+              <span className="catalogue-number">{book.number}</span>
+              <h2>{book.title}</h2>
+              <span className={`catalogue-status ${book.status}`}>
+                {book.status === "free" ? "FREE NOW" : "COMING SOON"}
+              </span>
+              {book.file && (
+                <a href={book.file} download className="catalogue-download" aria-label={`Download ${book.title}`}>
+                  <Download size={17} />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="shell books-section sample-resources-section">
+        <div className="library-label">
+          <FileText size={19} />
           <span>ENGINEERING NOTES / ORIGINAL SAMPLE RESOURCES</span>
           <span className="library-free">FREE TO EXPLORE</span>
         </div>
@@ -60,12 +148,7 @@ export default function Books() {
                 <button className="text-link" onClick={() => setSelected(book)}>
                   Explore resource <ArrowUpRight size={17} />
                 </button>
-                <a
-                  className="download-icon"
-                  href={book.file}
-                  download
-                  aria-label={`Download ${book.title}`}
-                >
+                <a className="download-icon" href={book.file} download aria-label={`Download ${book.title}`}>
                   <Download size={18} />
                 </a>
               </div>
@@ -75,12 +158,11 @@ export default function Books() {
         <div className="editorial-note">
           <span className="small-cross">+</span>
           <p>
-            These original sample guides are free Markdown downloads. They offer
-            general information, not professional design advice. Published
-            company books can be added to this library.
+            The sample guides are free Markdown downloads. They offer general information, not professional design advice.
           </p>
         </div>
       </section>
+
       <section className="knowledge-banner shell">
         <div className="eyebrow">
           <span />
@@ -92,11 +174,10 @@ export default function Books() {
           of the <em>process.</em>
         </h2>
         <p>
-          Start with a clearer brief. Understand the fundamentals. Ask how every
-          system connects. The right questions make a meaningful difference.
+          Start with a clearer brief. Understand the fundamentals. Ask how every system connects. The right questions make a meaningful difference.
         </p>
-        <a href={books[0]?.file} download className="button button-outline">
-          Download the project checklist <ArrowRight size={17} />
+        <a href={featuredBook.file} download className="button button-outline">
+          Download the free guide <ArrowRight size={17} />
         </a>
       </section>
       <ProjectCTA />
@@ -122,9 +203,7 @@ export default function Books() {
               ))}
             </ul>
             <p className="showcase-note">
-              Original general information. Not a substitute for qualified
-              engineering design. Download as Markdown to read in any text
-              editor.
+              Original general information. Not a substitute for qualified engineering design. Download as Markdown to read in any text editor.
             </p>
             <a href={selected.file} download className="button button-copper">
               Download resource <Download size={17} />

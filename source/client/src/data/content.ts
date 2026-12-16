@@ -202,6 +202,53 @@ export const books: {
   },
 ];
 
+export const ebookCatalog: {
+  number: string;
+  title: string;
+  status: "free" | "coming-soon";
+  cover?: string;
+  file?: string;
+  sampleFile?: string;
+  description?: string;
+  chapters?: string[];
+}[] = [
+  {
+    number: "01",
+    title: "AutoCAD Express Tools User Reference Guide",
+    status: "free",
+    cover: "/books/autocad-express-tools-cover.png",
+    file: "/books/01-autocad-express-tools-user-reference-guide.pdf",
+    sampleFile: "/books/01-autocad-express-tools-sample-chapter-block.pdf",
+    description:
+      "A practical reference guide to AutoCAD Express Tools, organised by category with command-focused explanations for everyday CAD workflows.",
+    chapters: [
+      "Block tools",
+      "Text tools",
+      "Layout tools",
+      "Dimension tools",
+      "Selection tools",
+      "Modify tools",
+      "Drawing and Hatch tools",
+      "File and Drawing Management",
+      "Web tools",
+      "Tools and Customization",
+      "Command Reference",
+    ],
+  },
+  { number: "02", title: "CAD Manager Handbook", status: "coming-soon" },
+  { number: "03", title: "AutoCAD Power Users Guide", status: "coming-soon" },
+  { number: "05", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
+  { number: "06", title: "Navisworks Manage User Reference Guide", status: "coming-soon" },
+  { number: "07", title: "YQArch AutoCAD Plugin User Reference Guide", status: "coming-soon" },
+  { number: "08", title: "BIM Modeller Handbook", status: "coming-soon" },
+  { number: "09", title: "What and Why BIM?", status: "coming-soon" },
+  { number: "10", title: "100 BIM Problems: How to Solve Them — Vol. 1 & 2", status: "coming-soon" },
+  { number: "11", title: "Co-Working With Multi-AI", status: "coming-soon" },
+  { number: "12", title: "Multi-AI Edge", status: "coming-soon" },
+  { number: "13", title: "Getting Started with Tekla Structures", status: "coming-soon" },
+  { number: "14", title: "Tekla Structures Steel Detailing Guide for Advanced Users", status: "coming-soon" },
+];
+
 export const process: {
   number: string;
   title: string;
