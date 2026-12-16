@@ -2609,6 +2609,12 @@ img {
   font-weight: 450;
   letter-spacing: -0.035em;
 }
+.catalogue-row h2 a {
+  transition: color 0.2s;
+}
+.catalogue-row h2 a:hover {
+  color: var(--copper);
+}
 .catalogue-status {
   font-size: 8px;
   letter-spacing: 0.13em;

@@ -31,7 +31,52 @@ export default function Books() {
         description="Practical guides for CAD, BIM, design technology and the people who use them every day."
       />
 
-      <section className="shell ebook-feature">
+      <section className="shell catalogue-section catalogue-section-top" id="catalogue">
+        <div className="library-label">
+          <BookOpen size={19} />
+          <span>COMPLETE EBOOK CATALOGUE</span>
+          <span className="library-free">{ebookCatalog.length} TITLES</span>
+        </div>
+        <div className="catalogue-list">
+          {ebookCatalog.map(book => {
+            const target =
+              book.number === "01"
+                ? "#book-01"
+                : book.number === "02"
+                  ? "#book-02"
+                  : book.number === "03"
+                    ? "#book-03"
+                    : book.number.startsWith("03.")
+                      ? "#book-03-volumes"
+                      : "/contact";
+            return (
+              <article className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
+                <span className="catalogue-number">{book.number}</span>
+                <h2><a href={target}>{book.title}</a></h2>
+                <span className={`catalogue-status ${book.status}`}>
+                  {book.status === "free"
+                    ? "FREE NOW"
+                    : book.status === "paid"
+                      ? book.price ?? "PAID"
+                      : "COMING SOON"}
+                </span>
+                {book.file && (
+                  <a href={book.file} download className="catalogue-download" aria-label={`Download ${book.title}`}>
+                    <Download size={17} />
+                  </a>
+                )}
+                {book.status === "paid" && (
+                  <a href="/payment" className="catalogue-buy">
+                    Buy <ArrowUpRight size={15} />
+                  </a>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="shell ebook-feature" id="book-01">
         <div className="ebook-feature-copy">
           <div className="library-label">
             <BookOpen size={19} />
@@ -91,7 +136,7 @@ export default function Books() {
         </article>
       </section>
 
-      <section className="shell paid-book-detail power-user-book-detail">
+      <section className="shell paid-book-detail power-user-book-detail" id="book-03">
         <div className="paid-book-cover-wrap">
           <img src={powerUserBook.cover} alt={`${powerUserBook.title} cover`} />
         </div>
@@ -134,7 +179,7 @@ export default function Books() {
         </article>
       </section>
 
-      <section className="shell power-user-volume-set">
+      <section className="shell power-user-volume-set" id="book-03-volumes">
         <div className="library-label">
           <BookOpen size={19} />
           <span>MASTERING AUTOCAD POWER USER GUIDE / VOLUMES 2–5</span>
@@ -168,40 +213,7 @@ export default function Books() {
         </div>
       </section>
 
-      <section className="shell catalogue-section">
-        <div className="library-label">
-          <BookOpen size={19} />
-          <span>COMPLETE EBOOK CATALOGUE</span>
-          <span className="library-free">{ebookCatalog.length} TITLES</span>
-        </div>
-        <div className="catalogue-list">
-          {ebookCatalog.map(book => (
-            <article className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
-              <span className="catalogue-number">{book.number}</span>
-              <h2>{book.title}</h2>
-              <span className={`catalogue-status ${book.status}`}>
-                {book.status === "free"
-                  ? "FREE NOW"
-                  : book.status === "paid"
-                    ? book.price ?? "PAID"
-                    : "COMING SOON"}
-              </span>
-              {book.file && (
-                <a href={book.file} download className="catalogue-download" aria-label={`Download ${book.title}`}>
-                  <Download size={17} />
-                </a>
-              )}
-              {book.status === "paid" && (
-                <a href="/payment" className="catalogue-buy">
-                  Buy <ArrowUpRight size={15} />
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="shell paid-book-detail">
+      <section className="shell paid-book-detail" id="book-02">
         <div className="paid-book-cover-wrap">
           <img src={paidBook.cover} alt={`${paidBook.title} cover`} />
         </div>
