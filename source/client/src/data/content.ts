@@ -211,6 +211,7 @@ export const ebookCatalog: {
   sampleFile?: string;
   price?: string;
   description?: string;
+  about?: string;
   chapters?: string[];
 }[] = [
   {
@@ -243,7 +244,22 @@ export const ebookCatalog: {
     cover: "/books/cad-manager-handbook-cover.png",
     price: "MMK 20,000",
     description:
-      "A professional CAD management guide. Full book details and payment instructions will be added temporarily when the PDF and payment account information are provided.",
+      "A practical professional CAD management guide for Design Office standards, workflow, project setup, quality control and team development.",
+    sampleFile: "/books/cad-manager-handbook-sample-chapters.pdf",
+    about:
+      "Written by Aung Myat Kyaw and published by Effective Engineering Group, this first-edition 2026 handbook addresses the everyday systems problems that affect Design Offices: inconsistent layer names, missing or inconsistent files, different templates, and project close-out issues. It presents a structured path from CAD Manager roles and standards through templates, file management, backup, software deployment, automation, quality control and team training. The sample edition is for educational use and may require Pyidaungsu Font for accurate Myanmar text rendering.",
+    chapters: [
+      "1. CAD Manager Role and Responsibilities — workflow, skill map and KPIs",
+      "2. Creating CAD Standards — layers, styles, title blocks and DWS checks",
+      "3. Templates and Content Library — DWT, blocks, tool palettes and plot styles",
+      "4. File/Folder Structure and Project Setup — naming, Xrefs and Sheet Set Manager",
+      "5. Version Control, Backup and Data Security — revision, access and recovery",
+      "6. Software Deployment, License and Update — installation, licensing and hardware",
+      "7. Automation and Customization — scripts, LISP, Action Recorder and batch publishing",
+      "8. Quality Control and Drawing Review — checklists, errors, audit and file health",
+      "9. Training, Onboarding and Team Management — onboarding, roadmap, assessment and support",
+      "Appendices — checklists, glossary and command quick reference",
+    ],
   },
   { number: "03", title: "AutoCAD Power Users Guide", status: "coming-soon" },
   { number: "05", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
