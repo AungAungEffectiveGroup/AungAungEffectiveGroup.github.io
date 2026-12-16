@@ -10,9 +10,9 @@ const site = "https://effectivegroup.org";
 const pages = [
   {
     route: "/",
-    title: "Effective Engineering Group — Engineering Excellence",
+    title: "Effective Engineering Group — Engineering, CAD & eBooks",
     description:
-      "Engineering excellence since 2012. Explore integrated EPC, AEC, BIM, digital engineering and professional education.",
+      "Effective Engineering Group provides engineering services and practical eBooks written by Aung Myat Kyaw, including AutoCAD Power User Guide, Revit MEP and 100 BIM Problems volumes.",
   },
   {
     route: "/services",

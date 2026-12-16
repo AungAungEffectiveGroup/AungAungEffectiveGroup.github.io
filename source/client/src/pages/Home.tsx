@@ -18,8 +18,8 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Effective Engineering Group — Engineering Excellence"
-        description="Engineering excellence since 2012. Explore an integrated approach to structural, civil, MEP engineering and project consultancy."
+        title="Effective Engineering Group — Engineering, CAD & eBooks"
+        description="Effective Engineering Group provides engineering services and practical eBooks written by Aung Myat Kyaw, including AutoCAD Power User Guide, Revit MEP and 100 BIM Problems volumes."
       />
       <section className="hero">
         <div className="hero-image">
@@ -147,7 +147,7 @@ export default function Home() {
           })}
         </div>
       </section>
-      <section className="home-ebooks-section section">
+      <section className="home-ebooks-section section" aria-labelledby="home-ebooks-title">
         <div className="shell">
           <div className="section-top">
             <div>
@@ -155,19 +155,29 @@ export default function Home() {
                 <BookOpen size={18} />
                 eBOOKS WRITTEN BY AUNG MYAT KYAW
               </div>
-              <h2>
+              <h2 id="home-ebooks-title">
                 Practical knowledge.
                 <br />
                 <em>Shared clearly.</em>
               </h2>
             </div>
-            <Link href="/books" className="text-link">
-              View the complete catalogue <ArrowUpRight size={17} />
-            </Link>
+            <div className="section-top-right">
+              <p>
+                Explore practical CAD, BIM and design-technology books written by Aung Myat Kyaw, including free and paid volume sets.
+              </p>
+              <Link href="/books" className="text-link">
+                View the complete catalogue <ArrowUpRight size={17} />
+              </Link>
+            </div>
           </div>
           <div className="home-ebooks-grid">
             {ebookCatalog.filter(book => book.number.includes(".")).map(book => (
-              <Link href="/books" className="home-ebook-card" key={book.number}>
+              <Link
+                href="/books"
+                className="home-ebook-card"
+                key={book.number}
+                aria-label={`${book.title} — ${book.status === "free" ? "free PDF" : book.price ?? "coming soon"}`}
+              >
                 {book.cover ? (
                   <div className="home-ebook-cover">
                     <img src={book.cover} alt={`${book.title} cover`} loading="lazy" />
