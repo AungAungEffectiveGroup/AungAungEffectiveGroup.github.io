@@ -43,7 +43,7 @@ export default function Books() {
                 ? "#book-01"
                 : book.number === "02"
                   ? "#book-02"
-                  : book.number === "03"
+                  : book.number === "03.1"
                     ? "#book-03"
                     : book.number.startsWith("03.")
                       ? "#book-03-volumes"
