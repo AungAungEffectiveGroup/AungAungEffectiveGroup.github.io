@@ -46,9 +46,11 @@ function FoldableToc({
         </details>
       </article>
       <article className={`${panelClassName} book-toc-mobile`}>
-        <span className="ebook-panel-label">{label}</span>
-        {heading && <h3>{heading}</h3>}
-        {list()}
+        <details className="book-toc-foldable">
+          <summary><span className="ebook-panel-label">{label}</span><span>View chapters</span></summary>
+          {heading && <h3>{heading}</h3>}
+          {list()}
+        </details>
       </article>
     </>
   );

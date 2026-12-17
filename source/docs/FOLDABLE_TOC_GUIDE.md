@@ -4,7 +4,7 @@
 
 ## Why use it
 
-`FoldableToc` keeps desktop book pages compact by placing the TOC inside a collapsed native `<details>` disclosure. On mobile, it renders the same chapter data as an expanded list so readers can scan the contents without an extra tap.
+`FoldableToc` keeps book pages compact on both desktop and mobile by placing the TOC inside a collapsed native `<details>` disclosure. Readers can open only the book contents they want to inspect, which prevents long mobile pages while preserving the full chapter list.
 
 ## Add a future book
 
@@ -29,7 +29,7 @@ Use `panelClassName="ebook-detail-panel"` for the two-column free-book detail pa
 The component renders:
 
 - `.book-toc-desktop`: a collapsed `<details class="book-toc-foldable">` panel for desktop.
-- `.book-toc-mobile`: an expanded list for mobile.
+- `.book-toc-mobile`: the same collapsed disclosure pattern for mobile, using the same chapter data.
 
 The shared styles live in `client/src/index.css`. Keep the existing `--copper`, `--line`, `--text`, and panel variables so the component works in both dark and light themes. Long chapter names should be allowed to wrap naturally.
 
