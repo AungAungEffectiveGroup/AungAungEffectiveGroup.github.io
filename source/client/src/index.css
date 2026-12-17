@@ -259,9 +259,15 @@ img {
   flex-shrink: 0;
 }
 .brand-mark {
+  display: block;
   width: 43px;
   height: 43px;
-  color: var(--copper);
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .brand-wordmark {
   font-family: var(--display);

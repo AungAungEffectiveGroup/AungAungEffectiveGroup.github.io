@@ -19,18 +19,13 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       className="brand"
       aria-label="Effective Engineering Group home"
     >
-      <svg
+      <picture
         className="brand-mark"
-        viewBox="0 0 48 48"
-        fill="none"
         aria-hidden="true"
       >
-        <path
-          d="M5 37V14L22 7v30M5 23l17-7M5 32l17-7M28 37V14l15 7v23M28 24l15 7M28 33l15 7"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-      </svg>
+        <source srcSet="/images/golden_effective_logo.svg" type="image/svg+xml" />
+        <img src="/images/golden_effective_logo.png" alt="" />
+      </picture>
       <span className="brand-wordmark">
         EFFECTIVE<span>ENGINEERING GROUP</span>
       </span>
