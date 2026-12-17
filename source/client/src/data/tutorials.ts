@@ -22,8 +22,47 @@ export type TutorialCourse = {
 
 export const tutorials: TutorialCourse[] = [
   {
-    slug: "autocad-express-tools",
+    slug: "microsoft-office-control-project",
     number: "01",
+    category: "OFFICE / PROJECT CONTROL",
+    title: "Microsoft Office to Control Project",
+    shortTitle: "Office Control",
+    description:
+      "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",
+    level: "Coming soon",
+    lessons: 5,
+    accent: "Turn files into control.",
+    outcomes: [
+      "Map Office tools to real project-control responsibilities",
+      "Create clearer briefs, registers, reports and decision records",
+      "Build a reliable information flow from planning to review",
+    ],
+    lessonsList: [
+      "Project control foundations and the Office toolset",
+      "Briefs, requirements and structured information",
+      "Registers, actions, risks and decision tracking",
+      "Excel-based reporting and review rhythms",
+      "Document control, handover and continuous improvement",
+    ],
+    resources: [
+      {
+        label: "Project Brief Checklist",
+        href: "/resources/project-brief-checklist.pdf",
+        kind: "pdf",
+        note: "Free engineering note",
+      },
+      {
+        label: "Microsoft Excel Formula and Function Quick Reference Guide",
+        href: "/books",
+        kind: "ebook",
+        note: "Coming soon in the eBook catalogue",
+      },
+      { label: "View all Books & Resources", href: "/books", kind: "catalogue" },
+    ],
+  },
+  {
+    slug: "autocad-express-tools",
+    number: "02",
     category: "AUTOCAD / PRODUCTIVITY",
     title: "AutoCAD Express Tools",
     shortTitle: "Express Tools",
@@ -61,7 +100,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "cad-manager",
-    number: "02",
+    number: "03",
     category: "CAD MANAGEMENT",
     title: "CAD Manager Foundations",
     shortTitle: "CAD Manager",
@@ -99,7 +138,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "autocad-power-user",
-    number: "03",
+    number: "04",
     category: "AUTOCAD / WORKFLOW",
     title: "AutoCAD Power User",
     shortTitle: "Power User",
@@ -138,7 +177,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "revit-mep",
-    number: "04",
+    number: "05",
     category: "REVIT / BIM",
     title: "Revit",
     shortTitle: "Revit",
@@ -171,7 +210,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "bim-fundamentals",
-    number: "05",
+    number: "06",
     category: "BIM / COORDINATION",
     title: "BIM Fundamentals",
     shortTitle: "BIM Fundamentals",
@@ -209,7 +248,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "navisworks",
-    number: "06",
+    number: "07",
     category: "BIM / REVIEW",
     title: "Navisworks Coordination",
     shortTitle: "Navisworks",
@@ -242,7 +281,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "tekla-structures",
-    number: "07",
+    number: "08",
     category: "STRUCTURAL / DETAILING",
     title: "Tekla Structures",
     shortTitle: "Tekla Structures",
@@ -275,7 +314,7 @@ export const tutorials: TutorialCourse[] = [
   },
   {
     slug: "multi-ai-workflow",
-    number: "08",
+    number: "09",
     category: "AI / PRODUCTIVITY",
     title: "Multi-AI Workflow",
     shortTitle: "Multi-AI",
@@ -312,45 +351,7 @@ export const tutorials: TutorialCourse[] = [
       { label: "View all Books & Resources", href: "/books", kind: "catalogue" },
     ],
   },
-  {
-    slug: "microsoft-office-control-project",
-    number: "09",
-    category: "OFFICE / PROJECT CONTROL",
-    title: "Microsoft Office to Control Project",
-    shortTitle: "Office Control",
-    description:
-      "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",
-    level: "Coming soon",
-    lessons: 5,
-    accent: "Turn files into control.",
-    outcomes: [
-      "Map Office tools to real project-control responsibilities",
-      "Create clearer briefs, registers, reports and decision records",
-      "Build a reliable information flow from planning to review",
-    ],
-    lessonsList: [
-      "Project control foundations and the Office toolset",
-      "Briefs, requirements and structured information",
-      "Registers, actions, risks and decision tracking",
-      "Excel-based reporting and review rhythms",
-      "Document control, handover and continuous improvement",
-    ],
-    resources: [
-      {
-        label: "Project Brief Checklist",
-        href: "/resources/project-brief-checklist.pdf",
-        kind: "pdf",
-        note: "Free engineering note",
-      },
-      {
-        label: "Microsoft Excel Formula and Function Quick Reference Guide",
-        href: "/books",
-        kind: "ebook",
-        note: "Coming soon in the eBook catalogue",
-      },
-      { label: "View all Books & Resources", href: "/books", kind: "catalogue" },
-    ],
-  },
+
 ];
 
 export function getTutorial(slug: string) {

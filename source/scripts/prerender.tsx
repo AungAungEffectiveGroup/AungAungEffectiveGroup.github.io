@@ -50,6 +50,11 @@ const pages = [
     description: "Explore free CAD, BIM and engineering technology tutorials from Effective Engineering Group.",
   },
   {
+    route: "/free-tutorials/microsoft-office-control-project",
+    title: "Microsoft Office to Control Project Tutorial — Effective Engineering Group",
+    description: "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",
+  },
+  {
     route: "/free-tutorials/autocad-express-tools",
     title: "AutoCAD Express Tools Tutorial — Effective Engineering Group",
     description: "A practical learning path for discovering the ready-made tools that make everyday AutoCAD work faster and more consistent.",
@@ -88,11 +93,6 @@ const pages = [
     route: "/free-tutorials/multi-ai-workflow",
     title: "Multi-AI Workflow Tutorial — Effective Engineering Group",
     description: "A practical learning path for combining multiple AI tools into a clear workflow for research, drafting, review and delivery.",
-  },
-  {
-    route: "/free-tutorials/microsoft-office-control-project",
-    title: "Microsoft Office to Control Project Tutorial — Effective Engineering Group",
-    description: "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",
   },
 ];
 
