@@ -14,9 +14,11 @@
     { "path": "/free-tutorials/autocad-express-tools", "title": "AutoCAD Express Tools" },
     { "path": "/free-tutorials/cad-manager", "title": "CAD Manager Foundations" },
     { "path": "/free-tutorials/autocad-power-user", "title": "AutoCAD Power User" },
-    { "path": "/free-tutorials/revit-mep", "title": "Revit MEP Coordination" },
+    { "path": "/free-tutorials/revit-mep", "title": "Revit" },
     { "path": "/free-tutorials/bim-fundamentals", "title": "BIM Fundamentals" },
     { "path": "/free-tutorials/navisworks", "title": "Navisworks Coordination" },
-    { "path": "/free-tutorials/tekla-structures", "title": "Tekla Structures" }
+    { "path": "/free-tutorials/tekla-structures", "title": "Tekla Structures" },
+    { "path": "/free-tutorials/multi-ai-workflow", "title": "Multi-AI Workflow" },
+    { "path": "/free-tutorials/microsoft-office-control-project", "title": "Microsoft Office to Control Project" }
   ]
 }

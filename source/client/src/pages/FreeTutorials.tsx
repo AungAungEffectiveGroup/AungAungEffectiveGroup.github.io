@@ -45,7 +45,7 @@ function TutorialIndex() {
       <PageHeading eyebrow="LEARN WITH PURPOSE" title="Free tutorials." accent="Practical knowledge, shared." description="Explore structured learning paths for AutoCAD, CAD management, BIM coordination and engineering design technology. Start with a course page, then follow the connected books and free PDFs." />
       <section className="tutorial-intro shell">
         <div className="tutorial-intro-copy"><span className="overline">A GROWING LEARNING LIBRARY</span><h2>Build the skill.<br /><em>Keep the context.</em></h2><p>Each course is designed as a clear starting point. Use the lesson outline to understand the path, then continue into the related eBooks and technical notes already available in the library.</p></div>
-        <div className="tutorial-intro-stat"><span>07</span><p>learning paths mapped across CAD, BIM and engineering technology</p></div>
+        <div className="tutorial-intro-stat"><span>{String(tutorials.length).padStart(2, "0")}</span><p>learning paths mapped across CAD, BIM, AI and project-control technology</p></div>
       </section>
       <section className="shell tutorial-grid" aria-label="Free tutorial courses">{tutorials.map(course => <CourseCard key={course.slug} course={course} />)}</section>
       <section className="shell tutorial-library-callout"><div><span className="overline">CONNECTED RESOURCES</span><h2>Read alongside the course.</h2><p>Original eBooks, sample chapters and Myanmar engineering notes are linked to each learning path.</p></div><Link href="/books" className="button button-outline">Explore Books & Resources <ArrowRight size={17} /></Link></section>

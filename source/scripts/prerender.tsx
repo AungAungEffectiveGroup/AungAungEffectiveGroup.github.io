@@ -12,7 +12,7 @@ const pages = [
     route: "/",
     title: "Effective Engineering Group — Engineering, CAD & eBooks",
     description:
-      "Effective Engineering Group provides engineering services and practical eBooks written by Aung Myat Kyaw, including AutoCAD Power User Guide, Revit MEP and 100 BIM Problems volumes.",
+      "Effective Engineering Group provides engineering services and practical eBooks written by Aung Myat Kyaw, including AutoCAD Power User Guide, Revit and 100 BIM Problems volumes.",
   },
   {
     route: "/services",
@@ -66,8 +66,8 @@ const pages = [
   },
   {
     route: "/free-tutorials/revit-mep",
-    title: "Revit MEP Coordination Tutorial — Effective Engineering Group",
-    description: "A planned learning path for MEP coordination, space reservation and coordinated building systems.",
+    title: "Revit Tutorial — Effective Engineering Group",
+    description: "A planned learning path for building a clear Revit foundation: model structure, information, coordination and disciplined project delivery.",
   },
   {
     route: "/free-tutorials/bim-fundamentals",
@@ -83,6 +83,16 @@ const pages = [
     route: "/free-tutorials/tekla-structures",
     title: "Tekla Structures Tutorial — Effective Engineering Group",
     description: "A future learning path for model-based steel detailing and structural information workflows.",
+  },
+  {
+    route: "/free-tutorials/multi-ai-workflow",
+    title: "Multi-AI Workflow Tutorial — Effective Engineering Group",
+    description: "A practical learning path for combining multiple AI tools into a clear workflow for research, drafting, review and delivery.",
+  },
+  {
+    route: "/free-tutorials/microsoft-office-control-project",
+    title: "Microsoft Office to Control Project Tutorial — Effective Engineering Group",
+    description: "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",
   },
 ];
 
