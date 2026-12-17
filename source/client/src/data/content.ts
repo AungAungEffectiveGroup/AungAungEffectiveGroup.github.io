@@ -321,7 +321,7 @@ export const ebookCatalog: {
   { number: "10.2", title: "100 BIM Problems: How to Solve Them — Volume 2", status: "coming-soon" },
   { number: "11", title: "BIM Modeller Handbook", status: "coming-soon" },
   { number: "12", title: "What and Why BIM?", status: "coming-soon" },
-  { number: "13", title: "100 BIM Problems: How to Solve Them — Vol. 1 & 2", status: "coming-soon" },
+  { number: "13", title: "Microsoft Excel Formula and Function Quick Reference Guide", status: "coming-soon" },
   { number: "14", title: "Co-Working With Multi-AI", status: "coming-soon" },
   { number: "15", title: "Multi-AI Edge", status: "coming-soon" },
 ];
