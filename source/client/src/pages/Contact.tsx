@@ -55,10 +55,10 @@ export default function Contact() {
           <h2>
             Direct lines.
             <br />
-            <em>Clear replies.</em>
+            <em>Direct answers.</em>
           </h2>
           <p>
-            Choose the channel that works best for you. These links are available for book enquiries, project discussions and general contact.
+            Choose the channel that works best for you. These links are available for book enquiries, engineering services, project discussions, and general contact.
           </p>
         </div>
         <div className="contact-social-panel">

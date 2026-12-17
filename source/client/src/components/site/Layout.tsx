@@ -137,7 +137,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <p>
               Engineering excellence since 2012.
               <br />
-              Designed with intent. Built for tomorrow.
+              Structural thinking. Practical delivery.
             </p>
           </div>
           <div className="footer-nav">
@@ -160,7 +160,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="shell footer-bottom">
-          <span>© {new Date().getFullYear()} Effective Engineering Group</span>
+          <span>© 2026 Effective Engineering Group</span>
           <span>PRECISION. PURPOSE. PROGRESS.</span>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -244,12 +244,12 @@ export function ProjectCTA() {
         <div>
           <div className="eyebrow">
             <span />
-            FROM VISION TO REALITY
+            FROM BRIEF TO DELIVERY
           </div>
           <h2>
-            Have a vision?
+            Have a project brief?
             <br />
-            <em>Let’s build on it.</em>
+            <em>Let’s develop it.</em>
           </h2>
         </div>
         <Link className="button button-copper" href="/contact">

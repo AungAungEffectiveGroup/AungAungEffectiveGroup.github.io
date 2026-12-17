@@ -34,7 +34,7 @@ export default function Home() {
     <>
       <PageMeta
         title="Effective Engineering Group — Engineering, CAD & eBooks"
-        description="Effective Engineering Group provides engineering services and practical eBooks written by Aung Myat Kyaw, including AutoCAD Power User Guide, Revit MEP and 100 BIM Problems volumes."
+        description="Effective Engineering Group provides Structural, Civil & Infrastructure, MEP Engineering, Project Consultancy, and practical CAD/BIM eBooks by Aung Myat Kyaw."
       />
       <section className="hero">
         <div className="hero-image">
@@ -70,7 +70,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-side-label">VISION MEETS PRECISION</div>
+          <div className="hero-side-label">STRUCTURE MEETS SYSTEMS</div>
           <div className="hero-bottom">
             <a href="#expertise" className="scroll-cue">
               <span className="scroll-circle">
@@ -79,8 +79,8 @@ export default function Home() {
               SCROLL TO EXPLORE
             </a>
             <span className="hero-image-caption">
-              <span className="small-cross">+</span> THE BUILT ENVIRONMENT,
-              REIMAGINED
+              <span className="small-cross">+</span> STRUCTURE, SYSTEMS,
+              AND DELIVERY
             </span>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function Home() {
             <strong>
               One<span>↗</span>
             </strong>
-            <p>Integrated approach, from vision to reality</p>
+            <p>Integrated delivery across disciplines</p>
           </div>
           <div className="strip-message">
             <span className="small-cross">+</span>
@@ -126,16 +126,16 @@ export default function Home() {
               OUR EXPERTISE
             </div>
             <h2>
-              Complex challenges.
+              Engineering disciplines.
               <br />
-              <em>Clear solutions.</em>
+              <em>Specific outcomes.</em>
             </h2>
           </div>
           <div className="section-top-right">
             <p>
-              Engineering disciplines that work together.
+              Structural, civil, MEP and project consultancy.
               <br />
-              Considered solutions at every scale.
+              Practical decisions at every scale.
             </p>
             <Link href="/services" className="text-link">
               Discover our capabilities <ArrowUpRight size={17} />
@@ -171,14 +171,14 @@ export default function Home() {
                 eBOOKS WRITTEN BY AUNG MYAT KYAW
               </div>
               <h2 id="home-ebooks-title">
-                Practical knowledge.
+                Applied knowledge.
                 <br />
-                <em>Shared clearly.</em>
+                <em>For working teams.</em>
               </h2>
             </div>
             <div className="section-top-right">
               <p>
-                Explore the complete CAD, BIM and design-technology eBook catalogue written by Aung Myat Kyaw, including free, paid and upcoming titles.
+                CAD, BIM and design-technology eBooks by Aung Myat Kyaw, with free, paid and upcoming titles.
               </p>
               <Link href="/books" className="text-link">
                 View the complete catalogue <ArrowUpRight size={17} />
@@ -275,8 +275,7 @@ export default function Home() {
             ))}
           </div>
           <p className="showcase-note">
-            Architectural references showing the possibilities of integrated
-            engineering. Company case studies can be added here.
+            Illustrative references for integrated structural, civil, and building-systems studies.
           </p>
         </div>
       </section>
@@ -303,16 +302,13 @@ export default function Home() {
           <h2>
             More than engineering.
             <br />
-            <em>A shared vision.</em>
+            <em>A coordinated approach.</em>
           </h2>
           <p>
-            Great engineering begins with understanding what matters. The people
-            who use a space. The environment around it. The ambition behind it.
+            Good engineering starts with the brief, the site, the people who use the space, and the decisions that shape delivery.
           </p>
           <p>
-            Effective Engineering Group brings a considered, connected approach
-            to the built environment — balancing technical precision with the
-            bigger picture.
+            Effective Engineering Group connects structural, civil, MEP, and project decisions so the technical work supports construction and long-term use.
           </p>
           <Link href="/contact" className="text-link">
             Let’s shape what comes next <ArrowUpRight size={17} />

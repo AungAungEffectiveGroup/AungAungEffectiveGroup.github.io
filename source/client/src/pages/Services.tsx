@@ -10,13 +10,13 @@ export default function Services() {
     <>
       <PageMeta
         title="Engineering Services — Effective Engineering Group"
-        description="Explore structural, civil, MEP engineering and project consultancy capabilities through a coordinated approach to the built environment."
+        description="Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, and Project Consultancy for practical project decisions."
       />
       <PageHeading
         eyebrow="OUR CAPABILITIES"
         title="Expertise, connected."
         accent="Possibilities, expanded."
-        description="A considered approach to engineering. Four complementary disciplines, working together to bring clarity to complex challenges."
+        description="Structural, civil, MEP, and project consultancy services that connect technical decisions from brief to delivery."
       />
       <section className="shell service-list">
         {services.map((service, index) => (
@@ -77,7 +77,7 @@ export default function Services() {
           <div className="section-top">
             <div>
               <div className="eyebrow">
-                <span />A CLEAR PATH FORWARD
+                <span />FROM BRIEF TO DELIVERY
               </div>
               <h2>
                 From the first question.
@@ -86,9 +86,9 @@ export default function Services() {
               </h2>
             </div>
             <p>
-              Good outcomes start with a good process.
+              Good outcomes start with a defined process.
               <br />
-              Clear thinking at every step.
+              Decisions stay visible at every step.
             </p>
           </div>
           <div className="process-grid">

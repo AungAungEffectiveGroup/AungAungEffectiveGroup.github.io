@@ -1,3 +1,5 @@
+import { caseStudies } from "./caseStudies";
+
 // Draft website content: offerings require company confirmation before publication.
 // Project entries are illustrative archetypes, not completed company projects.
 // Resource entries are original samples, not verified company publications.
@@ -14,9 +16,9 @@ export const services: {
     id: "structural-engineering",
     number: "01",
     title: "Structural Engineering",
-    short: "Clear structural thinking, from concept to detail.",
+    short: "Structural design from concept to detail.",
     description:
-      "Structural concepts, design development, and buildable detailing. A considered approach connects architectural intent with the realities of materials, loading, and construction — from the first concept to the final connection.",
+      "Structural concepts, design development, and buildable detailing grounded in materials, loading, construction, and connection design.",
     deliverables: [
       "Structural concept studies",
       "Design calculations and drawings",
@@ -28,9 +30,9 @@ export const services: {
     id: "civil-infrastructure",
     number: "02",
     title: "Civil & Infrastructure",
-    short: "A considered foundation for connected places.",
+    short: "Civil planning for access, drainage, and utilities.",
     description:
-      "Site development and infrastructure planning shaped around terrain, access, drainage, and utilities. Bringing site constraints into the conversation early creates a clearer foundation for connected, practical places.",
+      "Site development and infrastructure planning shaped around terrain, access, drainage, and utilities, with constraints reviewed early.",
     deliverables: [
       "Site feasibility and constraint reviews",
       "Grading and drainage concepts",
@@ -44,7 +46,7 @@ export const services: {
     title: "MEP Engineering",
     short: "Building systems planned to work together.",
     description:
-      "Mechanical, electrical, and plumbing systems considered as a connected whole. Coordinated design balances occupant needs, spatial integration, and maintenance access, making room for every system to work effectively.",
+      "Mechanical, electrical, and plumbing systems coordinated around occupant needs, space, equipment, and maintenance access.",
     deliverables: [
       "Building systems concept studies",
       "Coordinated services layouts",
@@ -56,9 +58,9 @@ export const services: {
     id: "project-consultancy",
     number: "04",
     title: "Project Consultancy",
-    short: "Clarity at the decisions that shape a project.",
+    short: "Technical decisions that keep projects moving.",
     description:
-      "Technical guidance through project definition, design review, and delivery planning. Clear responsibilities, informed options, and visible design decisions help teams find a considered path through complexity.",
+      "Technical guidance through project definition, design review, and delivery planning, with responsibilities, options, and decisions recorded for the team.",
     deliverables: [
       "Project brief and scope development",
       "Technical option assessments",
@@ -68,76 +70,15 @@ export const services: {
   },
 ];
 
-export const projects: {
-  id: string;
-  title: string;
-  category: string;
-  image: string;
-  description: string;
-  scope: string[];
-  approach: string;
-}[] = [
-  {
-    id: "commercial-spaces",
-    title: "Commercial spaces",
-    category: "Commercial",
-    image: "/images/project-commercial.jpg",
-    description:
-      "Adaptable workplaces where structure, comfort, and flexible building systems come together.",
-    scope: [
-      "Flexible structural layouts",
-      "Integrated building services",
-      "Access and maintenance planning",
-    ],
-    approach:
-      "Explore how structural grids, service zones and occupancy requirements can support practical spaces that accommodate change.",
-  },
-  {
-    id: "connected-infrastructure",
-    title: "Connected infrastructure",
-    category: "Infrastructure",
-    image: "/images/project-infrastructure.jpg",
-    description:
-      "The essential connections that bring movement, water management, and everyday places into balance.",
-    scope: [
-      "Site constraints and levels",
-      "Drainage and utility interfaces",
-      "Access and construction sequencing",
-    ],
-    approach:
-      "Establish the site context first, then test the relationships between movement, water management, existing assets and future use.",
-  },
-  {
-    id: "industrial-environments",
-    title: "Industrial environments",
-    category: "Industrial",
-    image: "/images/project-industrial.jpg",
-    description:
-      "Purposeful environments that connect operational needs with robust structure and coordinated services.",
-    scope: [
-      "Equipment and operational requirements",
-      "Structural and services interfaces",
-      "Maintenance and expansion allowances",
-    ],
-    approach:
-      "Start with the operational brief and map equipment loads, service needs and access requirements before developing coordinated design options.",
-  },
-  {
-    id: "residential-settings",
-    title: "Residential settings",
-    category: "Residential",
-    image: "/images/project-residential.jpg",
-    description:
-      "Thoughtful residential spaces shaped by the site, the structure, and the people who will call them home.",
-    scope: [
-      "Structural concept and site response",
-      "Water and building services coordination",
-      "Buildability and maintenance considerations",
-    ],
-    approach:
-      "Align the architectural brief with site information and coordinated engineering concepts, keeping everyday use and long-term care in view.",
-  },
-];
+export const projects = caseStudies.map(caseStudy => ({
+  id: caseStudy.id,
+  title: caseStudy.title,
+  category: caseStudy.category,
+  image: caseStudy.coverImage,
+  description: caseStudy.summary,
+  scope: caseStudy.deliverables,
+  approach: caseStudy.solution,
+}));
 
 export const books: {
   id: string;
@@ -152,7 +93,7 @@ export const books: {
   {
     id: "project-brief-checklist",
     title: "Project Brief Checklist",
-    subtitle: "A clearer starting point for your next project.",
+    subtitle: "A practical starting point for your next project.",
     category: "Project planning",
     pages: "21 pages",
     description:
@@ -309,7 +250,46 @@ export const ebookCatalog: {
     price: "MMK 15,000",
     description: "Paid volume — Chapters 12–13: Plot, Publish, Troubleshooting & Quality Control.",
   },
-  { number: "04", title: "Autodesk Revit Power User Guide", status: "coming-soon" },
+  {
+    number: "04",
+    title: "Autodesk Revit Power User Guide",
+    status: "paid",
+    cover: "/books/autodesk-revit-power-user-guide-cover.png",
+    price: "MMK 20,000",
+    sampleFile: "/books/04-autodesk-revit-power-user-guide-sample-chapters.pdf",
+    description:
+      "A comprehensive blueprint for moving from Revit Modeller to Power User through model control, data relationships, documentation, model health, teamwork, and troubleshooting.",
+    about:
+      "Written by Aung Myat Kyaw and published by Effective Engineering Group, this first-edition 2026 guide treats Revit as an information system rather than only a drawing tool. It develops a practical Power User mindset across five parts: foundations, view and model control, data-driven workflows, project standards and documentation, and model health with integrated teamwork. The sample chapters are provided for review; Revit remains an Autodesk trademark and this guide is independent of Autodesk.",
+    chapters: [
+      "Part 1 — The Power User Mindset & Foundations",
+      "Chapter 01 — From Revit Modeller to Power User",
+      "Chapter 02 — Element Control & Workflow Efficiency",
+      "Part 2 — View, Model & Content Control",
+      "Chapter 03 — View Control & View Geometry",
+      "Chapter 04 — Visibility, Graphics & View Templates",
+      "Chapter 05 — Phasing, Design Options & Worksets",
+      "Chapter 06 — Existing Families, System Families & Model Standards",
+      "Part 3 — Data-Driven Revit",
+      "Chapter 07 — Parameters & Data Relationships",
+      "Chapter 08 — Schedules, Quantities & Model Quality Control",
+      "Chapter 09 — Tags, Dimensions & Annotation Systems",
+      "Part 4 — Project Standards, Documentation & Presentation",
+      "Chapter 10 — Project Setup, Templates & Standards Management",
+      "Chapter 11 — Sheets, Revisions & Documentation Workflow",
+      "Chapter 12 — Printing, Exporting & Deliverable Control",
+      "Chapter 13 — Visualizing the Project: Rendering & Walkthrough Animation",
+      "Part 5 — Model Health, Coordination & Integrated Workflows",
+      "Chapter 14 — Model Health, Performance & Maintenance",
+      "Chapter 15 — Links, Coordination & Team Collaboration",
+      "Chapter 16 — Power User Workflow: Integrated Project Practice",
+      "Chapter 17 — Troubleshooting Guide for Power Users",
+      "Chapter 18 — Appendices & Quick Reference",
+      "Appendix 1 — By Content",
+      "Appendix 2 — By Command (A–Z)",
+      "Appendix 3 — English–Myanmar Technical Terminology",
+    ],
+  },
   { number: "05.1", title: "Autodesk Revit MEP User Reference Guide — Volume 1", status: "coming-soon" },
   { number: "05.2", title: "Autodesk Revit MEP User Reference Guide — Volume 2", status: "coming-soon" },
   { number: "06", title: "Navisworks Manage User Reference Guide", status: "coming-soon" },
@@ -586,7 +566,7 @@ export const process: {
     number: "02",
     title: "Design",
     description:
-      "Explore options and develop a considered engineering direction around the project requirements.",
+      "Test options against the brief, site information, and engineering requirements.",
   },
   {
     number: "03",
@@ -598,6 +578,6 @@ export const process: {
     number: "04",
     title: "Delivery",
     description:
-      "Bring the agreed design into clear documentation, with a defined route for technical questions.",
+      "Issue the agreed design as coordinated documentation with a defined route for technical questions.",
   },
 ];

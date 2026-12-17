@@ -18,7 +18,7 @@ const pages = [
     route: "/services",
     title: "Engineering Services — Effective Engineering Group",
     description:
-      "Explore structural, civil, MEP engineering and project consultancy capabilities through a coordinated approach to the built environment.",
+      "Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, and Project Consultancy for practical project decisions.",
   },
   {
     route: "/projects",
@@ -36,7 +36,7 @@ const pages = [
     route: "/contact",
     title: "Start a Conversation — Effective Engineering Group",
     description:
-      "Prepare a clear engineering project inquiry. Outline your goals, requirements and the expertise you need for your next project.",
+      "Prepare an engineering project inquiry with your goals, requirements, site information, and the expertise you need.",
   },
   {
     route: "/payment",

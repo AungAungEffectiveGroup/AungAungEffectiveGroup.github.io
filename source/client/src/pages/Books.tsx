@@ -16,6 +16,7 @@ export default function Books() {
   const featuredBook = ebookCatalog[0];
   const paidBook = ebookCatalog[1];
   const powerUserBook = ebookCatalog[2];
+  const revitPowerUserBook = ebookCatalog.find(book => book.number === "04")!;
 
   return (
     <>
@@ -245,6 +246,41 @@ export default function Books() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="shell paid-book-detail power-user-book-detail" id="book-04">
+        <div className="paid-book-cover-wrap">
+          <img src={revitPowerUserBook.cover} alt={`${revitPowerUserBook.title} cover`} />
+        </div>
+        <div className="paid-book-copy">
+          <div className="library-label">
+            <BookOpen size={19} />
+            <span>BOOK 04 / PAID EDITION</span>
+            <span className="library-free">{revitPowerUserBook.price}</span>
+          </div>
+          <h2>{revitPowerUserBook.title}</h2>
+          <p className="ebook-lede">{revitPowerUserBook.description}</p>
+          <div className="paid-book-actions">
+            <a href="/payment" className="button button-copper">
+              Contact to get this book <ArrowUpRight size={17} />
+            </a>
+            <a href={revitPowerUserBook.sampleFile} target="_blank" rel="noreferrer" className="button button-outline">
+              Read sample chapters <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </div>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">ABOUT THIS BOOK</span>
+          <p>{revitPowerUserBook.about}</p>
+        </article>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
+          <ol className="ebook-toc-list">
+            {revitPowerUserBook.chapters?.map((chapter, index) => (
+              <li key={chapter}><span>{String(index + 1).padStart(2, "0")}</span>{chapter}</li>
+            ))}
+          </ol>
+        </article>
       </section>
 
       <section className="shell books-section sample-resources-section">

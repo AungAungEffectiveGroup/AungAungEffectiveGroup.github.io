@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
 import Modal from "@/components/site/Modal";
-import { projects } from "@/data/content";
+import { caseStudies } from "@/data/caseStudies";
 const categories = [
   "All Projects",
   "Commercial",
@@ -14,23 +14,23 @@ const categories = [
 
 export default function Projects() {
   const [filter, setFilter] = useState("All Projects");
-  const [selected, setSelected] = useState<(typeof projects)[number] | null>(
+  const [selected, setSelected] = useState<(typeof caseStudies)[number] | null>(
     null
   );
-  const filtered = projects.filter(
+  const filtered = caseStudies.filter(
     project => filter === "All Projects" || project.category === filter
   );
   return (
     <>
       <PageMeta
         title="Project Showcase — Effective Engineering Group"
-        description="Explore architectural references for commercial, infrastructure, industrial and residential engineering. Discover what integrated design can make possible."
+        description="Explore illustrative references for Structural Engineering, Civil & Infrastructure, MEP Engineering, and project consultancy."
       />
       <PageHeading
         eyebrow="THE PROJECT SHOWCASE"
         title="Ideas take shape."
         accent="Purpose becomes place."
-        description="An exploration of engineering across scales and sectors. Spaces, structures, and systems designed to work as one."
+        description="Illustrative references across commercial, infrastructure, industrial, and residential work. Project records are being curated."
       />
       <section className="shell projects-section">
         <div className="filter-bar">
@@ -63,8 +63,8 @@ export default function Projects() {
             >
               <div className="project-image">
                 <img
-                  src={project.image}
-                  alt={`${project.title} — illustrative architectural photograph`}
+                  src={project.coverImage}
+                  alt={`${project.title} — illustrative engineering reference`}
                   loading="lazy"
                 />
                 <span className="project-category">{project.category}</span>
@@ -76,17 +76,14 @@ export default function Projects() {
                 <h3>{project.title}</h3>
                 <ArrowUpRight size={18} />
               </div>
-              <p className="project-description">{project.description}</p>
+              <p className="project-description">{project.summary}</p>
             </button>
           ))}
         </div>
         <div className="editorial-note">
           <span className="small-cross">+</span>
           <p>
-            <strong>A space for your next success story.</strong> This is an
-            illustrative showcase, not a record of delivered company projects.
-            Verified project details and photography can be added as they become
-            available.
+            Selected engineering and BIM project documentation is currently being curated. For detailed references or relevant experience in your sector, please reach out directly.
           </p>
         </div>
       </section>
@@ -95,23 +92,25 @@ export default function Projects() {
         open={!!selected}
         onClose={() => setSelected(null)}
         title={selected?.title ?? "Project details"}
-        description={selected?.description ?? "Illustrative project showcase"}
+        description={selected?.summary ?? "Illustrative project reference"}
       >
         {selected && (
           <>
             <img
               className="dialog-project-image"
-              src={selected.image}
+              src={selected.coverImage}
               alt={selected.title}
             />
             <span className="overline">
-              {selected.category.toUpperCase()} / ILLUSTRATIVE SHOWCASE
+              {selected.category.toUpperCase()} / {selected.status === "illustrative-draft" ? "ILLUSTRATIVE REFERENCE" : "CASE STUDY"}
             </span>
-            <h3>The engineering perspective</h3>
-            <p>{selected.approach}</p>
+            <h3>Challenge</h3>
+            <p>{selected.challenge}</p>
+            <h3>Approach</h3>
+            <p>{selected.solution}</p>
             <h3>Potential scope</h3>
             <ul className="dialog-scope">
-              {selected.scope.map(item => (
+              {selected.deliverables.map(item => (
                 <li key={item}>
                   <Check size={16} />
                   {item}
@@ -119,8 +118,7 @@ export default function Projects() {
               ))}
             </ul>
             <p className="showcase-note">
-              Architectural reference only. This example is not a completed
-              Effective Engineering Group project.
+              {selected.outcome}
             </p>
             <Link
               href={`/contact?service=${encodeURIComponent(selected.category + " project")}`}
