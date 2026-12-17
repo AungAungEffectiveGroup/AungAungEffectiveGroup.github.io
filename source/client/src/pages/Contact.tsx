@@ -30,9 +30,10 @@ const socialContacts = [
 
 const emailContacts = [
   "effectivegroup@outlook.com",
-  "aungmyatkyaw@gmail.com",
   "aung.myatkyaw@effectivegroup.org",
 ];
+
+const phoneContacts = ["+959421017201", "+959891842473"];
 
 export default function Contact() {
   return (
@@ -76,15 +77,27 @@ export default function Contact() {
       </section>
       <section className="shell contact-email-section">
         <div>
-          <span className="ebook-panel-label">EMAIL CONTACT</span>
-          <h2>Write to us.</h2>
-          <p>For detailed enquiries, send an email to any of the addresses below.</p>
+          <span className="ebook-panel-label">CONTACT DETAILS</span>
+          <h2>Write or call.</h2>
+          <p>For detailed enquiries, use email or phone. Our office address is below.</p>
+          <address className="contact-address">
+            58th, 21st Street, Lower Block,
+            <br />
+            Latha TS, Yangon, Myanmar
+          </address>
         </div>
         <div className="contact-email-list">
           {emailContacts.map(email => (
             <a key={email} href={`mailto:${email}`} className="contact-email-link">
               <Mail size={18} />
               <span>{email}</span>
+              <ArrowUpRight size={15} />
+            </a>
+          ))}
+          {phoneContacts.map(phone => (
+            <a key={phone} href={`tel:${phone}`} className="contact-email-link">
+              <Phone size={18} />
+              <span>{phone}</span>
               <ArrowUpRight size={15} />
             </a>
           ))}

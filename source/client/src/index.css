@@ -3247,6 +3247,13 @@ img {
   display: grid;
   gap: 10px;
 }
+.contact-address {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.7;
+}
 .contact-email-link {
   display: flex;
   align-items: center;
