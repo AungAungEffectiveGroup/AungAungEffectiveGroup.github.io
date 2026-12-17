@@ -120,7 +120,7 @@ for (const page of pages) {
   ]) {
     const attr = key.startsWith("og:") ? "property" : "name";
     html = html.replace(
-      new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*/?>`),
+      new RegExp(`<meta\\s+${attr}="${key}"\\s+content="[^"]*"\\s*/?>`, "s"),
       `<meta ${attr}="${key}" content="${escape(value)}" />`
     );
   }
