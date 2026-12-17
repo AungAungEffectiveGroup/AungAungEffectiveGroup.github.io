@@ -317,13 +317,14 @@ export const ebookCatalog: {
   { number: "08", title: "Tekla Structures Steel Detailing Guide for Advanced User", status: "coming-soon" },
   { number: "09", title: "YQArch AutoCAD Plugin User Reference Guide", status: "coming-soon" },
   { number: "10", title: "Building A Four-Storey Building Using YQArch", status: "coming-soon" },
-  { number: "10.1", title: "100 BIM Problems: How to Solve Them — Volume 1", status: "coming-soon" },
-  { number: "10.2", title: "100 BIM Problems: How to Solve Them — Volume 2", status: "coming-soon" },
-  { number: "11", title: "BIM Modeller Handbook", status: "coming-soon" },
-  { number: "12", title: "What and Why BIM?", status: "coming-soon" },
-  { number: "13", title: "Microsoft Excel Formula and Function Quick Reference Guide", status: "coming-soon" },
-  { number: "14", title: "Co-Working With Multi-AI", status: "coming-soon" },
-  { number: "15", title: "Multi-AI Edge", status: "coming-soon" },
+  { number: "11", title: "What and Why BIM?", status: "coming-soon" },
+  { number: "12", title: "BIM Modeller Handbook", status: "coming-soon" },
+  { number: "13.1", title: "100 BIM Problems: How to Solve Them — Volume 1", status: "coming-soon" },
+  { number: "13.2", title: "100 BIM Problems: How to Solve Them — Volume 2", status: "coming-soon" },
+  { number: "13.3", title: "100 BIM Problems: How to Solve Them — Volume 3", status: "coming-soon" },
+  { number: "14", title: "Microsoft Excel Formula and Function Quick Reference Guide", status: "coming-soon" },
+  { number: "15", title: "Co-Working With Multi-AI", status: "coming-soon" },
+  { number: "16", title: "Multi-AI Edge", status: "coming-soon" },
 ];
 
 export const powerUserVolumes: {
