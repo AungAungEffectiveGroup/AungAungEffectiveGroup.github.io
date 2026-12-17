@@ -16,7 +16,7 @@ import {
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
 import { services, projects, ebookCatalog } from "@/data/content";
 const icons = [Layers3, Building2, Cable, Compass];
-const homeEbooks = ebookCatalog.filter(book => book.number.includes("."));
+const homeEbooks = ebookCatalog;
 
 export default function Home() {
   const [activeEbookIndex, setActiveEbookIndex] = useState(0);
@@ -178,7 +178,7 @@ export default function Home() {
             </div>
             <div className="section-top-right">
               <p>
-                Explore practical CAD, BIM and design-technology books written by Aung Myat Kyaw, including free and paid volume sets.
+                Explore the complete CAD, BIM and design-technology eBook catalogue written by Aung Myat Kyaw, including free, paid and upcoming titles.
               </p>
               <Link href="/books" className="text-link">
                 View the complete catalogue <ArrowUpRight size={17} />

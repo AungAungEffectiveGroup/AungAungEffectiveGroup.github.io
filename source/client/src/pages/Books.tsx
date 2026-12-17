@@ -135,6 +135,41 @@ export default function Books() {
         </article>
       </section>
 
+      <section className="shell paid-book-detail" id="book-02">
+        <div className="paid-book-cover-wrap">
+          <img src={paidBook.cover} alt={`${paidBook.title} cover`} />
+        </div>
+        <div className="paid-book-copy">
+          <div className="library-label">
+            <BookOpen size={19} />
+            <span>BOOK 02 / PAID EDITION</span>
+            <span className="library-free">{paidBook.price}</span>
+          </div>
+          <h2>{paidBook.title}</h2>
+          <p className="ebook-lede">{paidBook.description}</p>
+          <div className="paid-book-actions">
+            <a href="/payment" className="button button-copper">
+              Contact to get this book <ArrowUpRight size={17} />
+            </a>
+            <a href={paidBook.sampleFile} target="_blank" rel="noreferrer" className="button button-outline">
+              Read sample chapters <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </div>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">ABOUT THIS BOOK</span>
+          <p>{paidBook.about}</p>
+        </article>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
+          <ol className="ebook-toc-list">
+            {paidBook.chapters?.map(chapter => (
+              <li key={chapter}>{chapter}</li>
+            ))}
+          </ol>
+        </article>
+      </section>
+
       <section className="shell paid-book-detail power-user-book-detail" id="book-03">
         <div className="paid-book-cover-wrap">
           <img src={powerUserBook.cover} alt={`${powerUserBook.title} cover`} />
@@ -210,41 +245,6 @@ export default function Books() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="shell paid-book-detail" id="book-02">
-        <div className="paid-book-cover-wrap">
-          <img src={paidBook.cover} alt={`${paidBook.title} cover`} />
-        </div>
-        <div className="paid-book-copy">
-          <div className="library-label">
-            <BookOpen size={19} />
-            <span>BOOK 02 / PAID EDITION</span>
-            <span className="library-free">{paidBook.price}</span>
-          </div>
-          <h2>{paidBook.title}</h2>
-          <p className="ebook-lede">{paidBook.description}</p>
-          <div className="paid-book-actions">
-            <a href="/payment" className="button button-copper">
-              Contact to get this book <ArrowUpRight size={17} />
-            </a>
-            <a href={paidBook.sampleFile} target="_blank" rel="noreferrer" className="button button-outline">
-              Read sample chapters <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </div>
-        <article className="paid-book-panel">
-          <span className="ebook-panel-label">ABOUT THIS BOOK</span>
-          <p>{paidBook.about}</p>
-        </article>
-        <article className="paid-book-panel">
-          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
-          <ol className="ebook-toc-list">
-            {paidBook.chapters?.map(chapter => (
-              <li key={chapter}>{chapter}</li>
-            ))}
-          </ol>
-        </article>
       </section>
 
       <section className="shell books-section sample-resources-section">
