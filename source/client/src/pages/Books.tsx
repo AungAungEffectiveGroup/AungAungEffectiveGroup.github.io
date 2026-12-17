@@ -293,7 +293,7 @@ export default function Books() {
         <div className="editorial-note">
           <span className="small-cross">+</span>
           <p>
-            The sample guides are free Markdown downloads. They offer general information, not professional design advice.
+            The sample guides are free Myanmar technical PDFs. They offer general information, not professional design advice.
           </p>
         </div>
       </section>
@@ -338,7 +338,7 @@ export default function Books() {
               ))}
             </ul>
             <p className="showcase-note">
-              Original general information. Not a substitute for qualified engineering design. Download as Markdown to read in any text editor.
+              Original general information. Not a substitute for qualified engineering design. Download the PDF guide for offline reading.
             </p>
             <a href={selected.file} download className="button button-copper">
               Download resource <Download size={17} />
