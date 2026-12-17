@@ -65,8 +65,9 @@ export default function Projects() {
               <div className="project-image">
                 <img
                   src={project.coverImage}
-                  alt={`${project.title} — illustrative engineering reference`}
+                  alt={project.imageAlt}
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="project-category">{project.category}</span>
                 <span className="project-open">
@@ -100,7 +101,8 @@ export default function Projects() {
             <img
               className="dialog-project-image"
               src={selected.coverImage}
-              alt={selected.title}
+              alt={selected.imageAlt}
+              decoding="async"
             />
             <span className="overline">
               {selected.category.toUpperCase()} / {selected.status === "illustrative-draft" ? "ILLUSTRATIVE REFERENCE" : "CASE STUDY"}
