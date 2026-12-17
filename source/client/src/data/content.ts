@@ -89,6 +89,7 @@ export const projects = caseStudies.map(caseStudy => ({
   title: caseStudy.title,
   category: caseStudy.category,
   image: caseStudy.coverImage,
+  imageAlt: caseStudy.imageAlt,
   description: caseStudy.summary,
   scope: caseStudy.deliverables,
   approach: caseStudy.solution,

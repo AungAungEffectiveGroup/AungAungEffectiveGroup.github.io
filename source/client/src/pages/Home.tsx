@@ -259,8 +259,9 @@ export default function Home() {
                 <div className="project-image">
                   <img
                     src={project.image}
-                    alt={project.title + " — architectural reference"}
+                    alt={project.imageAlt}
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className="project-category">{project.category}</span>
                   <span className="project-open">
