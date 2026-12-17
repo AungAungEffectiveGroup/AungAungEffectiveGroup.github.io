@@ -44,6 +44,46 @@ const pages = [
     description:
       "Contact Effective Engineering Group through social media to get the CAD Manager Handbook, priced at MMK 20,000.",
   },
+  {
+    route: "/free-tutorials",
+    title: "Free Tutorials — Effective Engineering Group",
+    description: "Explore free CAD, BIM and engineering technology tutorials from Effective Engineering Group.",
+  },
+  {
+    route: "/free-tutorials/autocad-express-tools",
+    title: "AutoCAD Express Tools Tutorial — Effective Engineering Group",
+    description: "A practical learning path for discovering the ready-made tools that make everyday AutoCAD work faster and more consistent.",
+  },
+  {
+    route: "/free-tutorials/cad-manager",
+    title: "CAD Manager Foundations — Effective Engineering Group",
+    description: "Learn the systems, standards and team habits that help a design office keep CAD work clear and consistent.",
+  },
+  {
+    route: "/free-tutorials/autocad-power-user",
+    title: "AutoCAD Power User Tutorial — Effective Engineering Group",
+    description: "Connect AutoCAD objects, properties, standards, output and quality control into a stronger CAD workflow.",
+  },
+  {
+    route: "/free-tutorials/revit-mep",
+    title: "Revit MEP Coordination Tutorial — Effective Engineering Group",
+    description: "A planned learning path for MEP coordination, space reservation and coordinated building systems.",
+  },
+  {
+    route: "/free-tutorials/bim-fundamentals",
+    title: "BIM Fundamentals Tutorial — Effective Engineering Group",
+    description: "Build a clear foundation for BIM thinking, coordination, responsibility and project information quality.",
+  },
+  {
+    route: "/free-tutorials/navisworks",
+    title: "Navisworks Coordination Tutorial — Effective Engineering Group",
+    description: "A future learning path for turning federated model review into useful coordination decisions.",
+  },
+  {
+    route: "/free-tutorials/tekla-structures",
+    title: "Tekla Structures Tutorial — Effective Engineering Group",
+    description: "A future learning path for model-based steel detailing and structural information workflows.",
+  },
 ];
 
 function escape(value: string) {

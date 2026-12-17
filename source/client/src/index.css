@@ -3282,3 +3282,240 @@ img {
     padding: 22px;
   }
 }
+
+/* Free tutorials */
+.tutorial-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 60px;
+  padding-bottom: 72px;
+}
+.tutorial-intro-copy h2,
+.tutorial-library-callout h2,
+.tutorial-next-course h2 {
+  margin: 18px 0 16px;
+  font-family: var(--display);
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 450;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+.tutorial-intro-copy h2 em,
+.tutorial-library-callout h2 em,
+.tutorial-next-course h2 em {
+  color: var(--copper);
+  font-style: normal;
+}
+.tutorial-intro-copy p,
+.tutorial-library-callout p {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.tutorial-intro-stat {
+  align-self: end;
+  padding: 24px 0 0 24px;
+  border-left: 1px solid var(--copper);
+}
+.tutorial-intro-stat span {
+  display: block;
+  color: var(--copper);
+  font-family: var(--display);
+  font-size: 70px;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+}
+.tutorial-intro-stat p {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 100px;
+}
+.tutorial-card {
+  display: flex;
+  min-height: 420px;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.tutorial-card:hover {
+  border-color: var(--copper);
+  background: rgba(174, 126, 85, 0.06);
+  transform: translateY(-4px);
+}
+.tutorial-card-top,
+.tutorial-card-meta,
+.tutorial-course-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tutorial-number,
+.tutorial-card-category,
+.tutorial-level,
+.tutorial-card-meta,
+.tutorial-course-meta {
+  color: var(--copper);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tutorial-level.is-soon { color: var(--muted); }
+.tutorial-card-mark {
+  display: grid;
+  width: 92px;
+  height: 92px;
+  margin: 48px 0 26px;
+  place-items: center;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  color: var(--copper);
+  font-family: var(--display);
+  font-size: 31px;
+  letter-spacing: -0.08em;
+  transform: rotate(-8deg);
+}
+.tutorial-card-category { display: block; color: var(--muted); }
+.tutorial-card h2 {
+  margin: 12px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(25px, 2.3vw, 34px);
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+.tutorial-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.tutorial-card-meta {
+  margin-top: auto;
+  padding: 20px 0 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+}
+.tutorial-card .text-link { font-size: 10px; }
+.tutorial-library-callout,
+.tutorial-next-course {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 42px 0 92px;
+  border-top: 1px solid var(--line);
+}
+.tutorial-library-callout h2,
+.tutorial-next-course h2 { margin-bottom: 8px; font-size: clamp(30px, 3vw, 44px); }
+.tutorial-course-hero { padding-bottom: 80px; }
+.tutorial-breadcrumb {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 55px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tutorial-breadcrumb a { color: var(--copper); }
+.tutorial-course-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 60px;
+  align-items: end;
+}
+.tutorial-course-hero h1 {
+  margin: 18px 0 24px;
+  font-family: var(--display);
+  font-size: clamp(52px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.08em;
+}
+.tutorial-course-hero h1 em { color: var(--copper); font-style: normal; }
+.tutorial-course-lede {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.tutorial-course-meta {
+  justify-content: flex-start;
+  margin-top: 30px;
+  color: var(--text);
+}
+.tutorial-course-meta span + span { padding-left: 14px; border-left: 1px solid var(--line); }
+.tutorial-course-emblem {
+  display: grid;
+  width: 210px;
+  height: 210px;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  color: var(--copper);
+  transform: rotate(7deg);
+}
+.tutorial-course-emblem span { font-family: var(--display); font-size: 78px; line-height: 0.8; letter-spacing: -0.1em; }
+.tutorial-course-emblem small { margin-top: 17px; font-size: 8px; line-height: 1.45; text-align: center; letter-spacing: 0.16em; }
+.tutorial-course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 70px;
+  padding-bottom: 90px;
+}
+.tutorial-section-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--copper);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+.tutorial-course-main h2 { margin: 20px 0 14px; font-family: var(--display); font-size: clamp(34px, 4vw, 58px); font-weight: 450; line-height: 0.98; letter-spacing: -0.06em; }
+.tutorial-course-intro { max-width: 620px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.tutorial-lesson-list { display: grid; margin: 38px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.tutorial-lesson-list li { display: grid; grid-template-columns: 45px minmax(0, 1fr) 18px; gap: 15px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.tutorial-lesson-list li > span { color: var(--copper); font-size: 10px; }
+.tutorial-lesson-list strong { display: block; font-size: 13px; font-weight: 500; }
+.tutorial-lesson-list small { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; }
+.tutorial-lesson-list svg { color: var(--muted); }
+.tutorial-outcomes { margin-top: 56px; padding: 28px; border: 1px solid var(--line); background: rgba(174, 126, 85, 0.05); }
+.tutorial-outcomes ul { display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.tutorial-outcomes li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.tutorial-outcomes li svg { flex: 0 0 auto; color: var(--copper); }
+.tutorial-side-panel { padding: 27px; border: 1px solid var(--line); background: rgba(255,255,255,0.018); }
+.tutorial-side-panel + .tutorial-side-panel { margin-top: 18px; }
+.tutorial-side-panel > p { margin: 17px 0 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.tutorial-resource-list { display: grid; gap: 8px; }
+.tutorial-resource-link { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); color: var(--text); }
+.tutorial-resource-link:hover { color: var(--copper); }
+.tutorial-resource-icon { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--line); color: var(--copper); }
+.tutorial-resource-link strong { display: block; font-size: 11px; font-weight: 500; line-height: 1.35; }
+.tutorial-resource-link small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+.tutorial-side-note h3 { margin: 14px 0 24px; font-family: var(--display); font-size: 28px; font-weight: 450; line-height: 1; letter-spacing: -0.05em; }
+@media (max-width: 900px) {
+  .tutorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tutorial-course-layout { grid-template-columns: 1fr; gap: 35px; }
+}
+@media (max-width: 700px) {
+  .tutorial-intro, .tutorial-course-hero-grid { grid-template-columns: 1fr; gap: 35px; }
+  .tutorial-intro-stat { max-width: 280px; }
+  .tutorial-grid { grid-template-columns: 1fr; }
+  .tutorial-course-emblem { width: 150px; height: 150px; }
+  .tutorial-course-emblem span { font-size: 58px; }
+  .tutorial-library-callout, .tutorial-next-course { align-items: flex-start; flex-direction: column; }
+}
