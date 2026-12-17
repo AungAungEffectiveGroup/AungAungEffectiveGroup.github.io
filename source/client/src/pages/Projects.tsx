@@ -10,6 +10,7 @@ const categories = [
   "Infrastructure",
   "Industrial",
   "Residential",
+  "Oil & Gas",
 ];
 
 export default function Projects() {
@@ -24,13 +25,13 @@ export default function Projects() {
     <>
       <PageMeta
         title="Project Showcase — Effective Engineering Group"
-        description="Explore illustrative references for Structural Engineering, Civil & Infrastructure, MEP Engineering, and project consultancy."
+        description="Explore illustrative references for Structural Engineering, Civil & Infrastructure, MEP Engineering, Project Consultancy, and Oil & Gas work."
       />
       <PageHeading
         eyebrow="THE PROJECT SHOWCASE"
         title="Ideas take shape."
         accent="Purpose becomes place."
-        description="Illustrative references across commercial, infrastructure, industrial, and residential work. Project records are being curated."
+        description="Illustrative references across commercial, infrastructure, industrial, residential, and Oil & Gas work. Project records are being curated."
       />
       <section className="shell projects-section">
         <div className="filter-bar">

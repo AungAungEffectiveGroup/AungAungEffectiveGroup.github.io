@@ -10,13 +10,13 @@ export default function Services() {
     <>
       <PageMeta
         title="Engineering Services — Effective Engineering Group"
-        description="Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, and Project Consultancy for practical project decisions."
+        description="Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, Project Consultancy, and Oil & Gas engineering support."
       />
       <PageHeading
         eyebrow="OUR CAPABILITIES"
         title="Expertise, connected."
         accent="Possibilities, expanded."
-        description="Structural, civil, MEP, and project consultancy services that connect technical decisions from brief to delivery."
+        description="Structural, civil, MEP, project consultancy, and Oil & Gas services that connect technical decisions from brief to delivery."
       />
       <section className="shell service-list">
         {services.map((service, index) => (

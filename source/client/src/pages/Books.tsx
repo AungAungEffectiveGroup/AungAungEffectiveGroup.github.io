@@ -11,6 +11,49 @@ import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
 import Modal from "@/components/site/Modal";
 import { books, ebookCatalog, powerUserVolumes } from "@/data/content";
 
+function FoldableToc({
+  label,
+  chapters,
+  panelClassName,
+  heading,
+  numbered = false,
+}: {
+  label: string;
+  chapters?: string[];
+  panelClassName: string;
+  heading?: string;
+  numbered?: boolean;
+}) {
+  const chapterList = chapters ?? [];
+  const list = () => (
+    <ol className="ebook-toc-list">
+      {chapterList.map((chapter, index) => (
+        <li key={chapter}>
+          {numbered && <span>{String(index + 1).padStart(2, "0")}</span>}
+          {chapter}
+        </li>
+      ))}
+    </ol>
+  );
+
+  return (
+    <>
+      <article className={`${panelClassName} book-toc-desktop`}>
+        <details className="book-toc-foldable">
+          <summary><span className="ebook-panel-label">{label}</span><span>View chapters</span></summary>
+          {heading && <h3>{heading}</h3>}
+          {list()}
+        </details>
+      </article>
+      <article className={`${panelClassName} book-toc-mobile`}>
+        <span className="ebook-panel-label">{label}</span>
+        {heading && <h3>{heading}</h3>}
+        {list()}
+      </article>
+    </>
+  );
+}
+
 export default function Books() {
   const [selected, setSelected] = useState<(typeof books)[number] | null>(null);
   const featuredBook = ebookCatalog[0];
@@ -48,7 +91,9 @@ export default function Books() {
                     ? "#book-03"
                     : book.number.startsWith("03.")
                       ? "#book-03-volumes"
-                      : "/contact";
+                      : book.number === "04"
+                        ? "#book-04"
+                        : "/contact";
             return (
               <article className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
                 <span className="catalogue-number">{book.number}</span>
@@ -122,18 +167,13 @@ export default function Books() {
             The book is intended for educational use and is not a substitute for official Autodesk documentation, professional advice or project-specific standards.
           </p>
         </article>
-        <article className="ebook-detail-panel">
-          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
-          <h3>Inside the guide</h3>
-          <ol className="ebook-toc-list">
-            {featuredBook.chapters?.map((chapter, index) => (
-              <li key={chapter}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {chapter}
-              </li>
-            ))}
-          </ol>
-        </article>
+        <FoldableToc
+          label="TABLE OF CONTENTS"
+          heading="Inside the guide"
+          chapters={featuredBook.chapters}
+          panelClassName="ebook-detail-panel"
+          numbered
+        />
       </section>
 
       <section className="shell paid-book-detail" id="book-02">
@@ -161,14 +201,11 @@ export default function Books() {
           <span className="ebook-panel-label">ABOUT THIS BOOK</span>
           <p>{paidBook.about}</p>
         </article>
-        <article className="paid-book-panel">
-          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
-          <ol className="ebook-toc-list">
-            {paidBook.chapters?.map(chapter => (
-              <li key={chapter}>{chapter}</li>
-            ))}
-          </ol>
-        </article>
+        <FoldableToc
+          label="TABLE OF CONTENTS"
+          chapters={paidBook.chapters}
+          panelClassName="paid-book-panel"
+        />
       </section>
 
       <section className="shell paid-book-detail power-user-book-detail" id="book-03">
@@ -194,24 +231,24 @@ export default function Books() {
           <span className="ebook-panel-label">ABOUT THIS BOOK</span>
           <p>{powerUserBook.about}</p>
         </article>
-        <article className="paid-book-panel">
-          <span className="ebook-panel-label">VOLUME SET STRUCTURE</span>
-          <ol className="ebook-toc-list">
-            <li><span>01</span>Volume 1 — Chapters 01–03: AutoCAD Objects, Properties &amp; Layers</li>
-            <li><span>02</span>Volume 2 — Chapters 04–06: Text, Blocks &amp; Dimensions</li>
-            <li><span>03</span>Volume 3 — Chapters 07–08: Xrefs, Fields &amp; Dynamic Information</li>
-            <li><span>04</span>Volume 4 — Chapters 09–11: Professional CAD Standards &amp; Automation</li>
-            <li><span>05</span>Volume 5 — Chapters 12–13: Plot, Publish, Troubleshooting &amp; Quality Control</li>
-          </ol>
-        </article>
-        <article className="paid-book-panel">
-          <span className="ebook-panel-label">TABLE OF CONTENTS / VOLUME 1</span>
-          <ol className="ebook-toc-list">
-            {powerUserBook.chapters?.map((chapter, index) => (
-              <li key={chapter}><span>{String(index + 1).padStart(2, "0")}</span>{chapter}</li>
-            ))}
-          </ol>
-        </article>
+        <FoldableToc
+          label="VOLUME SET STRUCTURE"
+          chapters={[
+            "Volume 1 — Chapters 01–03: AutoCAD Objects, Properties & Layers",
+            "Volume 2 — Chapters 04–06: Text, Blocks & Dimensions",
+            "Volume 3 — Chapters 07–08: Xrefs, Fields & Dynamic Information",
+            "Volume 4 — Chapters 09–11: Professional CAD Standards & Automation",
+            "Volume 5 — Chapters 12–13: Plot, Publish, Troubleshooting & Quality Control",
+          ]}
+          panelClassName="paid-book-panel"
+          numbered
+        />
+        <FoldableToc
+          label="TABLE OF CONTENTS / VOLUME 1"
+          chapters={powerUserBook.chapters}
+          panelClassName="paid-book-panel"
+          numbered
+        />
       </section>
 
       <section className="shell power-user-volume-set" id="book-03-volumes">
@@ -273,14 +310,12 @@ export default function Books() {
           <span className="ebook-panel-label">ABOUT THIS BOOK</span>
           <p>{revitPowerUserBook.about}</p>
         </article>
-        <article className="paid-book-panel">
-          <span className="ebook-panel-label">TABLE OF CONTENTS</span>
-          <ol className="ebook-toc-list">
-            {revitPowerUserBook.chapters?.map((chapter, index) => (
-              <li key={chapter}><span>{String(index + 1).padStart(2, "0")}</span>{chapter}</li>
-            ))}
-          </ol>
-        </article>
+        <FoldableToc
+          label="TABLE OF CONTENTS"
+          chapters={revitPowerUserBook.chapters}
+          panelClassName="paid-book-panel"
+          numbered
+        />
       </section>
 
       <section className="shell books-section sample-resources-section">

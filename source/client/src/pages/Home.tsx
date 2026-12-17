@@ -11,11 +11,12 @@ import {
   Building2,
   Cable,
   Compass,
+  Factory,
   Plus,
 } from "lucide-react";
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
 import { services, projects, ebookCatalog } from "@/data/content";
-const icons = [Layers3, Building2, Cable, Compass];
+const icons = [Layers3, Building2, Cable, Compass, Factory];
 const homeEbooks = ebookCatalog;
 
 export default function Home() {
@@ -98,7 +99,7 @@ export default function Home() {
           </div>
           <div>
             <strong>
-              04<span>↗</span>
+              05<span>↗</span>
             </strong>
             <p>Connected engineering disciplines</p>
           </div>

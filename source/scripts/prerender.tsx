@@ -18,7 +18,7 @@ const pages = [
     route: "/services",
     title: "Engineering Services — Effective Engineering Group",
     description:
-      "Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, and Project Consultancy for practical project decisions.",
+      "Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, Project Consultancy, and Oil & Gas engineering support.",
   },
   {
     route: "/projects",

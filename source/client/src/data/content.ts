@@ -68,6 +68,20 @@ export const services: {
       "Risk and decision tracking",
     ],
   },
+  {
+    id: "oil-gas",
+    number: "05",
+    title: "Oil & Gas",
+    short: "Engineering support for complex industrial facilities.",
+    description:
+      "Engineering coordination for plant, equipment, structures, utilities, and project interfaces, with safety, access, maintainability, and delivery constraints considered from the brief onward.",
+    deliverables: [
+      "Plant and equipment interface reviews",
+      "Structural and utility coordination",
+      "Access, maintenance, and constructability reviews",
+      "Technical documentation and project decision support",
+    ],
+  },
 ];
 
 export const projects = caseStudies.map(caseStudy => ({

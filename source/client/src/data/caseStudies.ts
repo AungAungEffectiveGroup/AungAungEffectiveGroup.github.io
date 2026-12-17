@@ -1,7 +1,7 @@
 export type CaseStudy = {
   id: string;
   title: string;
-  category: "Commercial" | "Infrastructure" | "Industrial" | "Residential";
+  category: "Commercial" | "Infrastructure" | "Industrial" | "Residential" | "Oil & Gas";
   location: string | null;
   year: string | null;
   client: string | null;
@@ -117,6 +117,31 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "Draft outcome: a coordinated concept basis for a future residential project reference, pending verified information.",
+    status: "illustrative-draft",
+  },
+  {
+    id: "oil-gas-facilities",
+    title: "Oil & Gas facilities",
+    category: "Oil & Gas",
+    location: null,
+    year: null,
+    client: null,
+    disciplines: ["Structural Engineering", "MEP Engineering", "Project Consultancy"],
+    standardsAndTools: ["Plant interface review", "Equipment coordination", "Constructability review"],
+    coverImage: "/images/project-industrial.jpg",
+    summary:
+      "Illustrative Oil & Gas reference focused on plant interfaces, equipment support, utilities, access, and maintainability.",
+    challenge:
+      "Draft challenge: confirm the actual facility type, process requirements, equipment data, operating constraints, and applicable project standards for a documented reference.",
+    solution:
+      "Draft solution: coordinate structures, equipment, utilities, access, and maintenance requirements around the plant and delivery sequence.",
+    deliverables: [
+      "Plant and equipment interface reviews",
+      "Structural and utility coordination",
+      "Access, maintenance, and constructability reviews",
+    ],
+    outcome:
+      "Draft outcome: a coordinated engineering basis for future development, subject to verified project information and applicable standards.",
     status: "illustrative-draft",
   },
 ];
