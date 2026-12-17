@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import {
   ArrowRight,
   ArrowUpRight,
   ArrowDown,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   Layers3,
   Building2,
   Cable,
@@ -13,8 +16,20 @@ import {
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
 import { services, projects, ebookCatalog } from "@/data/content";
 const icons = [Layers3, Building2, Cable, Compass];
+const homeEbooks = ebookCatalog.filter(book => book.number.includes("."));
 
 export default function Home() {
+  const [activeEbookIndex, setActiveEbookIndex] = useState(0);
+  const activeEbook = homeEbooks[activeEbookIndex];
+
+  const showPreviousEbook = () => {
+    setActiveEbookIndex(index => (index - 1 + homeEbooks.length) % homeEbooks.length);
+  };
+
+  const showNextEbook = () => {
+    setActiveEbookIndex(index => (index + 1) % homeEbooks.length);
+  };
+
   return (
     <>
       <PageMeta
@@ -170,32 +185,54 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="home-ebooks-grid">
-            {ebookCatalog.filter(book => book.number.includes(".")).map(book => (
-              <Link
-                href="/books"
-                className="home-ebook-card"
-                key={book.number}
-                aria-label={`${book.title} — ${book.status === "free" ? "free PDF" : book.price ?? "coming soon"}`}
-              >
-                {book.cover ? (
-                  <div className="home-ebook-cover">
-                    <img src={book.cover} alt={`${book.title} cover`} loading="lazy" />
-                  </div>
-                ) : (
-                  <div className="home-ebook-cover home-ebook-cover-placeholder">
-                    <strong>{book.number}</strong>
-                    <span>COMING SOON</span>
-                  </div>
-                )}
-                <div className="home-ebook-meta">
-                  <span>BOOK {book.number}</span>
-                  <span>{book.status === "free" ? "FREE PDF" : book.price ?? "PAID VERSION"}</span>
+          <div className="home-ebooks-carousel" aria-label="Browse eBooks written by Aung Myat Kyaw">
+            <button
+              type="button"
+              className="home-ebooks-arrow"
+              onClick={showPreviousEbook}
+              aria-label="Previous eBook"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <Link
+              href="/books"
+              className="home-ebook-card"
+              key={activeEbook.number}
+              aria-live="polite"
+              aria-label={`${activeEbook.title} — ${activeEbook.status === "free" ? "free PDF" : activeEbook.price ?? "coming soon"}`}
+            >
+              {activeEbook.cover ? (
+                <div className="home-ebook-cover">
+                  <img src={activeEbook.cover} alt={`${activeEbook.title} cover`} loading="lazy" />
                 </div>
-                <h3>{book.title}</h3>
+              ) : (
+                <div className="home-ebook-cover home-ebook-cover-placeholder">
+                  <strong>{activeEbook.number}</strong>
+                  <span>COMING SOON</span>
+                </div>
+              )}
+              <div className="home-ebook-copy">
+                <div className="home-ebook-meta">
+                  <span>BOOK {activeEbook.number}</span>
+                  <span>{activeEbook.status === "free" ? "FREE PDF" : activeEbook.price ?? "PAID VERSION"}</span>
+                </div>
+                <h3>{activeEbook.title}</h3>
                 <span className="text-link">Explore book <ArrowUpRight size={16} /></span>
-              </Link>
-            ))}
+              </div>
+            </Link>
+            <button
+              type="button"
+              className="home-ebooks-arrow"
+              onClick={showNextEbook}
+              aria-label="Next eBook"
+            >
+              <ChevronRight size={22} />
+            </button>
+            <div className="home-ebooks-counter" aria-hidden="true">
+              <span>{String(activeEbookIndex + 1).padStart(2, "0")}</span>
+              <i />
+              <span>{String(homeEbooks.length).padStart(2, "0")}</span>
+            </div>
           </div>
         </div>
       </section>

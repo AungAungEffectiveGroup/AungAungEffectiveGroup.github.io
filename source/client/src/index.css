@@ -2648,14 +2648,35 @@ img {
   background: var(--surface-deep);
   border-block: 1px solid var(--line);
 }
-.home-ebooks-grid {
+.home-ebooks-carousel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: 48px minmax(0, 760px) 48px;
+  grid-template-rows: auto 22px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.home-ebooks-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 50%;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.home-ebooks-arrow:hover {
+  color: var(--foreground);
+  border-color: var(--copper);
+  background: var(--background);
 }
 .home-ebook-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+  gap: 30px;
   min-width: 0;
-  padding: 18px;
+  padding: 24px;
   border: 1px solid var(--line);
   background: var(--background);
   transition: border-color 0.2s, transform 0.2s;
@@ -2666,7 +2687,7 @@ img {
 }
 .home-ebook-cover {
   aspect-ratio: 0.72;
-  max-height: 330px;
+  max-height: 350px;
   overflow: hidden;
   background: #1c1d1a;
 }
@@ -2695,6 +2716,12 @@ img {
   font-size: 8px;
   letter-spacing: 0.14em;
 }
+.home-ebook-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
 .home-ebook-meta {
   display: flex;
   justify-content: space-between;
@@ -2717,6 +2744,27 @@ img {
 }
 .home-ebook-card > .text-link {
   font-size: 10px;
+}
+.home-ebook-copy > .text-link {
+  margin-top: auto;
+}
+.home-ebooks-counter {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+.home-ebooks-counter span:first-child {
+  color: var(--copper);
+}
+.home-ebooks-counter i {
+  width: 32px;
+  height: 1px;
+  background: var(--line);
 }
 .power-user-volume-set {
   padding: 20px 0 95px;
@@ -2810,9 +2858,13 @@ img {
   .power-user-volume-grid {
     grid-template-columns: 1fr;
   }
-  .home-ebooks-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+  .home-ebooks-carousel {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: 10px;
+  }
+  .home-ebooks-arrow {
+    width: 36px;
+    height: 36px;
   }
 }
 @media (max-width: 560px) {
@@ -2861,10 +2913,6 @@ img {
     min-height: 29px;
     padding: 0 6px;
   }
-  .home-ebooks-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
   .home-ebook-card {
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr);
@@ -2881,6 +2929,9 @@ img {
   .home-ebook-card h3 {
     margin: 9px 0 10px;
     font-size: 18px;
+  }
+  .home-ebooks-counter {
+    grid-column: 2;
   }
 }
 
