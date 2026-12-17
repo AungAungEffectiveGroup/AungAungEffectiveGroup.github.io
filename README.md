@@ -36,6 +36,10 @@ Run these commands in this repository's working copy. The copy command preserves
 
 Page components are in `source/client/src/pages/`, the visual system is in `source/client/src/index.css`, and editable text and showcase data are in `source/client/src/data/content.ts`. Sample downloads live in `source/client/public/resources/`. Photography provenance and content boundaries are documented in `source/CONTENT_NOTES.md`. Manus-only runtime configuration and debug exports are omitted from the standalone GitHub Pages build.
 
+## YouTube tutorial series
+
+The reusable `Microsoft Office to Control Project` tutorial page is available at `/free-tutorials/microsoft-office-control-project`. It provides Word, Excel and PowerPoint tabs, privacy-enhanced YouTube playlist embeds, lesson-level playback, live curriculum search and a responsive mobile table. Configure playlist IDs, lesson video IDs and durations in `source/client/src/data/officeTutorial.ts`. See [`source/docs/REACT_YOUTUBE_TUTORIAL_GUIDE.md`](source/docs/REACT_YOUTUBE_TUTORIAL_GUIDE.md) for the data shape, responsive behavior, route/prerender requirements, validation commands and deployment checklist.
+
 ## Existing company contact information
 
 The previous repository README supplied these contacts, retained here for reference:
