@@ -128,7 +128,7 @@ export const caseStudies: CaseStudy[] = [
     client: null,
     disciplines: ["Structural Engineering", "MEP Engineering", "Project Consultancy"],
     standardsAndTools: ["Plant interface review", "Equipment coordination", "Constructability review"],
-    coverImage: "/images/project-industrial.jpg",
+    coverImage: "/images/project-oil-gas.jpg",
     summary:
       "Illustrative Oil & Gas reference focused on plant interfaces, equipment support, utilities, access, and maintainability.",
     challenge:

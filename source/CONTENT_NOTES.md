@@ -12,4 +12,6 @@ Infrastructure reference: https://unsplash.com/s/photos/concrete-bridge (image s
 Industrial reference: Unsplash image search title: Modern building with glass facade at night.
 Residential reference: Unsplash image search title: Modern concrete house on stilts amidst rocky, green landscape (free result).
 
+Oil & Gas reference: “Anacortes Refinery 31911.JPG” by Walter Siegmund, https://commons.wikimedia.org/wiki/File:Anacortes_Refinery_31911.JPG (source page visited; CC BY-SA 3.0 and GFDL 1.2+). The copied asset is `client/public/images/project-oil-gas.jpg` and is used only as an illustrative facility reference, not as evidence of company involvement.
+
 License information: https://unsplash.com/license. Photographs are copied into client/public/images and resized proportionally for site performance.
