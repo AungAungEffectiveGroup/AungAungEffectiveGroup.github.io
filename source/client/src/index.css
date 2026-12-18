@@ -3586,3 +3586,29 @@ img {
 .office-curriculum-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding: 56px 0 24px; }.office-curriculum-head h2 { margin-top: 15px; font-family: var(--display); font-size: clamp(31px, 4vw, 55px); font-weight: 450; line-height: .98; letter-spacing: -.06em; }.office-search { display: flex; width: min(330px, 100%); align-items: center; gap: 10px; padding: 12px 13px; border: 1px solid var(--line); color: var(--muted); }.office-search:focus-within { border-color: var(--copper); }.office-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 11px; }.office-search input::placeholder { color: var(--muted); }
 .office-table-scroll { overflow-x: auto; border-top: 1px solid var(--line); }.office-table { width: 100%; min-width: 650px; border-collapse: collapse; }.office-table th { padding: 13px 12px; color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: .12em; text-align: left; text-transform: uppercase; }.office-table th:first-child, .office-table td:first-child { padding-left: 0; }.office-table th:last-child, .office-table td:last-child { padding-right: 0; text-align: right; }.office-table td { padding: 16px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }.office-table tr { transition: background .18s; }.office-table tbody tr:hover, .office-table tbody tr.is-selected { background: rgba(174,126,85,.06); }.office-table tbody tr.is-selected td { color: var(--text); }.office-table td strong { display: block; color: var(--text); font-size: 12px; font-weight: 500; }.office-table td small { display: block; margin-top: 5px; color: var(--copper); font-size: 9px; }.office-lesson-number { color: var(--copper); font-size: 10px; letter-spacing: .08em; }.office-play-button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; }.office-play-button:hover, .is-selected .office-play-button { border-color: var(--copper); color: var(--copper); }.office-empty { padding: 34px 0 !important; color: var(--muted); text-align: center !important; }.office-config-note { margin-top: 17px; color: var(--muted); font-size: 10px; line-height: 1.7; }.tutorial-outcome-list { display: grid; gap: 14px; max-width: 620px; margin: 25px 0 0; padding: 0; list-style: none; }.tutorial-outcome-list li { display: flex; gap: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }.tutorial-outcome-list svg { flex: 0 0 auto; color: var(--copper); }
 @media (max-width: 700px) { .office-tabs { gap: 6px; }.office-tab { display: block; padding: 13px 10px; font-size: 10px; line-height: 1.25; }.office-tab span { display: block; margin-bottom: 7px; }.office-series-note { grid-template-columns: 1fr; gap: 9px; padding-bottom: 25px; }.office-curriculum-head { display: grid; align-items: start; gap: 22px; padding-top: 42px; }.office-search { width: 100%; }.office-table td { padding-top: 14px; padding-bottom: 14px; }.office-config-note { font-size: 9px; } }
+
+/* Resource hubs */
+.resource-hub-section { padding-top: 25px; padding-bottom: 85px; }
+.resource-hub-intro { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0 35px; border-bottom: 1px solid var(--border); }
+.resource-hub-intro .eyebrow { margin: 2px 0 0; }
+.resource-hub-intro p { max-width: 650px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.resource-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 42px; }
+.resource-card { overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.resource-card-image { position: relative; aspect-ratio: 1.8; overflow: hidden; background: var(--surface-deep); }
+.resource-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s, filter .5s; }
+.resource-card:hover .resource-card-image img { transform: scale(1.025); filter: brightness(1.08); }
+.resource-card-status { position: absolute; top: 17px; right: 17px; padding: 7px 10px; border: 1px solid #eeefeb55; background: #111614b8; color: #eeefeb; font-size: 8px; letter-spacing: .12em; }
+.resource-card-body { padding: 25px 25px 23px; }
+.resource-card-body h2 { max-width: 520px; margin-top: 12px; font-size: clamp(22px, 2.25vw, 31px); line-height: 1.08; letter-spacing: -.04em; }
+.resource-card-body > p { max-width: 520px; margin-top: 15px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.resource-card-details { display: grid; gap: 9px; margin: 22px 0 25px; padding: 20px 0 0; border-top: 1px solid var(--border); list-style: none; }
+.resource-card-details li { display: flex; gap: 9px; align-items: flex-start; color: var(--muted); font-size: 11px; }
+.resource-card-details svg { flex: 0 0 auto; color: var(--copper); }
+.resource-card-footer { min-height: 24px; }
+.resource-card-placeholder { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; letter-spacing: .03em; }
+.resource-hub-note { margin-top: 42px; }
+@media (max-width: 700px) {
+  .resource-hub-intro { grid-template-columns: 1fr; gap: 11px; padding-bottom: 26px; }
+  .resource-card-grid { grid-template-columns: 1fr; gap: 20px; padding-top: 30px; }
+  .resource-card-body { padding: 22px 20px 20px; }
+}

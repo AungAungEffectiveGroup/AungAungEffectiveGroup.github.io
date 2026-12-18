@@ -50,6 +50,18 @@ const pages = [
     description: "Explore free CAD, BIM and engineering technology tutorials from Effective Engineering Group.",
   },
   {
+    route: "/free-resources",
+    title: "Free Resources — Effective Engineering Group",
+    description:
+      "Explore free engineering, CAD and BIM resources including Custom Hatch Patterns, Static Block Library, Dynamic Block Library and free eBooks.",
+  },
+  {
+    route: "/recommended-web-resources",
+    title: "Recommended Web Resources — Effective Engineering Group",
+    description:
+      "Browse recommended web resources for YouTube engineering tutorials, training playlists, premium courses and subscription learning platforms.",
+  },
+  {
     route: "/free-tutorials/microsoft-office-control-project",
     title: "Microsoft Office to Control Project Tutorial — Effective Engineering Group",
     description: "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",

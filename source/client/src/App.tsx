@@ -9,6 +9,8 @@ import Books from "./pages/Books";
 import Contact from "./pages/Contact";
 import Payment from "./pages/Payment";
 import FreeTutorials from "./pages/FreeTutorials";
+import ResourceHub from "./pages/ResourceHub";
+import { resourcePages } from "./data/resourcePages";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -25,6 +27,12 @@ export default function App() {
             <Route path="/payment" component={Payment} />
             <Route path="/free-tutorials" component={FreeTutorials} />
             <Route path="/free-tutorials/:slug" component={FreeTutorials} />
+            <Route path="/free-resources">
+              <ResourceHub page={resourcePages.free} />
+            </Route>
+            <Route path="/recommended-web-resources">
+              <ResourceHub page={resourcePages.web} />
+            </Route>
             <Route path="/index.html" component={Home} />
             <Route path="/services.html" component={Services} />
             <Route path="/projects.html" component={Projects} />
