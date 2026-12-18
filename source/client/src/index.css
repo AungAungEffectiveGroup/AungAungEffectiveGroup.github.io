@@ -321,6 +321,31 @@ img {
   gap: 24px;
   align-items: center;
 }
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 18px;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.language-switcher button,
+.mobile-language-switcher button {
+  padding: 4px 2px;
+  color: inherit;
+  transition: color 0.2s;
+}
+.language-switcher button:hover,
+.language-switcher button.active,
+.mobile-language-switcher button:hover,
+.mobile-language-switcher button.active {
+  color: var(--copper);
+}
+.mobile-language-switcher {
+  display: none;
+}
 .theme-button {
   display: grid;
   place-items: center;
@@ -1684,7 +1709,10 @@ img {
     gap: 14px;
   }
   .theme-button {
-    padding-right: 14px;
+    padding-right: 8px;
+  }
+  .language-switcher {
+    padding-right: 8px;
   }
   .service-card {
     padding: 24px 18px 20px;
@@ -1913,7 +1941,8 @@ img {
     height: 74px;
   }
   .desktop-nav,
-  .header-cta {
+  .header-cta,
+  .language-switcher {
     display: none;
   }
   .brand-wordmark {
@@ -1965,6 +1994,20 @@ img {
   }
   .mobile-nav a:last-child {
     border: none;
+  }
+  .mobile-language-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0 5px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .mobile-language-switcher > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
   .hero,
   .hero-inner {

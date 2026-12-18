@@ -16,15 +16,20 @@ import {
 } from "lucide-react";
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
 import { services, projects, ebookCatalog } from "@/data/content";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { localize } from "@/data/language";
 const icons = [Layers3, Building2, Cable, Compass, Factory];
 const homeEbooks = ebookCatalog;
 
 export default function Home() {
   const [activeEbookIndex, setActiveEbookIndex] = useState(0);
+  const { language } = useLanguage();
   const activeEbook = homeEbooks[activeEbookIndex];
 
   const showPreviousEbook = () => {
-    setActiveEbookIndex(index => (index - 1 + homeEbooks.length) % homeEbooks.length);
+    setActiveEbookIndex(
+      index => (index - 1 + homeEbooks.length) % homeEbooks.length
+    );
   };
 
   const showNextEbook = () => {
@@ -50,43 +55,61 @@ export default function Home() {
           <div className="hero-content">
             <div className="eyebrow">
               <span />
-              ENGINEERING EXCELLENCE SINCE 2012
+              {language === "my"
+                ? "2012 ခုနှစ်မှစတင်သော ENGINEERING အရည်အသွေး"
+                : "ENGINEERING EXCELLENCE SINCE 2012"}
             </div>
             <h1>
-              Engineering
+              {language === "my" ? "Engineering ကို" : "Engineering"}
               <br />
-              what’s <em>next.</em>
+              {language === "my" ? "နောက်တစ်ဆင့်ကို " : "what’s "}
+              <em>{language === "my" ? "အတူဖော်ဆောင်ပါ။" : "next."}</em>
             </h1>
             <p>
-              Turning complex challenges into lasting solutions.
+              {language === "my"
+                ? "ရှုပ်ထွေးသော စိန်ခေါ်မှုများကို ရေရှည်အသုံးဝင်မည့် ဖြေရှင်းချက်များအဖြစ် ပြောင်းလဲပေးပါသည်။"
+                : "Turning complex challenges into lasting solutions."}
               <br className="desktop-break" /> Precision in every detail.
-              Purpose in every project.
+              {language === "my"
+                ? "Project တိုင်းတွင် ရည်ရွယ်ချက်ရှိစွာ ဆောင်ရွက်ပါသည်။"
+                : "Purpose in every project."}
             </p>
             <div className="hero-buttons">
               <Link href="/services" className="button button-copper">
-                Explore Our Services <ArrowUpRight size={18} />
+                {localize("Explore Our Services", language)}{" "}
+                <ArrowUpRight size={18} />
               </Link>
               <Link href="/projects" className="button button-plain">
-                View Projects <ArrowRight size={18} />
+                {localize("View Projects", language)} <ArrowRight size={18} />
               </Link>
             </div>
           </div>
-          <div className="hero-side-label">STRUCTURE MEETS SYSTEMS</div>
+          <div className="hero-side-label">
+            {language === "my"
+              ? "STRUCTURE နှင့် SYSTEMS ပေါင်းစည်းမှု"
+              : "STRUCTURE MEETS SYSTEMS"}
+          </div>
           <div className="hero-bottom">
             <a href="#expertise" className="scroll-cue">
               <span className="scroll-circle">
                 <ArrowDown size={15} />
               </span>
-              SCROLL TO EXPLORE
+              {language === "my"
+                ? "လေ့လာရန် Scroll လုပ်ပါ"
+                : "SCROLL TO EXPLORE"}
             </a>
             <span className="hero-image-caption">
-              <span className="small-cross">+</span> STRUCTURE, SYSTEMS,
-              AND DELIVERY
+              <span className="small-cross">+</span>{" "}
+              {language === "my"
+                ? "STRUCTURE, SYSTEMS နှင့် DELIVERY"
+                : "STRUCTURE, SYSTEMS, AND DELIVERY"}
             </span>
           </div>
         </div>
         <div className="hero-coordinate" aria-hidden="true">
-          EEG — 01 / ENGINEERED FOR TOMORROW
+          {language === "my"
+            ? "EEG — 01 / မနက်ဖြန်အတွက် ဖန်တီးထားသည်"
+            : "EEG — 01 / ENGINEERED FOR TOMORROW"}
         </div>
       </section>
       <section className="principles-strip">
@@ -95,26 +118,44 @@ export default function Home() {
             <strong>
               2012<span>↗</span>
             </strong>
-            <p>A foundation of excellence</p>
+            <p>
+              {language === "my"
+                ? "အရည်အသွေးအပေါ် အခြေခံထားသည်"
+                : "A foundation of excellence"}
+            </p>
           </div>
           <div>
             <strong>
               05<span>↗</span>
             </strong>
-            <p>Connected engineering disciplines</p>
+            <p>
+              {language === "my"
+                ? "ချိတ်ဆက်ထားသော Engineering disciplines"
+                : "Connected engineering disciplines"}
+            </p>
           </div>
           <div>
             <strong>
               One<span>↗</span>
             </strong>
-            <p>Integrated delivery across disciplines</p>
+            <p>
+              {language === "my"
+                ? "Discipline များအကြား Integrated delivery"
+                : "Integrated delivery across disciplines"}
+            </p>
           </div>
           <div className="strip-message">
             <span className="small-cross">+</span>
             <p>
-              Built on precision.
+              {language === "my"
+                ? "တိကျမှုအပေါ် တည်ဆောက်ထားသည်။"
+                : "Built on precision."}
               <br />
-              <b>Driven by possibility.</b>
+              <b>
+                {language === "my"
+                  ? "ဖြစ်နိုင်ခြေများဖြင့် ရှေ့ဆက်သည်။"
+                  : "Driven by possibility."}
+              </b>
             </p>
           </div>
         </div>
@@ -124,22 +165,31 @@ export default function Home() {
           <div>
             <div className="eyebrow">
               <span />
-              OUR EXPERTISE
+              {localize("OUR EXPERTISE", language)}
             </div>
             <h2>
-              Engineering disciplines.
+              {language === "my"
+                ? "Engineering disciplines များ။"
+                : "Engineering disciplines."}
               <br />
-              <em>Specific outcomes.</em>
+              <em>
+                {language === "my" ? "တိကျသော ရလဒ်များ။" : "Specific outcomes."}
+              </em>
             </h2>
           </div>
           <div className="section-top-right">
             <p>
-              Structural, civil, MEP and project consultancy.
+              {language === "my"
+                ? "Structural, Civil, MEP နှင့် Project Consultancy။"
+                : "Structural, civil, MEP and project consultancy."}
               <br />
-              Practical decisions at every scale.
+              {language === "my"
+                ? "အဆင့်တိုင်းတွင် လက်တွေ့ကျသော ဆုံးဖြတ်ချက်များ။"
+                : "Practical decisions at every scale."}
             </p>
             <Link href="/services" className="text-link">
-              Discover our capabilities <ArrowUpRight size={17} />
+              {localize("Discover our capabilities", language)}{" "}
+              <ArrowUpRight size={17} />
             </Link>
           </div>
         </div>
@@ -163,30 +213,47 @@ export default function Home() {
           })}
         </div>
       </section>
-      <section className="home-ebooks-section section" aria-labelledby="home-ebooks-title">
+      <section
+        className="home-ebooks-section section"
+        aria-labelledby="home-ebooks-title"
+      >
         <div className="shell">
           <div className="section-top">
             <div>
               <div className="eyebrow">
                 <BookOpen size={18} />
-                eBOOKS WRITTEN BY AUNG MYAT KYAW
+                {language === "my"
+                  ? "AUNG MYAT KYAW ရေးသားသော eBOOKS များ"
+                  : "eBOOKS WRITTEN BY AUNG MYAT KYAW"}
               </div>
               <h2 id="home-ebooks-title">
-                Applied knowledge.
+                {language === "my"
+                  ? "လက်တွေ့အသုံးချနိုင်သော Knowledge။"
+                  : "Applied knowledge."}
                 <br />
-                <em>For working teams.</em>
+                <em>
+                  {language === "my"
+                    ? "Working teams အတွက်။"
+                    : "For working teams."}
+                </em>
               </h2>
             </div>
             <div className="section-top-right">
               <p>
-                CAD, BIM and design-technology eBooks by Aung Myat Kyaw, with free, paid and upcoming titles.
+                {language === "my"
+                  ? "Aung Myat Kyaw ရေးသားသော CAD, BIM နှင့် Design-technology eBooks များကို Free, Paid နှင့် Upcoming titles အဖြစ် လေ့လာနိုင်ပါသည်။"
+                  : "CAD, BIM and design-technology eBooks by Aung Myat Kyaw, with free, paid and upcoming titles."}
               </p>
               <Link href="/books" className="text-link">
-                View the complete catalogue <ArrowUpRight size={17} />
+                {localize("View the complete catalogue", language)}{" "}
+                <ArrowUpRight size={17} />
               </Link>
             </div>
           </div>
-          <div className="home-ebooks-carousel" aria-label="Browse eBooks written by Aung Myat Kyaw">
+          <div
+            className="home-ebooks-carousel"
+            aria-label="Browse eBooks written by Aung Myat Kyaw"
+          >
             <button
               type="button"
               className="home-ebooks-arrow"
@@ -200,11 +267,15 @@ export default function Home() {
               className="home-ebook-card"
               key={activeEbook.number}
               aria-live="polite"
-              aria-label={`${activeEbook.title} — ${activeEbook.status === "free" ? "free PDF" : activeEbook.price ?? "coming soon"}`}
+              aria-label={`${activeEbook.title} — ${activeEbook.status === "free" ? "free PDF" : (activeEbook.price ?? "coming soon")}`}
             >
               {activeEbook.cover ? (
                 <div className="home-ebook-cover">
-                  <img src={activeEbook.cover} alt={`${activeEbook.title} cover`} loading="lazy" />
+                  <img
+                    src={activeEbook.cover}
+                    alt={`${activeEbook.title} cover`}
+                    loading="lazy"
+                  />
                 </div>
               ) : (
                 <div className="home-ebook-cover home-ebook-cover-placeholder">
@@ -215,10 +286,16 @@ export default function Home() {
               <div className="home-ebook-copy">
                 <div className="home-ebook-meta">
                   <span>BOOK {activeEbook.number}</span>
-                  <span>{activeEbook.status === "free" ? "FREE PDF" : activeEbook.price ?? "PAID VERSION"}</span>
+                  <span>
+                    {activeEbook.status === "free"
+                      ? "FREE PDF"
+                      : (activeEbook.price ?? "PAID VERSION")}
+                  </span>
                 </div>
                 <h3>{activeEbook.title}</h3>
-                <span className="text-link">Explore book <ArrowUpRight size={16} /></span>
+                <span className="text-link">
+                  Explore book <ArrowUpRight size={16} />
+                </span>
               </div>
             </Link>
             <button
@@ -277,7 +354,8 @@ export default function Home() {
             ))}
           </div>
           <p className="showcase-note">
-            Illustrative references for integrated structural, civil, and building-systems studies.
+            Illustrative references for integrated structural, civil, and
+            building-systems studies.
           </p>
         </div>
       </section>
@@ -307,10 +385,13 @@ export default function Home() {
             <em>A coordinated approach.</em>
           </h2>
           <p>
-            Good engineering starts with the brief, the site, the people who use the space, and the decisions that shape delivery.
+            Good engineering starts with the brief, the site, the people who use
+            the space, and the decisions that shape delivery.
           </p>
           <p>
-            Effective Engineering Group connects structural, civil, MEP, and project decisions so the technical work supports construction and long-term use.
+            Effective Engineering Group connects structural, civil, MEP, and
+            project decisions so the technical work supports construction and
+            long-term use.
           </p>
           <Link href="/contact" className="text-link">
             Let’s shape what comes next <ArrowUpRight size={17} />
