@@ -1,4 +1,12 @@
+# PDF files send X-Robots-Tag: noindex so Google can remove discovered PDF URLs.
+# Keep Googlebot crawlable for now so it can read that header; this is not access control.
+User-agent: Googlebot
+Allow: /books/*.pdf$
+Allow: /resources/*.pdf$
+
 User-agent: *
 Allow: /
+Disallow: /books/*.pdf$
+Disallow: /resources/*.pdf$
 
 Sitemap: https://effectivegroup.org/sitemap.xml

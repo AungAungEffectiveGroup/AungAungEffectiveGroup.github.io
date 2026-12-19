@@ -179,6 +179,10 @@ const sitemap =
 await writeFile(path.join(output, "sitemap.xml"), sitemap);
 await writeFile(
   path.join(output, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
+  `# PDF files send X-Robots-Tag: noindex so Google can remove discovered PDF URLs.\n` +
+    `# Keep Googlebot crawlable for now so it can read that header; this is not access control.\n` +
+    `User-agent: Googlebot\nAllow: /books/*.pdf$\nAllow: /resources/*.pdf$\n\n` +
+    `User-agent: *\nAllow: /\nDisallow: /books/*.pdf$\nDisallow: /resources/*.pdf$\n\n` +
+    `Sitemap: ${site}/sitemap.xml\n`
 );
 console.log("Wrote sitemap.xml and robots.txt");
