@@ -62,7 +62,7 @@ export default function Home() {
             <h1>
               {language === "my" ? "Engineering ကို" : "Engineering"}
               <br />
-              {language === "my" ? "နောက်တစ်ဆင့်ကို " : "what’s "}
+              {language === "my" ? "နောက်တစ်ဆင့်သို့ " : "what’s "}
               <em>{language === "my" ? "အတူဖော်ဆောင်ပါ။" : "next."}</em>
             </h1>
             <p>
