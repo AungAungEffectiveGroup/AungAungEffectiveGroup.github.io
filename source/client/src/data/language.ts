@@ -76,6 +76,9 @@ const translations: Record<string, string> = {
   "View chapters": "အခန်းများကို ကြည့်ရန်",
   "Download PDF": "PDF Download လုပ်ရန်",
   "Read more": "ဆက်ဖတ်ရန်",
+  "TABLE OF CONTENTS": "မာတိကာ",
+  "VOLUME SET STRUCTURE": "Volume set ဖွဲ့စည်းပုံ",
+  "TABLE OF CONTENTS / VOLUME 1": "မာတိကာ / Volume 1",
 };
 
 export function localize(text: string, language: Language): string {
