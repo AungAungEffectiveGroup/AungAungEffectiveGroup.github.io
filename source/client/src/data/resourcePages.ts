@@ -101,8 +101,6 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         details: ["Playlist links", "Topic categories", "Beginner to advanced paths"],
         image: "/images/resource-placeholder-youtube.svg",
         imageAlt: "Temporary abstract placeholder for a YouTube tutorial playlist collection",
-        href: "/free-tutorials",
-        actionLabel: "Explore free tutorials",
         status: "CURATING",
       },
       {

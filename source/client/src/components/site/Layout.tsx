@@ -10,8 +10,6 @@ export const navigation = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/books", label: "Books" },
-  { href: "/free-tutorials", label: "Free Tutorials" },
-  { href: "/free-resources", label: "Free Resources" },
   { href: "/recommended-web-resources", label: "Web Resources" },
   { href: "/contact", label: "Contact" },
 ];

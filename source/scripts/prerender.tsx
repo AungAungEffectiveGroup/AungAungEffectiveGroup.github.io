@@ -45,66 +45,10 @@ const pages = [
       "Contact Effective Engineering Group through social media to get the CAD Manager Handbook, priced at MMK 20,000.",
   },
   {
-    route: "/free-tutorials",
-    title: "Free Tutorials — Effective Engineering Group",
-    description: "Explore free CAD, BIM and engineering technology tutorials from Effective Engineering Group.",
-  },
-  {
-    route: "/free-resources",
-    title: "Free Resources — Effective Engineering Group",
-    description:
-      "Explore free engineering, CAD and BIM resources including Custom Hatch Patterns, Static Block Library, Dynamic Block Library and free eBooks.",
-  },
-  {
     route: "/recommended-web-resources",
     title: "Recommended Web Resources — Effective Engineering Group",
     description:
       "Browse recommended web resources for YouTube engineering tutorials, training playlists, premium courses and subscription learning platforms.",
-  },
-  {
-    route: "/free-tutorials/microsoft-office-control-project",
-    title: "Microsoft Office to Control Project Tutorial — Effective Engineering Group",
-    description: "A practical path for connecting Microsoft Office tools with project briefs, registers, decisions, reporting and everyday project control.",
-  },
-  {
-    route: "/free-tutorials/autocad-express-tools",
-    title: "AutoCAD Express Tools Tutorial — Effective Engineering Group",
-    description: "A practical learning path for discovering the ready-made tools that make everyday AutoCAD work faster and more consistent.",
-  },
-  {
-    route: "/free-tutorials/cad-manager",
-    title: "CAD Manager Foundations — Effective Engineering Group",
-    description: "Learn the systems, standards and team habits that help a design office keep CAD work clear and consistent.",
-  },
-  {
-    route: "/free-tutorials/autocad-power-user",
-    title: "AutoCAD Power User Tutorial — Effective Engineering Group",
-    description: "Connect AutoCAD objects, properties, standards, output and quality control into a stronger CAD workflow.",
-  },
-  {
-    route: "/free-tutorials/revit-mep",
-    title: "Revit Tutorial — Effective Engineering Group",
-    description: "A planned learning path for building a clear Revit foundation: model structure, information, coordination and disciplined project delivery.",
-  },
-  {
-    route: "/free-tutorials/bim-fundamentals",
-    title: "BIM Fundamentals Tutorial — Effective Engineering Group",
-    description: "Build a clear foundation for BIM thinking, coordination, responsibility and project information quality.",
-  },
-  {
-    route: "/free-tutorials/navisworks",
-    title: "Navisworks Coordination Tutorial — Effective Engineering Group",
-    description: "A future learning path for turning federated model review into useful coordination decisions.",
-  },
-  {
-    route: "/free-tutorials/tekla-structures",
-    title: "Tekla Structures Tutorial — Effective Engineering Group",
-    description: "A future learning path for model-based steel detailing and structural information workflows.",
-  },
-  {
-    route: "/free-tutorials/multi-ai-workflow",
-    title: "Multi-AI Workflow Tutorial — Effective Engineering Group",
-    description: "A practical learning path for combining multiple AI tools into a clear workflow for research, drafting, review and delivery.",
   },
 ];
 
