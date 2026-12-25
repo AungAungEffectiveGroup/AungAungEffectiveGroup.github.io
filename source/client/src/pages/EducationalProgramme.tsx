@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -7,6 +8,14 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { PageHeading, PageMeta, ProjectCTA } from "@/components/site/Layout";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 
 const courseDetails = [
   ["သင်တန်းကာလ", "၁ လ"],
@@ -26,6 +35,76 @@ const learningOutcomes = [
   "အချိုးအစားမှန်ကန်စွာ PDF ထုတ်ခြင်း",
   "လေ့ကျင့်ခန်းဖိုင်များဖြင့် အခြေခံမှ လက်တွေ့လေ့ကျင့်ခြင်း",
 ];
+
+const programmeSlides = Array.from({ length: 9 }, (_, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  return {
+    src: `/images/education/autocad-foundations/${number}_AutoCAD_Foundations_Carousel.png`,
+    alt: `AutoCAD Foundations educational programme slide ${number} of 09`,
+  };
+});
+
+function EducationProgrammeGallery() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+    const updateSelected = () => setSelectedIndex(api.selectedScrollSnap());
+    updateSelected();
+    api.on("select", updateSelected);
+    return () => {
+      api.off("select", updateSelected);
+    };
+  }, [api]);
+
+  return (
+    <section className="education-gallery" aria-labelledby="education-gallery-title">
+      <div className="education-gallery-heading">
+        <div>
+          <div className="education-panel-label"><span />COURSE PREVIEW</div>
+          <h2 id="education-gallery-title">AutoCAD Foundations<br /><em>Swipe to explore.</em></h2>
+        </div>
+        <p>သင်တန်းအကြောင်းအရာနှင့် အချက်အလက်များကို ပုံများမှတစ်ဆင့် လေ့လာနိုင်ပါတယ်။ Mobile မှာ swipe လုပ်ပြီး Desktop မှာ arrow များဖြင့် ပြောင်းကြည့်နိုင်ပါတယ်။</p>
+      </div>
+      <Carousel
+        className="education-gallery-carousel"
+        setApi={setApi}
+        opts={{ align: "center", loop: true }}
+      >
+        <CarouselContent className="education-gallery-content">
+          {programmeSlides.map((slide, index) => (
+            <CarouselItem className="education-gallery-item" key={slide.src}>
+              <figure>
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+                <figcaption>SLIDE {String(index + 1).padStart(2, "0")} / 09</figcaption>
+              </figure>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="education-gallery-previous" aria-label="Previous course slide" />
+        <CarouselNext className="education-gallery-next" aria-label="Next course slide" />
+      </Carousel>
+      <div className="education-gallery-dots" aria-label="Choose a course slide">
+        {programmeSlides.map((slide, index) => (
+          <button
+            type="button"
+            key={slide.src}
+            className={index === selectedIndex ? "is-selected" : ""}
+            onClick={() => api?.scrollTo(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={index === selectedIndex ? "true" : undefined}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function EducationalProgramme() {
   return (
@@ -129,6 +208,8 @@ export default function EducationalProgramme() {
             </section>
           </aside>
         </div>
+
+        <EducationProgrammeGallery />
 
         <section className="education-contact-strip">
           <div>
