@@ -4,6 +4,7 @@
     { "path": "/services", "title": "Services" },
     { "path": "/projects", "title": "Projects" },
     { "path": "/books", "title": "Books" },
+    { "path": "/educational-programme", "title": "Educational Programme" },
     { "path": "/contact", "title": "Contact" },
     { "path": "/index.html", "title": "Home" },
     { "path": "/services.html", "title": "Services" },

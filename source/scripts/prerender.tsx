@@ -45,6 +45,12 @@ const pages = [
       "Contact Effective Engineering Group through social media to get the CAD Manager Handbook, priced at MMK 20,000.",
   },
   {
+    route: "/educational-programme",
+    title: "Educational Programme — Effective Engineering Group",
+    description:
+      "Join the AutoCAD Foundations educational programme from Effective Engineering Group. Learn from the first line to a finished drawing through live Zoom training.",
+  },
+  {
     route: "/recommended-web-resources",
     title: "Recommended Web Resources — Effective Engineering Group",
     description:
