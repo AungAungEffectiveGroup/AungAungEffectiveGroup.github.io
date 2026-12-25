@@ -3,3 +3,6 @@
 
 /resources/*.pdf
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/education/*.pdf
+  X-Robots-Tag: noindex, nofollow, noarchive

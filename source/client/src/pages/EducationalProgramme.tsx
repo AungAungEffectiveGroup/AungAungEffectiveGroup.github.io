@@ -1,6 +1,7 @@
 import {
   ArrowUpRight,
   Check,
+  Download,
   FileText,
   Mail,
   MessageCircle,
@@ -89,9 +90,15 @@ export default function EducationalProgramme() {
               <span className="overline">REGISTRATION DOCUMENT</span>
               <h2>Student Registration Form PDF</h2>
               <p>
-                Student Registration Form PDF ကို နောက်တစ်ဆင့်တွင် upload လုပ်ပြီး download ပြုလုပ်နိုင်အောင် ထည့်သွင်းပေးပါမယ်။
+                Student Registration Form PDF ကို download လုပ်ပြီး လိုအပ်သောအချက်အလက်များ ဖြည့်စွက်ကာ သတ်မှတ်ထားသော email သို့ ပေးပို့နိုင်ပါတယ်။
               </p>
-              <span className="button button-outline education-pdf-pending">PDF coming soon</span>
+              <a
+                className="button button-copper education-pdf-download"
+                href="/education/student-registration-form.pdf"
+                download
+              >
+                Download Registration Form <Download size={16} />
+              </a>
             </section>
 
             <section className="education-side-panel">
