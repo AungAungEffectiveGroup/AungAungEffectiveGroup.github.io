@@ -16,35 +16,10 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import { activeEducationalProgramme } from "@/data/educationalProgrammes";
+import type { EducationalProgramme } from "@/data/educationalProgrammes";
 
-const courseDetails = [
-  ["သင်တန်းကာလ", "၁ လ"],
-  ["စတင်မည့်ရက်", "၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ ၉ ရက်၊ စနေနေ့"],
-  ["သင်တန်းချိန်", "စနေနှင့် တနင်္ဂနွေ ညပိုင်း"],
-  ["သင်တန်းပုံစံ", "Zoom မှ တိုက်ရိုက်သင်ကြားခြင်း"],
-  ["သင်တန်းအဆင့်", "စတင်လေ့လာသူများအတွက် အခြေခံသင်တန်း"],
-  ["အနည်းဆုံးလိုအပ်ချက်", "Microsoft Windows ကို အခြေခံအသုံးပြုနိုင်ရပါမယ်"],
-  ["သင်တန်းကြေး", "အခမဲ့"],
-  ["လေ့ကျင့်ရေးပစ္စည်းကြေး", "၁၀,၀၀၀ ကျပ်"],
-];
-
-const learningOutcomes = [
-  "AutoCAD ကို စတင်အသုံးပြုပုံနှင့် drawing setup အခြေခံများ",
-  "ပုံရေးဆွဲခြင်း၊ ပြင်ဆင်ခြင်းနှင့် drawing workflow",
-  "အတိုင်းအတာနှင့် မှတ်ချက်များ ထည့်သွင်းခြင်း",
-  "အချိုးအစားမှန်ကန်စွာ PDF ထုတ်ခြင်း",
-  "လေ့ကျင့်ခန်းဖိုင်များဖြင့် အခြေခံမှ လက်တွေ့လေ့ကျင့်ခြင်း",
-];
-
-const programmeSlides = Array.from({ length: 9 }, (_, index) => {
-  const number = String(index + 1).padStart(2, "0");
-  return {
-    src: `/images/education/autocad-foundations/${number}_AutoCAD_Foundations_Carousel.png`,
-    alt: `AutoCAD Foundations educational programme slide ${number} of 09`,
-  };
-});
-
-function EducationProgrammeGallery() {
+function EducationProgrammeGallery({ programme }: { programme: EducationalProgramme }) {
   const [api, setApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -62,10 +37,10 @@ function EducationProgrammeGallery() {
     <section className="education-gallery" aria-labelledby="education-gallery-title">
       <div className="education-gallery-heading">
         <div>
-          <div className="education-panel-label"><span />COURSE PREVIEW</div>
-          <h2 id="education-gallery-title">AutoCAD Foundations<br /><em>Swipe to explore.</em></h2>
+          <div className="education-panel-label"><span />{programme.galleryLabel}</div>
+          <h2 id="education-gallery-title">{programme.galleryTitle}<br /><em>{programme.galleryAccent}</em></h2>
         </div>
-        <p>သင်တန်းအကြောင်းအရာနှင့် အချက်အလက်များကို ပုံများမှတစ်ဆင့် လေ့လာနိုင်ပါတယ်။ Mobile မှာ swipe လုပ်ပြီး Desktop မှာ arrow များဖြင့် ပြောင်းကြည့်နိုင်ပါတယ်။</p>
+        <p>{programme.galleryDescription}</p>
       </div>
       <Carousel
         className="education-gallery-carousel"
@@ -73,7 +48,7 @@ function EducationProgrammeGallery() {
         opts={{ align: "center", loop: true }}
       >
         <CarouselContent className="education-gallery-content">
-          {programmeSlides.map((slide, index) => (
+          {programme.slides.map((slide, index) => (
             <CarouselItem className="education-gallery-item" key={slide.src}>
               <figure>
                 <img
@@ -82,7 +57,7 @@ function EducationProgrammeGallery() {
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
                 />
-                <figcaption>SLIDE {String(index + 1).padStart(2, "0")} / 09</figcaption>
+                <figcaption>SLIDE {String(index + 1).padStart(2, "0")} / {String(programme.slides.length).padStart(2, "0")}</figcaption>
               </figure>
             </CarouselItem>
           ))}
@@ -91,7 +66,7 @@ function EducationProgrammeGallery() {
         <CarouselNext className="education-gallery-next" aria-label="Next course slide" />
       </Carousel>
       <div className="education-gallery-dots" aria-label="Choose a course slide">
-        {programmeSlides.map((slide, index) => (
+        {programme.slides.map((slide, index) => (
           <button
             type="button"
             key={slide.src}
@@ -107,28 +82,25 @@ function EducationProgrammeGallery() {
 }
 
 export default function EducationalProgramme() {
+  const programme = activeEducationalProgramme;
+
   return (
     <>
-      <PageMeta
-        title="Educational Programme — Effective Engineering Group"
-        description="Join the AutoCAD Foundations educational programme from Effective Engineering Group. Learn from the first line to a finished drawing through live Zoom training."
-      />
+      <PageMeta title={programme.metaTitle} description={programme.metaDescription} />
       <PageHeading
         eyebrow="EDUCATIONAL PROGRAMME"
         title="Educational Programme."
         accent="Learn by doing."
-        description="လက်တွေ့လေ့ကျင့်ပြီး Engineering, CAD နှင့် digital delivery အခြေခံများကို တစ်ဆင့်ချင်း လေ့လာနိုင်မည့် သင်တန်းအစီအစဉ်များ။"
+        description={programme.pageDescription}
       />
 
       <section className="shell education-programme-section">
         <div className="education-programme-intro">
           <div>
-            <div className="eyebrow"><span />JANUARY 2027 / AUTOCADE FOUNDATIONS</div>
-            <h2>AutoCAD Foundations:<br /><em>From First Line to Finished Drawing</em></h2>
+            <div className="eyebrow"><span />{programme.scheduleLabel}</div>
+            <h2>{programme.title}:<br /><em>{programme.accent}</em></h2>
           </div>
-          <p>
-            AutoCAD ကို အခြေခံမှစတင်လေ့လာပြီး ကိုယ်တိုင်ပုံရေးဆွဲနိုင်သည်အထိ သင်ယူလိုသူများအတွက် ဖွင့်လှစ်မည့် အခြေခံသင်တန်းဖြစ်ပါတယ်။ သင်တန်းမှာ AutoCAD စတင်အသုံးပြုပုံ၊ ပုံရေးဆွဲပုံ၊ ပြင်ဆင်ပုံ၊ အတိုင်းအတာနှင့် မှတ်ချက်များ ထည့်သွင်းပုံ၊ အချိုးအစားမှန်ကန်စွာ PDF ထုတ်ပုံတို့ကို လက်တွေ့လေ့ကျင့်သင်ယူနိုင်မှာပါ။
-          </p>
+          <p>{programme.intro}</p>
         </div>
 
         <div className="education-programme-grid">
@@ -136,10 +108,10 @@ export default function EducationalProgramme() {
             <section className="education-panel">
               <div className="education-panel-label"><span />သင်တန်းအချက်အလက်</div>
               <div className="education-details-grid">
-                {courseDetails.map(([label, value]) => (
-                  <div className="education-detail" key={label}>
-                    <span>{label}</span>
-                    <strong>{value}</strong>
+                {programme.details.map((detail) => (
+                  <div className="education-detail" key={detail.label}>
+                    <span>{detail.label}</span>
+                    <strong>{detail.value}</strong>
                   </div>
                 ))}
               </div>
@@ -148,7 +120,7 @@ export default function EducationalProgramme() {
             <section className="education-panel education-outcomes">
               <div className="education-panel-label"><span />သင်ယူရမည့်အကြောင်းအရာများ</div>
               <ul>
-                {learningOutcomes.map(outcome => (
+                {programme.outcomes.map((outcome) => (
                   <li key={outcome}><Check size={16} />{outcome}</li>
                 ))}
               </ul>
@@ -156,10 +128,8 @@ export default function EducationalProgramme() {
 
             <section className="education-panel education-materials">
               <div className="education-panel-label"><span />လေ့ကျင့်ရေးပစ္စည်းကြေး</div>
-              <h2>သင်တန်းကြေး အခမဲ့ဖြစ်ပါတယ်။</h2>
-              <p>
-                လေ့ကျင့်ခန်းဖိုင်များ၊ လေ့လာဖတ်ရှုရန် PDF eBook နှင့် သင်တန်းတင်ဆက်မှု PowerPoint ဖိုင်များအတွက်သာ ၁၀,၀၀၀ ကျပ် ပေးသွင်းရပါမယ်။ သင်တန်းမစမီ ၅ ရက်အတွင်း ပေးသွင်းပြီး ငွေလွှဲအထောက်အထားပုံကို ဆက်သွယ်ပေးပို့နိုင်ပါတယ်။
-              </p>
+              <h2>{programme.materialsHeading}</h2>
+              <p>{programme.materialsDescription}</p>
             </section>
           </div>
 
@@ -167,59 +137,53 @@ export default function EducationalProgramme() {
             <section className="education-download-card">
               <FileText size={25} />
               <span className="overline">REGISTRATION DOCUMENT</span>
-              <h2>Student Registration Form PDF</h2>
-              <p>
-                Student Registration Form PDF ကို download လုပ်ပြီး လိုအပ်သောအချက်အလက်များ ဖြည့်စွက်ကာ သတ်မှတ်ထားသော email သို့ ပေးပို့နိုင်ပါတယ်။
-              </p>
-              <a
-                className="button button-copper education-pdf-download"
-                href="/education/student-registration-form.pdf"
-                download
-              >
-                Download Registration Form <Download size={16} />
-              </a>
+              <h2>{programme.registrationTitle}</h2>
+              <p>{programme.registrationDescription}</p>
+              {programme.registrationPdf && (
+                <a
+                  className="button button-copper education-pdf-download"
+                  href={programme.registrationPdf}
+                  download
+                >
+                  Download Registration Form <Download size={16} />
+                </a>
+              )}
             </section>
 
             <section className="education-side-panel">
               <div className="education-panel-label"><span />ငွေပေးချေရန်အကောင့်များ</div>
-              <div className="education-payment-item">
-                <strong>KBZPay / AYA Pay</strong>
-                <span>အကောင့်အမည် — Aung Myat Kyaw</span>
-                <span>ဖုန်းနံပါတ် — 09421017201</span>
-              </div>
-              <div className="education-payment-item">
-                <strong>Wave Money</strong>
-                <span>အကောင့်အမည် — Thin Thin Khaing</span>
-                <span>ဖုန်းနံပါတ် — 09799959841</span>
-              </div>
+              {programme.payments.map((payment) => (
+                <div className="education-payment-item" key={`${payment.method}-${payment.phone}`}>
+                  <strong>{payment.method}</strong>
+                  <span>အကောင့်အမည် — {payment.accountName}</span>
+                  <span>ဖုန်းနံပါတ် — {payment.phone}</span>
+                </div>
+              ))}
             </section>
 
             <section className="education-side-panel">
               <div className="education-panel-label"><span />စာရင်းသွင်းရန်</div>
-              <p>
-                Form ကို ဖြည့်စွက်ပြီး အောက်ပါ email တစ်ခုခုကို ပေးပို့နိုင်ပါတယ်။ သင်တန်းတက်ရောက်မည့် ဦးရေကို ကန့်သတ်ထားပါတယ်။
-              </p>
-              <a className="education-contact-link" href="mailto:aung.myatkyaw@effectivegroup.org">
-                <Mail size={16} />aung.myatkyaw@effectivegroup.org<ArrowUpRight size={15} />
-              </a>
-              <a className="education-contact-link" href="mailto:aungmyatkyaw@gmail.com">
-                <Mail size={16} />aungmyatkyaw@gmail.com<ArrowUpRight size={15} />
-              </a>
+              <p>{programme.registrationContactDescription}</p>
+              {programme.registrationEmails.map((email) => (
+                <a className="education-contact-link" href={`mailto:${email}`} key={email}>
+                  <Mail size={16} />{email}<ArrowUpRight size={15} />
+                </a>
+              ))}
             </section>
           </aside>
         </div>
 
-        <EducationProgrammeGallery />
+        <EducationProgrammeGallery programme={programme} />
 
         <section className="education-contact-strip">
           <div>
             <div className="education-panel-label"><span />အသေးစိတ်မေးမြန်းရန်</div>
-            <h2>သင်တန်းအကြောင်း ဆက်သွယ်မေးမြန်းနိုင်ပါတယ်။</h2>
+            <h2>{programme.contactHeading}</h2>
           </div>
           <div className="education-social-links">
-            <a href="https://t.me/uaungmyatkyaw" target="_blank" rel="noreferrer"><MessageCircle size={16} />Telegram</a>
-            <a href="https://www.facebook.com/Effective.Engineering.Design" target="_blank" rel="noreferrer"><ArrowUpRight size={16} />Facebook Messenger</a>
-            <span><MessageCircle size={16} />Viber / WhatsApp — 09421017201</span>
+            <a href={programme.telegramUrl} target="_blank" rel="noreferrer"><MessageCircle size={16} />Telegram</a>
+            <a href={programme.facebookUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={16} />Facebook Messenger</a>
+            <span><MessageCircle size={16} />Viber / WhatsApp — {programme.contactPhone}</span>
           </div>
         </section>
       </section>
