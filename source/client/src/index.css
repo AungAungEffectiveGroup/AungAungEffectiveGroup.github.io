@@ -3808,6 +3808,12 @@ img {
 .bim-playlist-body h3 { margin-top: 11px; font-size: 24px; font-weight: 500; letter-spacing: -.04em; }
 .bim-playlist-body p { min-height: 38px; margin: 12px 0 20px; color: var(--muted); font-size: 11px; line-height: 1.7; }
 @media (min-width: 901px) {
+  .desktop-nav a { font-size: 13px; }
+  .hero .eyebrow { font-size: 11px; }
+  .hero h1 { font-size: clamp(72px, 6.8vw, 100px); }
+  .hero p { font-size: 15px; }
+  .page-heading h1 { font-size: clamp(48px, 5vw, 72px); }
+  .page-heading-row > p { font-size: 14px; }
   .resource-hub-section { font-size: 14px; }
   .resource-card-body h2 { font-size: clamp(21px, 1.9vw, 28px); }
   .free-resource-heading h2, .hatch-guide-heading h2 { font-size: clamp(31px, 3.4vw, 50px); }
