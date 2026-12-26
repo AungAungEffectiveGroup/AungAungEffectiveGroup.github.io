@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, ExternalLink, PlayCircle } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
-import type { BimYoutubeChannel, ResourcePageContent } from "@/data/resourcePages";
+import type { BimYoutubeChannel, FreeResourceCategory, ResourcePageContent } from "@/data/resourcePages";
 
 function isConfiguredPlaylist(playlistId: string) {
   return playlistId && !playlistId.startsWith("REPLACE_");
@@ -40,6 +40,55 @@ function BimPlaylistPlayer({ channel }: { channel: BimYoutubeChannel }) {
         </a>
       </div>
     </article>
+  );
+}
+
+function FreeResourceCategories({ categories }: { categories: FreeResourceCategory[] }) {
+  return (
+    <section className="free-resource-categories" aria-labelledby="free-resource-categories-title">
+      <div className="free-resource-heading">
+        <div>
+          <div className="eyebrow"><span />CURATED DOWNLOAD SOURCES</div>
+          <h2 id="free-resource-categories-title">CAD resources, sorted for practical use.</h2>
+        </div>
+        <p>
+          Each category separates the purpose of the resource from the source website. Review file compatibility, security and licence terms before using downloaded content in a live project.
+        </p>
+      </div>
+      <div className="free-resource-category-list">
+        {categories.map(category => (
+          <section className="free-resource-category" key={category.id} aria-labelledby={`free-resource-${category.id}`}>
+            <div className="free-resource-category-heading">
+              <h3 id={`free-resource-${category.id}`}>{category.title}</h3>
+              <p>{category.description}</p>
+            </div>
+            <div className="free-resource-link-grid">
+              {category.resources.map(resource => (
+                <article className="free-resource-link-card" key={resource.title}>
+                  <div>
+                    <span className={`resource-status resource-status-${resource.status === "VERIFIED SOURCE" ? "verified" : "placeholder"}`}>
+                      {resource.status}
+                    </span>
+                    <h4>{resource.title}</h4>
+                    <p>{resource.description}</p>
+                    <ul>
+                      {resource.notes.map(note => <li key={note}>{note}</li>)}
+                    </ul>
+                  </div>
+                  {resource.href ? (
+                    <a className="text-link" href={resource.href} target="_blank" rel="noreferrer">
+                      Visit source <ArrowUpRight size={16} />
+                    </a>
+                  ) : (
+                    <span className="resource-card-placeholder">Link will be added after review <ExternalLink size={15} /></span>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -96,6 +145,8 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
             </article>
           ))}
         </div>
+
+        {page.freeCategories && <FreeResourceCategories categories={page.freeCategories} />}
 
         {hasBimLearning && (
           <section className="bim-learning-section" aria-labelledby="bim-learning-title">

@@ -26,6 +26,21 @@ export type BimYoutubeChannel = {
   playlistId: string;
 };
 
+export type FreeResourceLink = {
+  title: string;
+  description: string;
+  href?: string;
+  status: string;
+  notes: string[];
+};
+
+export type FreeResourceCategory = {
+  id: string;
+  title: string;
+  description: string;
+  resources: FreeResourceLink[];
+};
+
 export type ResourcePageContent = {
   path: string;
   title: string;
@@ -39,6 +54,7 @@ export type ResourcePageContent = {
   bimSoftware?: string[];
   bimSources?: BimLearningSource[];
   bimYoutubeChannels?: BimYoutubeChannel[];
+  freeCategories?: FreeResourceCategory[];
 };
 
 export const resourcePages: Record<string, ResourcePageContent> = {
@@ -96,6 +112,135 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         href: "/books",
         actionLabel: "Explore our eBooks",
         status: "CURATING",
+      },
+    ],
+    freeCategories: [
+      {
+        id: "lisp",
+        title: "AutoLISP & Automation",
+        description:
+          "Free AutoLISP, Visual LISP and AutoCAD automation references for reducing repetitive drafting work. Review each routine before loading it with APPLOAD.",
+        resources: [
+          {
+            title: "Lee Mac Programming",
+            description:
+              "A well-known AutoLISP and Visual LISP library with free programs, subfunctions, tutorials and programming references.",
+            href: "https://lee-mac.com",
+            status: "VERIFIED SOURCE",
+            notes: ["Free programs and tutorials are stated on the site", "Check individual usage and redistribution terms"],
+          },
+          {
+            title: "AfraLISP",
+            description:
+              "AutoLISP, Visual LISP, DCL and VBA tutorials for beginner through advanced AutoCAD customization learning.",
+            href: "https://www.afralisp.net",
+            status: "VERIFIED SOURCE",
+            notes: ["Useful for learning and routine discovery", "Review third-party forum links separately"],
+          },
+          {
+            title: "Kimprojects",
+            description:
+              "Engineering-focused AutoCAD productivity tools and free LISP routines, including LSP, FAS and VLX resources.",
+            href: "https://kimprojects.com",
+            status: "VERIFIED SOURCE",
+            notes: ["Free LISP collection is stated on the site", "Paid products also exist; check each download"],
+          },
+          {
+            title: "CAD Forum",
+            description:
+              "Previously known for CAD utilities, AutoLISP and block resources, but the supplied portal is temporarily unavailable during review.",
+            status: "TEMPORARILY UNAVAILABLE",
+            notes: ["Keep as a placeholder", "Do not publish a download link until the portal is available again"],
+          },
+        ],
+      },
+      {
+        id: "blocks",
+        title: "AutoCAD Blocks & DWG",
+        description:
+          "External libraries for architectural, engineering, furniture, people, vehicles and other DWG/CAD drawing assets.",
+        resources: [
+          {
+            title: "CAD Blocks Free",
+            description:
+              "Free and Pro CAD downloads covering architectural, structural, CAD and Revit-related models and blocks.",
+            href: "https://cadblocksfree.com",
+            status: "VERIFIED SOURCE",
+            notes: ["Free and paid content are mixed", "Check each asset’s terms before commercial reuse"],
+          },
+          {
+            title: "DWG Models",
+            description:
+              "Free and paid CAD drawings and 2D/3D models for furniture, vehicles, people, architectural elements and symbols.",
+            href: "https://dwgmodels.com",
+            status: "VERIFIED SOURCE",
+            notes: ["Free and premium items are mixed", "No general redistribution licence was inferred"],
+          },
+          {
+            title: "Pimp My Drawing",
+            description:
+              "Architectural people, silhouettes, trees, cars and related vector/DWG assets for presentation drawings.",
+            href: "https://pimpmydrawing.com",
+            status: "VERIFIED SOURCE",
+            notes: ["No registration is stated for basic access", "Terms restrict copying and redistribution; read them first"],
+          },
+          {
+            title: "CAD-Blocks.net",
+            description:
+              "A large free DWG block library arranged by furniture, vehicles, vegetation, people, doors, lighting and technical symbols.",
+            href: "https://cad-blocks.net/",
+            status: "VERIFIED SOURCE",
+            notes: ["The site states no registration is required", "Asset-level permissions still need checking"],
+          },
+          {
+            title: "Archweb CAD Archive",
+            description:
+              "Architecture and CAD archive with DWG blocks, project drawings, details, furniture and landscape resources.",
+            href: "https://www.archweb.com",
+            status: "VERIFIED SOURCE",
+            notes: ["Free, registered, subscription and paid downloads are mixed", "Download limits and access terms vary by resource"],
+          },
+        ],
+      },
+      {
+        id: "families",
+        title: "Families & BIM Components",
+        description:
+          "A reserved category for verified Revit families, manufacturer content and BIM component libraries. Links will be added after file type and licence checks.",
+        resources: [
+          {
+            title: "Verified Revit Family Library",
+            description: "A curated family source is not selected yet. This placeholder will be replaced after testing file quality, version compatibility and licence terms.",
+            status: "PLACEHOLDER",
+            notes: ["No download link published yet", "Check RFA version, parameters and manufacturer permissions"],
+          },
+          {
+            title: "MEP / Manufacturer BIM Content",
+            description: "Official manufacturer family links will be added here after verifying that the source is stable and suitable for project use.",
+            status: "PLACEHOLDER",
+            notes: ["No download link published yet", "Prefer official manufacturer portals"],
+          },
+        ],
+      },
+      {
+        id: "hatch",
+        title: "Hatch Patterns & PAT",
+        description:
+          "A reserved category for tested AutoCAD .PAT hatch patterns and installation notes. Files will remain unpublished until source and licence checks are complete.",
+        resources: [
+          {
+            title: "Custom Hatch Pattern Library",
+            description: "Effective Engineering Group’s own hatch pattern collection is still being prepared and tested across supported AutoCAD versions.",
+            status: "COMING SOON",
+            notes: ["Placeholder only", "Installation notes and usage examples will be added with the files"],
+          },
+          {
+            title: "External PAT Sources",
+            description: "External hatch pattern links will be added after checking file provenance, compatibility and permission for project use.",
+            status: "PLACEHOLDER",
+            notes: ["No external download link published yet", "Do not treat free access as permission to redistribute"],
+          },
+        ],
       },
     ],
   },
