@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, ArrowUpRight, Check, ChevronDown, ExternalLink, PlayCircle, Search, Terminal, Wrench } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Check, ChevronDown, Download, ExternalLink, PlayCircle, Search, Terminal, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
 import type { BimYoutubeChannel, FreeResourceCategory, HatchGuideContent, HatchTroubleshootItem, ResourcePageContent } from "@/data/resourcePages";
@@ -163,6 +163,39 @@ function BimPlaylistLibrary({ channels }: { channels: BimYoutubeChannel[] }) {
         {filteredChannels.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
       </div>
     </>
+  );
+}
+
+function ResourceDownloadLibrary({ downloads }: { downloads: NonNullable<ResourcePageContent["libraryDownloads"]> }) {
+  return (
+    <section className="resource-downloads" aria-labelledby="resource-downloads-title">
+      <div className="resource-downloads-heading">
+        <div>
+          <div className="eyebrow"><span />CAD &amp; REVIT LIBRARY</div>
+          <h2 id="resource-downloads-title">Download the library by section.</h2>
+        </div>
+        <p>Block and Revit Family collections are grouped into separate ZIP files, so you can download only the library section needed for your current workflow.</p>
+      </div>
+      <div className="resource-download-grid">
+        {downloads.map((download, index) => (
+          <article className="resource-download-card" key={download.title}>
+            <div className="resource-download-topline">
+              <span className="resource-download-number">0{index + 1}</span>
+              <span className="resource-status resource-status-verified">{download.status}</span>
+            </div>
+            <span className="overline">{download.category}</span>
+            <h3>{download.title}</h3>
+            <p>{download.description}</p>
+            <div className="resource-download-footer">
+              <span>{download.fileLabel}</span>
+              <a className="resource-download-link" href={download.href} download>
+                Download <Download size={15} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -379,6 +412,8 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
             </article>
           ))}
         </div>
+
+        {page.libraryDownloads && <ResourceDownloadLibrary downloads={page.libraryDownloads} />}
 
         {page.freeCategories && <FreeResourceCategories categories={page.freeCategories} />}
 

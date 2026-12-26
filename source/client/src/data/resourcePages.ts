@@ -41,6 +41,15 @@ export type FreeResourceCategory = {
   resources: FreeResourceLink[];
 };
 
+export type ResourceDownload = {
+  title: string;
+  category: string;
+  description: string;
+  fileLabel: string;
+  href: string;
+  status: string;
+};
+
 export type HatchGuideStep = {
   number: string;
   title: string;
@@ -76,6 +85,7 @@ export type ResourcePageContent = {
   bimSources?: BimLearningSource[];
   bimYoutubeChannels?: BimYoutubeChannel[];
   freeCategories?: FreeResourceCategory[];
+  libraryDownloads?: ResourceDownload[];
   hatchGuide?: HatchGuideContent;
 };
 
@@ -136,6 +146,40 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         href: "/books",
         actionLabel: "Explore our eBooks",
         status: "CURATING",
+      },
+    ],
+    libraryDownloads: [
+      {
+        title: "CAD Blocks Collection",
+        category: "AUTOCAD BLOCKS",
+        description: "A large sectioned ZIP archive for general CAD block workflows and reusable drawing content.",
+        fileLabel: "CAD_BLOCKs.zip · 400 MB",
+        href: "https://github.com/AungAungEffectiveGroup/AungAungEffectiveGroup.github.io/releases/download/cad-library-v1/CAD_BLOCKs.zip",
+        status: "FREE ZIP",
+      },
+      {
+        title: "Draftsperson CAD Blocks",
+        category: "AUTOCAD BLOCKS",
+        description: "A separate Draftsperson.net CAD block collection for adding practical library content to drawing production.",
+        fileLabel: "DRAFTSPERSON.NET CAD BLOCK.zip · 128 MB",
+        href: "https://github.com/AungAungEffectiveGroup/AungAungEffectiveGroup.github.io/releases/download/cad-library-v1/DRAFTSPERSON.NET.CAD.BLOCK.zip",
+        status: "FREE ZIP",
+      },
+      {
+        title: "Draftsperson Revit Families",
+        category: "REVIT FAMILIES",
+        description: "A dedicated Revit Family archive for model content exploration and BIM practice workflows.",
+        fileLabel: "DRAFTSPERSON.NET REVIT FAMILIES.zip · 40 MB",
+        href: "https://github.com/AungAungEffectiveGroup/AungAungEffectiveGroup.github.io/releases/download/cad-library-v1/DRAFTSPERSON.NET.REVIT.FAMILIES.zip",
+        status: "FREE ZIP",
+      },
+      {
+        title: "Additional Block Library",
+        category: "AUTOCAD BLOCKS",
+        description: "An additional block package kept separate so users can choose a smaller focused download when needed.",
+        fileLabel: "BLOCK NEW.zip · 91 MB",
+        href: "https://github.com/AungAungEffectiveGroup/AungAungEffectiveGroup.github.io/releases/download/cad-library-v1/BLOCK.NEW.zip",
+        status: "FREE ZIP",
       },
     ],
     freeCategories: [
