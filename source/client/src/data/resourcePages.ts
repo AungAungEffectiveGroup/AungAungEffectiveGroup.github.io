@@ -41,6 +41,27 @@ export type FreeResourceCategory = {
   resources: FreeResourceLink[];
 };
 
+export type HatchGuideStep = {
+  number: string;
+  title: string;
+  summary: string;
+  details: string[];
+  command?: string;
+};
+
+export type HatchTroubleshootItem = {
+  issue: string;
+  cause: string;
+  fixes: string[];
+};
+
+export type HatchGuideContent = {
+  intro: string;
+  prerequisites: string[];
+  steps: HatchGuideStep[];
+  troubleshooting: HatchTroubleshootItem[];
+};
+
 export type ResourcePageContent = {
   path: string;
   title: string;
@@ -55,6 +76,7 @@ export type ResourcePageContent = {
   bimSources?: BimLearningSource[];
   bimYoutubeChannels?: BimYoutubeChannel[];
   freeCategories?: FreeResourceCategory[];
+  hatchGuide?: HatchGuideContent;
 };
 
 export const resourcePages: Record<string, ResourcePageContent> = {
@@ -299,6 +321,116 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         ],
       },
     ],
+    hatchGuide: {
+      intro:
+        "Custom Hatch Pattern အသစ်များကို AutoCAD ထဲသို့ ထည့်ရာတွင် .PAT ဖိုင်များကို acad.pat ထဲသို့ တိုက်ရိုက်ကူးထည့်မည့်အစား သီးခြား folder တစ်ခုထားပြီး Support File Search Path မှ ချိတ်ဆက်သုံးခြင်းက စီမံရလွယ်ပြီး troubleshooting လုပ်ရလွယ်ပါသည်။",
+      prerequisites: [
+        ".PAT ဖိုင် သို့မဟုတ် .ZIP pattern package တစ်ခု",
+        "Extract လုပ်ထားသော folder ၏ အပြည့်အစုံ path",
+        "AutoCAD project တစ်ခုကို ဖွင့်ထားသော session",
+        "Folder ကို read လုပ်နိုင်သော Windows user permission",
+      ],
+      steps: [
+        {
+          number: "01",
+          title: "Pattern package ကို စနစ်တကျ ပြင်ဆင်ပါ",
+          summary: "ZIP/RAR package ဖြစ်ပါက extract လုပ်ပြီး .PAT ဖိုင်များသာရှိသော folder တစ်ခုထားပါ။",
+          details: [
+            "Pattern folder ကို project များ၊ resource library များနှင့် သီးခြားနေရာတွင် သိမ်းထားပါ။",
+            "File extension သည် .pat ဖြစ်ကြောင်း စစ်ပါ။ Windows က extension မပြပါက File Explorer ၏ View > File name extensions ကို ဖွင့်ပါ။",
+            "Pattern file များကို ပြင်ဆင်မည်ဆိုပါက မူရင်း copy ကို backup ထားပြီးမှ ပြင်ပါ။",
+          ],
+        },
+        {
+          number: "02",
+          title: "AutoCAD Options ကို ဖွင့်ပါ",
+          summary: "Command Line တွင် OP ဟု ရိုက်ပြီး Options dialog box ကို ဖွင့်ပါ။",
+          command: "OP",
+          details: [
+            "Options dialog box ထဲတွင် Files tab ကို ရွေးပါ။",
+            "Windows version သို့မဟုတ် AutoCAD release အလိုက် dialog box ၏ tab အနေအထား အနည်းငယ်ကွာနိုင်ပါသည်။",
+          ],
+        },
+        {
+          number: "03",
+          title: "Support File Search Path ထဲသို့ folder ထည့်ပါ",
+          summary: "Files > Support File Search Path > Add... > Browse... အတိုင်း folder path ကို ထည့်ပါ။",
+          details: [
+            "Support File Search Path ကို select လုပ်ပြီး Add... ကို နှိပ်ပါ။",
+            "Browse... ကို နှိပ်ကာ .PAT ဖိုင်များ တိုက်ရိုက်ရှိသော folder ကို ရွေးပါ။ Parent folder တစ်ဆင့်ပိုမရွေးပါနှင့်။",
+            "OK ကို နှိပ်ပြီး Options dialog box မှ ထွက်ပါ။ Path ပြောင်းပြီးနောက် AutoCAD ကို restart လုပ်ခြင်းက version အချို့တွင် အထောက်အကူပြုပါသည်။",
+          ],
+        },
+        {
+          number: "04",
+          title: "Hatch command ဖြင့် pattern ကို စစ်ပါ",
+          summary: "H command ဖြင့် Hatch and Gradient dialog ကို ဖွင့်ပြီး pattern list ထဲတွင် ရှာပါ။",
+          command: "H",
+          details: [
+            "Pattern list သို့မဟုတ် Hatch Pattern Palette ထဲမှ Custom pattern ကို ရွေးပါ။",
+            "Pattern ပေါ်လာပါက closed boundary တစ်ခုတွင် preview စမ်းကြည့်ပါ။",
+            "Pattern အမည်မတွေ့ပါက AutoCAD restart လုပ်ပြီး Search Path ကို ပြန်စစ်ပါ။",
+          ],
+        },
+        {
+          number: "05",
+          title: "Scale နှင့် angle ကို project အလိုက် ချိန်ပါ",
+          summary: "Pattern ရွေးပြီးနောက် Scale, Angle နှင့် Origin ကို drawing scale အလိုက် ချိန်ပါ။",
+          details: [
+            "Pattern မှန်သော်လည်း အလွန်သိပ်သည်း သို့မဟုတ် အလွန်ကျဲနေပါက Scale ကို အရင်ဆုံး ပြောင်းစမ်းပါ။",
+            "Boundary မပေါ်ပါက object သည် closed ဖြစ်/မဖြစ်၊ gap ရှိ/မရှိနှင့် island detection ကို စစ်ပါ။",
+            "Final drawing မထုတ်မီ plot preview သို့မဟုတ် test copy တွင် စမ်းပြီးမှ production file တွင် အသုံးပြုပါ။",
+          ],
+        },
+      ],
+      troubleshooting: [
+        {
+          issue: "Pattern list ထဲတွင် အသစ်ထည့်ထားသော .PAT မပေါ်ပါ",
+          cause: "Support File Search Path သည် folder မှားနေခြင်း၊ path မသိမ်းရသေးခြင်း သို့မဟုတ် AutoCAD က path အသစ်ကို မဖတ်ရသေးခြင်း ဖြစ်နိုင်ပါသည်။",
+          fixes: [
+            "Files tab ထဲတွင် Support File Search Path ကို ပြန်ဖွင့်ပြီး .PAT ဖိုင်ရှိသော folder ကို တိုက်ရိုက်ရွေးထားကြောင်း စစ်ပါ။",
+            "Path ကို အပေါ်ဘက်သို့ Move Up လုပ်ပြီး OK နှိပ်ပါ။",
+            "AutoCAD ကိုပိတ်ပြီး ပြန်ဖွင့်ကာ H command ဖြင့် ထပ်စစ်ပါ။",
+          ],
+        },
+        {
+          issue: "Invalid or bad pattern definition error ပေါ်ပါ",
+          cause: ".PAT ဖိုင်အတွင်း syntax မမှန်ခြင်း၊ line break ပျက်ခြင်း၊ file encoding မကိုက်ခြင်း သို့မဟုတ် pattern definition ပျက်စီးခြင်း ဖြစ်နိုင်ပါသည်။",
+          fixes: [
+            "မူရင်း .PAT ဖိုင်ကို backup ထားပါ။ ပြင်ဆင်ထားသော file ကို တိုက်ရိုက်မသိမ်းဘဲ copy တစ်ခုတွင်သာ စမ်းပါ။",
+            "ပထမဆုံး line တွင် pattern name နှင့် description ပုံစံမှန်/မမှန် စစ်ပါ။",
+            "အခြား verified .PAT file တစ်ခုဖြင့် folder path ကို အရင်စမ်းပြီး path ပြဿနာနှင့် file ပြဿနာကို ခွဲခြားပါ။",
+          ],
+        },
+        {
+          issue: "Pattern ရွေးလို့ရသော်လည်း drawing ထဲတွင် မမြင်ရပါ",
+          cause: "Scale အလွန်ကြီး/သေးခြင်း၊ boundary မပိတ်ခြင်း၊ layer visibility သို့မဟုတ် display setting ကြောင့် ဖြစ်နိုင်ပါသည်။",
+          fixes: [
+            "Hatch Scale ကို 0.1, 1, 10 စသည့်တန်ဖိုးများဖြင့် စမ်းပါ။ Drawing unit နှင့် model scale ကို ထည့်သွင်းစဉ်းစားပါ။",
+            "Boundary ကို zoom in လုပ်ပြီး gap, overlapping line, self-intersection ရှိ/မရှိ စစ်ပါ။",
+            "Hatch layer သည် Off, Frozen သို့မဟုတ် color/background နှင့်တူနေခြင်း ရှိ/မရှိ စစ်ပါ။",
+          ],
+        },
+        {
+          issue: "Hatch ပြုလုပ်ရာတွင် AutoCAD နှေးသွားပါသည်",
+          cause: ".PAT ဖိုင်များ ရာနှင့်ချီကို acad.pat ထဲသို့ ပေါင်းထည့်ထားခြင်း သို့မဟုတ် boundary ကြီး/ရှုပ်ထွေးခြင်းကြောင့် ဖြစ်နိုင်ပါသည်။",
+          fixes: [
+            "Pattern များကို acad.pat ထဲသို့ copy & paste မလုပ်ဘဲ သီးခြား folder နှင့် Support File Search Path ကို အသုံးပြုပါ။",
+            "လက်ရှိ project အတွက်လိုအပ်သော pattern များကိုသာ folder တစ်ခုတွင် ခွဲထားပါ။",
+            "အလွန်ရှုပ်ထွေးသော boundary ကို ရိုးရှင်းသော test rectangle ဖြင့် အရင်စမ်းပါ။",
+          ],
+        },
+        {
+          issue: "အခြား computer တွင် pattern မပေါ်ပါ",
+          cause: ".PAT files သည် drawing file ထဲတွင် အမြဲ embed မဖြစ်ဘဲ computer တစ်ခုချင်းစီ၏ Search Path configuration ပေါ် မူတည်နိုင်ပါသည်။",
+          fixes: [
+            "Project handover တွင် custom pattern folder ကို drawing package နှင့်အတူ ပေးပါ။",
+            "Team member တစ်ဦးချင်းစီ၏ AutoCAD Options > Files > Support File Search Path တွင် folder ထည့်ပါ။",
+            "Commercial project များတွင် pattern file ၏ licence နှင့် redistribution permission ကို အရင်စစ်ပါ။",
+          ],
+        },
+      ],
+    },
   },
   web: {
     path: "/recommended-web-resources",

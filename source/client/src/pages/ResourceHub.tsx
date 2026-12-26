@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Check, ExternalLink, PlayCircle, Search } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Check, ChevronDown, ExternalLink, PlayCircle, Search, Terminal, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
-import type { BimYoutubeChannel, FreeResourceCategory, ResourcePageContent } from "@/data/resourcePages";
+import type { BimYoutubeChannel, FreeResourceCategory, HatchGuideContent, ResourcePageContent } from "@/data/resourcePages";
 
 function isConfiguredPlaylist(playlistId: string) {
   return playlistId && !playlistId.startsWith("REPLACE_");
@@ -166,6 +166,82 @@ function BimPlaylistLibrary({ channels }: { channels: BimYoutubeChannel[] }) {
   );
 }
 
+function HatchPatternGuide({ guide }: { guide: HatchGuideContent }) {
+  return (
+    <section className="hatch-guide-section" aria-labelledby="hatch-guide-title">
+      <div className="hatch-guide-heading">
+        <div>
+          <div className="eyebrow"><span />WEB GUIDE · AUTOCAD</div>
+          <h2 id="hatch-guide-title">Add a new hatch pattern — and fix the common problems.</h2>
+        </div>
+        <p>{guide.intro}</p>
+      </div>
+
+      <div className="hatch-guide-prerequisites">
+        <div className="hatch-guide-panel-heading">
+          <Terminal size={18} />
+          <div>
+            <span className="overline">BEFORE YOU START</span>
+            <h3>Prepare these items first.</h3>
+          </div>
+        </div>
+        <ul>
+          {guide.prerequisites.map(item => <li key={item}><Check size={15} />{item}</li>)}
+        </ul>
+      </div>
+
+      <div className="hatch-guide-steps" aria-label="Custom hatch pattern installation steps">
+        {guide.steps.map(step => (
+          <article className="hatch-guide-step" key={step.number}>
+            <div className="hatch-guide-step-number">{step.number}</div>
+            <div className="hatch-guide-step-copy">
+              <div className="hatch-guide-step-title-row">
+                <h3>{step.title}</h3>
+                {step.command && <code>{step.command}</code>}
+              </div>
+              <p className="hatch-guide-step-summary">{step.summary}</p>
+              <ul>
+                {step.details.map(detail => <li key={detail}>{detail}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="hatch-troubleshooting">
+        <div className="hatch-guide-heading hatch-troubleshooting-heading">
+          <div>
+            <div className="eyebrow"><span />TROUBLESHOOTING</div>
+            <h2>When the pattern does not behave as expected.</h2>
+          </div>
+          <p>အောက်ပါအချက်များကို အစဉ်လိုက်စစ်ဆေးပါ။ Path ပြဿနာ၊ .PAT file ပြဿနာနှင့် drawing boundary ပြဿနာကို ခွဲခြားစစ်ဆေးလျှင် ဖြေရှင်းရ ပိုမြန်ပါသည်။</p>
+        </div>
+        <div className="hatch-troubleshooting-list">
+          {guide.troubleshooting.map(item => (
+            <details className="hatch-troubleshoot-item" key={item.issue}>
+              <summary>
+                <span><AlertTriangle size={16} />{item.issue}</span>
+                <ChevronDown size={17} aria-hidden="true" />
+              </summary>
+              <div className="hatch-troubleshoot-body">
+                <p><strong>Possible cause:</strong> {item.cause}</p>
+                <div>
+                  <strong>Try this:</strong>
+                  <ul>{item.fixes.map(fix => <li key={fix}>{fix}</li>)}</ul>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+        <div className="hatch-guide-safety-note">
+          <Wrench size={18} />
+          <p><strong>Project handover tip:</strong> `.PAT` folder ကို drawing package ထဲမှာ ထည့်ပေးပြီး receiving computer တွေမှာ `Support File Search Path` ကို တစ်ကြိမ်စီ configure လုပ်ပါ။ External pattern များကို commercial project တွင် အသုံးမပြုမီ licence နှင့် redistribution terms ကို စစ်ဆေးပါ။</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ResourceHub({ page }: { page: ResourcePageContent }) {
   const hasBimLearning = Boolean(page.bimSoftware && page.bimSources && page.bimYoutubeChannels);
 
@@ -221,6 +297,8 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
         </div>
 
         {page.freeCategories && <FreeResourceCategories categories={page.freeCategories} />}
+
+        {page.hatchGuide && <HatchPatternGuide guide={page.hatchGuide} />}
 
         {hasBimLearning && (
           <section className="bim-learning-section" aria-labelledby="bim-learning-title">
