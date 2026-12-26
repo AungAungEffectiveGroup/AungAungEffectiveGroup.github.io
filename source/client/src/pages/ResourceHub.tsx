@@ -187,15 +187,15 @@ function HatchTroubleshootingTool({ items }: { items: HatchTroubleshootItem[] })
   };
 
   return (
-    <section className="hatch-tool" aria-labelledby="hatch-tool-title">
-      <div className="hatch-tool-heading">
+    <section className="hatch-tool motion-safe:animate-[hatch-fade-up_600ms_ease-out_both]" aria-labelledby="hatch-tool-title">
+      <div className="hatch-tool-heading motion-safe:animate-[hatch-fade-up_600ms_120ms_ease-out_both]">
         <div>
           <div className="eyebrow"><span />INTERACTIVE TOOL</div>
           <h2 id="hatch-tool-title">Find the likely cause and work through a fix.</h2>
         </div>
         <p>ပြဿနာတစ်ခုကို ရွေးချယ်ပါ။ အောက်ပါ checklist အတိုင်း စစ်ဆေးပြီးသည့်အချက်များကို mark လုပ်နိုင်ပါတယ်။ လက်ရှိပြဿနာကို reset လုပ်ပြီး အသစ်တစ်ခုကိုလည်း ရွေးနိုင်ပါတယ်။</p>
       </div>
-      <div className="hatch-tool-search-row">
+      <div className="hatch-tool-search-row motion-safe:animate-[hatch-fade-up_600ms_220ms_ease-out_both]">
         <label className="resource-search hatch-tool-search">
           <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search hatch pattern errors</span>
@@ -206,12 +206,12 @@ function HatchTroubleshootingTool({ items }: { items: HatchTroubleshootItem[] })
         </button>
       </div>
       <div className="hatch-tool-layout">
-        <div className="hatch-tool-issues" role="listbox" aria-label="Common AutoCAD hatch errors">
+        <div className="hatch-tool-issues motion-safe:animate-[hatch-fade-up_600ms_300ms_ease-out_both]" role="listbox" aria-label="Common AutoCAD hatch errors">
           {matchingItems.map(({ item, index }) => {
             const isSelected = index === selectedItemIndex;
             const count = (completedFixes[index] ?? []).length;
             return (
-              <button type="button" role="option" aria-selected={isSelected} className={`hatch-tool-issue ${isSelected ? "is-selected" : ""}`} onClick={() => setSelectedIndex(index)} key={item.issue}>
+              <button type="button" role="option" aria-selected={isSelected} className={`hatch-tool-issue motion-safe:animate-[hatch-fade-up_400ms_ease-out_both] ${isSelected ? "is-selected" : ""}`} onClick={() => setSelectedIndex(index)} key={item.issue}>
                 <span><AlertTriangle size={15} />{item.issue}</span>
                 <small>{count}/{item.fixes.length} checked</small>
               </button>
@@ -220,7 +220,7 @@ function HatchTroubleshootingTool({ items }: { items: HatchTroubleshootItem[] })
           {matchingItems.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
         </div>
         {selectedItem ? (
-          <article className="hatch-tool-diagnosis">
+          <article className="hatch-tool-diagnosis motion-safe:animate-[hatch-slide-in_450ms_ease-out_both]" key={selectedItemIndex}>
             <div className="hatch-tool-diagnosis-topline">
               <span className="resource-status resource-status-verified">CHECK THIS FIRST</span>
               <span className="hatch-tool-progress">{completed.length}/{selectedItem.fixes.length} checked</span>
