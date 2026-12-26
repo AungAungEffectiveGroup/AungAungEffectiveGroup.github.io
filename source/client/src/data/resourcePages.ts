@@ -101,7 +101,9 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         details: ["Pattern files", "Installation notes", "Usage examples"],
         image: "/images/resource-placeholder-hatch.svg",
         imageAlt: "Temporary abstract placeholder for a CAD hatch-pattern resource",
-        status: "COMING SOON",
+        href: "/resources/custom-hatch-patterns.zip",
+        actionLabel: "Download ZIP",
+        status: "FREE DOWNLOAD",
       },
       {
         title: "Static Block Library",
