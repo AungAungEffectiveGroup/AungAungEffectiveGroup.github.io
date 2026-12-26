@@ -206,8 +206,43 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         id: "families",
         title: "Families & BIM Components",
         description:
-          "A reserved category for verified Revit families, manufacturer content and BIM component libraries. Links will be added after file type and licence checks.",
+          "Free-access sources for Revit families, manufacturer content and BIM components. Registration, download conditions and object-level licence terms can vary by source and product.",
         resources: [
+          {
+            title: "BIMobject",
+            description: "A manufacturer BIM object marketplace with Revit families and other BIM/CAD product content.",
+            href: "https://www.bimobject.com/en",
+            status: "VERIFIED SOURCE",
+            notes: ["Free sign-up/basic access is advertised", "Check each manufacturer object’s terms; paid services also exist"],
+          },
+          {
+            title: "BIMsmith Market",
+            description: "A free Revit families and BIM content marketplace with Revit, AutoCAD and other product-file filters.",
+            href: "https://market.bimsmith.com/",
+            status: "VERIFIED SOURCE",
+            notes: ["Free account required for downloads", "Do not redistribute manufacturer content without permission"],
+          },
+          {
+            title: "ARCAT BIM Objects",
+            description: "Free manufacturer BIM objects including RFA/RVT families and DWG/SKP/IFC alternatives for construction documentation.",
+            href: "https://www.arcat.com/",
+            status: "VERIFIED SOURCE",
+            notes: ["No registration is stated for downloads", "ARCAT terms restrict redistribution and publication"],
+          },
+          {
+            title: "BIMstore",
+            description: "A construction-product library offering free Revit families and manufacturer BIM objects.",
+            href: "https://www.bimstore.co.uk/",
+            status: "VERIFIED SOURCE",
+            notes: ["Some features may require registration", "Use is subject to BIMstore and manufacturer conditions"],
+          },
+          {
+            title: "NBS National BIM Library",
+            description: "The NBS BIM Library provides generic and manufacturer BIM objects, including Revit families, free to download for project use.",
+            href: "https://www.nationalbimlibrary.com/",
+            status: "VERIFIED SOURCE",
+            notes: ["The library is now integrated with NBS Source", "Sign-in may be required and object terms still apply"],
+          },
           {
             title: "Verified Revit Family Library",
             description: "A curated family source is not selected yet. This placeholder will be replaced after testing file quality, version compatibility and licence terms.",
@@ -226,8 +261,29 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         id: "hatch",
         title: "Hatch Patterns & PAT",
         description:
-          "A reserved category for tested AutoCAD .PAT hatch patterns and installation notes. Files will remain unpublished until source and licence checks are complete.",
+          "Free-access hatch and fill-pattern references, plus placeholders for a tested Effective Engineering Group collection. Read each source’s usage rules before sharing pattern files.",
         resources: [
+          {
+            title: "DotSoft Hatch Pattern Information",
+            description: "Free AutoCAD-compatible .PAT hatch patterns for materials such as tile, stone, asphalt, brick, paving and roofing.",
+            href: "https://www.dotsoft.com/acadhatch.htm",
+            status: "VERIFIED SOURCE",
+            notes: ["The supplied old URL was 404; this is the verified related page", "Patterns may be used in drawings but must not be redistributed as PAT files"],
+          },
+          {
+            title: "HatchKit Trial",
+            description: "A free trial of a Windows hatch/fill pattern editor with AutoCAD and Revit support; it is a tool trial, not a free pattern catalogue.",
+            href: "https://www.hatchkit.com.au/",
+            status: "TRIAL / DISCONTINUED",
+            notes: ["Trial output is watermarked and the full product is paid", "The vendor states the product is no longer supported; check version compatibility"],
+          },
+          {
+            title: "ARCAT Roof Hatches",
+            description: "Free manufacturer roof-hatch BIM objects with Revit and DWG downloads; these are product objects, not generic .PAT fill patterns.",
+            href: "https://www.arcat.com/",
+            status: "VERIFIED SOURCE",
+            notes: ["Use the Roof Hatches category inside ARCAT", "Follow ARCAT and manufacturer terms for use and redistribution"],
+          },
           {
             title: "Custom Hatch Pattern Library",
             description: "Effective Engineering Group’s own hatch pattern collection is still being prepared and tested across supported AutoCAD versions.",
