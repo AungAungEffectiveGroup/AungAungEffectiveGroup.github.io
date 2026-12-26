@@ -10,6 +10,22 @@ export type ResourceCard = {
   status: string;
 };
 
+export type BimLearningSource = {
+  title: string;
+  category: string;
+  description: string;
+  href: string;
+  actionLabel: string;
+};
+
+export type BimYoutubeChannel = {
+  name: string;
+  focus: string;
+  level: string;
+  channelUrl: string;
+  playlistId: string;
+};
+
 export type ResourcePageContent = {
   path: string;
   title: string;
@@ -20,6 +36,9 @@ export type ResourcePageContent = {
   description: string;
   intro: string;
   cards: ResourceCard[];
+  bimSoftware?: string[];
+  bimSources?: BimLearningSource[];
+  bimYoutubeChannels?: BimYoutubeChannel[];
 };
 
 export const resourcePages: Record<string, ResourcePageContent> = {
@@ -112,6 +131,68 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         image: "/images/resource-placeholder-courses.svg",
         imageAlt: "Temporary abstract placeholder for premium and subscription course websites",
         status: "CURATING",
+      },
+    ],
+    bimSoftware: [
+      "Autodesk Revit — Architecture, Structure and MEP modelling",
+      "Autodesk Navisworks — clash detection and 4D/5D review workflows",
+      "Dynamo — visual programming and Revit automation",
+      "AutoCAD / Civil 3D — drawings, site and infrastructure coordination",
+    ],
+    bimSources: [
+      {
+        title: "Autodesk Learn",
+        category: "OFFICIAL LEARNING",
+        description:
+          "Autodesk’s official on-demand learning catalogue for Revit, Navisworks, AutoCAD, Civil 3D and certification preparation.",
+        href: "https://www.autodesk.com/learn",
+        actionLabel: "Open Autodesk Learn",
+      },
+      {
+        title: "The Dynamo Primer",
+        category: "OFFICIAL OPEN GUIDE",
+        description:
+          "A free, open-source guide to Dynamo visual programming, computational BIM, data, lists, custom nodes and packages.",
+        href: "https://primer.dynamobim.org/",
+        actionLabel: "Read the Dynamo Primer",
+      },
+      {
+        title: "BIM Corner",
+        category: "BIM KNOWLEDGE BASE",
+        description:
+          "Practical BIM articles covering BIM basics, coordination, openBIM, data, CDE and model-based project workflows.",
+        href: "https://bimcorner.com/",
+        actionLabel: "Visit BIM Corner",
+      },
+    ],
+    bimYoutubeChannels: [
+      {
+        name: "Balkan Architect",
+        focus: "Revit Architecture, modelling tips and workflow speed",
+        level: "Beginner to Intermediate",
+        channelUrl: "https://www.youtube.com/@balkanarchitect",
+        playlistId: "PL1n-0H6b0FkV4L2vgcydcLMjWdxohTJtw",
+      },
+      {
+        name: "Aussie BIM Guru",
+        focus: "Dynamo, Python and Revit automation workflows",
+        level: "Intermediate to Advanced",
+        channelUrl: "https://www.youtube.com/aussiebimguru",
+        playlistId: "PLBKwx9iS-Lun4z5igR9dCzTG3-GdNayq7",
+      },
+      {
+        name: "BIM Pure",
+        focus: "Revit families, standards, clean modelling and documentation",
+        level: "Beginner to Advanced",
+        channelUrl: "https://www.youtube.com/@BIMPure",
+        playlistId: "PLfskuxO2qb-lpqmAdJRtUIQxhRBMyNIyA",
+      },
+      {
+        name: "BIM Manager Pro",
+        focus: "Navisworks coordination, clash detection and MEP modelling",
+        level: "Intermediate",
+        channelUrl: "https://www.youtube.com/@BimManagerPro",
+        playlistId: "PLtfWNjcPqhBeAgeqKmW0KGMf1XIadWGuD",
       },
     ],
   },
