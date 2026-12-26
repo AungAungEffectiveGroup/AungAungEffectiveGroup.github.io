@@ -31,6 +31,9 @@ export default function App() {
               <Route path="/recommended-web-resources">
                 <ResourceHub page={resourcePages.web} />
               </Route>
+              <Route path="/free-resources">
+                <ResourceHub page={resourcePages.free} />
+              </Route>
               <Route path="/index.html" component={Home} />
               <Route path="/services.html" component={Services} />
               <Route path="/projects.html" component={Projects} />

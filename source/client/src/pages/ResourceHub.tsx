@@ -1,4 +1,5 @@
-import { ArrowUpRight, Check, ExternalLink, PlayCircle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Check, ExternalLink, PlayCircle, Search } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
 import type { BimYoutubeChannel, FreeResourceCategory, ResourcePageContent } from "@/data/resourcePages";
@@ -44,6 +45,23 @@ function BimPlaylistPlayer({ channel }: { channel: BimYoutubeChannel }) {
 }
 
 function FreeResourceCategories({ categories }: { categories: FreeResourceCategory[] }) {
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredCategories = useMemo(() => categories
+    .filter(category => activeCategory === "all" || category.id === activeCategory)
+    .map(category => ({
+      ...category,
+      resources: category.resources.filter(resource => {
+        if (!normalizedQuery) return true;
+        return [category.title, resource.title, resource.description, resource.status, ...resource.notes]
+          .join(" ")
+          .toLowerCase()
+          .includes(normalizedQuery);
+      }),
+    }))
+    .filter(category => category.resources.length > 0), [activeCategory, categories, normalizedQuery]);
+
   return (
     <section className="free-resource-categories" aria-labelledby="free-resource-categories-title">
       <div className="free-resource-heading">
@@ -55,8 +73,28 @@ function FreeResourceCategories({ categories }: { categories: FreeResourceCatego
           Each category separates the purpose of the resource from the source website. Review file compatibility, security and licence terms before using downloaded content in a live project.
         </p>
       </div>
+      <div className="resource-search-toolbar">
+        <label className="resource-search">
+          <Search size={16} aria-hidden="true" />
+          <span className="sr-only">Search free resources</span>
+          <input
+            type="search"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+            placeholder="Search Lisp, blocks, families or hatch patterns"
+          />
+        </label>
+        <div className="resource-filter-tabs" role="group" aria-label="Filter free resource categories">
+          <button type="button" className={activeCategory === "all" ? "is-active" : ""} onClick={() => setActiveCategory("all")}>All</button>
+          {categories.map(category => (
+            <button type="button" className={activeCategory === category.id ? "is-active" : ""} onClick={() => setActiveCategory(category.id)} key={category.id}>
+              {category.title.split(" & ")[0]}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="free-resource-category-list">
-        {categories.map(category => (
+        {filteredCategories.map(category => (
           <section className="free-resource-category" key={category.id} aria-labelledby={`free-resource-${category.id}`}>
             <div className="free-resource-category-heading">
               <h3 id={`free-resource-${category.id}`}>{category.title}</h3>
@@ -87,8 +125,44 @@ function FreeResourceCategories({ categories }: { categories: FreeResourceCatego
             </div>
           </section>
         ))}
+        {filteredCategories.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
       </div>
     </section>
+  );
+}
+
+function BimPlaylistLibrary({ channels }: { channels: BimYoutubeChannel[] }) {
+  const [query, setQuery] = useState("");
+  const [activeLevel, setActiveLevel] = useState("ALL");
+  const levels = ["ALL", ...Array.from(new Set(channels.map(channel => channel.level)))];
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredChannels = channels.filter(channel => {
+    const matchesLevel = activeLevel === "ALL" || channel.level === activeLevel;
+    const matchesQuery = !normalizedQuery || [channel.name, channel.focus, channel.level].join(" ").toLowerCase().includes(normalizedQuery);
+    return matchesLevel && matchesQuery;
+  });
+
+  return (
+    <>
+      <div className="resource-search-toolbar bim-playlist-toolbar">
+        <label className="resource-search">
+          <Search size={16} aria-hidden="true" />
+          <span className="sr-only">Search BIM YouTube channels</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search Revit, Dynamo, Navisworks or channel" />
+        </label>
+        <div className="resource-filter-tabs" role="group" aria-label="Filter BIM YouTube playlists by level">
+          {levels.map(level => (
+            <button type="button" className={activeLevel === level ? "is-active" : ""} onClick={() => setActiveLevel(level)} key={level}>
+              {level === "ALL" ? "All levels" : level}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="bim-playlist-grid">
+        {filteredChannels.map(channel => <BimPlaylistPlayer channel={channel} key={channel.name} />)}
+        {filteredChannels.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
+      </div>
+    </>
   );
 }
 
@@ -191,11 +265,7 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
                 Playlist embeds use YouTube’s privacy-enhanced host. A player appears after a verified public playlist ID is added; channel URLs remain available for browsing in the meantime.
               </p>
             </div>
-            <div className="bim-playlist-grid">
-              {page.bimYoutubeChannels?.map(channel => (
-                <BimPlaylistPlayer channel={channel} key={channel.name} />
-              ))}
-            </div>
+            {page.bimYoutubeChannels && <BimPlaylistLibrary channels={page.bimYoutubeChannels} />}
           </section>
         )}
 

@@ -11,6 +11,7 @@ export const navigation = [
   { href: "/projects", label: "Projects" },
   { href: "/books", label: "Books" },
   { href: "/educational-programme", label: "Educational Programme" },
+  { href: "/free-resources", label: "Free Resources" },
   { href: "/recommended-web-resources", label: "Web Resources" },
   { href: "/contact", label: "Contact" },
 ];

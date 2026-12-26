@@ -56,6 +56,12 @@ const pages = [
     description:
       "Browse recommended web resources for YouTube engineering tutorials, training playlists, premium courses and subscription learning platforms.",
   },
+  {
+    route: "/free-resources",
+    title: "Free Resources — Effective Engineering Group",
+    description:
+      "Explore free AutoLISP, CAD blocks, Revit families, BIM components and hatch-pattern learning resources with source and licence notes.",
+  },
 ];
 
 function escape(value: string) {
