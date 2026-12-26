@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowUpRight, Check, ChevronDown, ExternalLink, PlayCircle, Search, Terminal, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
-import type { BimYoutubeChannel, FreeResourceCategory, HatchGuideContent, ResourcePageContent } from "@/data/resourcePages";
+import type { BimYoutubeChannel, FreeResourceCategory, HatchGuideContent, HatchTroubleshootItem, ResourcePageContent } from "@/data/resourcePages";
 
 function isConfiguredPlaylist(playlistId: string) {
   return playlistId && !playlistId.startsWith("REPLACE_");
@@ -166,6 +166,88 @@ function BimPlaylistLibrary({ channels }: { channels: BimYoutubeChannel[] }) {
   );
 }
 
+function HatchTroubleshootingTool({ items }: { items: HatchTroubleshootItem[] }) {
+  const [query, setQuery] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [completedFixes, setCompletedFixes] = useState<Record<number, number[]>>({});
+  const normalizedQuery = query.trim().toLowerCase();
+  const matchingItems = useMemo(() => items
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => !normalizedQuery || [item.issue, item.cause, ...item.fixes].join(" ").toLowerCase().includes(normalizedQuery)), [items, normalizedQuery]);
+  const selected = matchingItems.find(({ index }) => index === selectedIndex) ?? matchingItems[0];
+  const selectedItem = selected?.item;
+  const selectedItemIndex = selected?.index ?? 0;
+  const completed = completedFixes[selectedItemIndex] ?? [];
+  const toggleFix = (fixIndex: number) => {
+    setCompletedFixes(previous => {
+      const current = previous[selectedItemIndex] ?? [];
+      const next = current.includes(fixIndex) ? current.filter(index => index !== fixIndex) : [...current, fixIndex];
+      return { ...previous, [selectedItemIndex]: next };
+    });
+  };
+
+  return (
+    <section className="hatch-tool" aria-labelledby="hatch-tool-title">
+      <div className="hatch-tool-heading">
+        <div>
+          <div className="eyebrow"><span />INTERACTIVE TOOL</div>
+          <h2 id="hatch-tool-title">Find the likely cause and work through a fix.</h2>
+        </div>
+        <p>ပြဿနာတစ်ခုကို ရွေးချယ်ပါ။ အောက်ပါ checklist အတိုင်း စစ်ဆေးပြီးသည့်အချက်များကို mark လုပ်နိုင်ပါတယ်။ လက်ရှိပြဿနာကို reset လုပ်ပြီး အသစ်တစ်ခုကိုလည်း ရွေးနိုင်ပါတယ်။</p>
+      </div>
+      <div className="hatch-tool-search-row">
+        <label className="resource-search hatch-tool-search">
+          <Search size={16} aria-hidden="true" />
+          <span className="sr-only">Search hatch pattern errors</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search error, path, scale or boundary" />
+        </label>
+        <button type="button" className="hatch-tool-reset" onClick={() => { setQuery(""); setSelectedIndex(0); setCompletedFixes({}); }}>
+          Reset tool
+        </button>
+      </div>
+      <div className="hatch-tool-layout">
+        <div className="hatch-tool-issues" role="listbox" aria-label="Common AutoCAD hatch errors">
+          {matchingItems.map(({ item, index }) => {
+            const isSelected = index === selectedItemIndex;
+            const count = (completedFixes[index] ?? []).length;
+            return (
+              <button type="button" role="option" aria-selected={isSelected} className={`hatch-tool-issue ${isSelected ? "is-selected" : ""}`} onClick={() => setSelectedIndex(index)} key={item.issue}>
+                <span><AlertTriangle size={15} />{item.issue}</span>
+                <small>{count}/{item.fixes.length} checked</small>
+              </button>
+            );
+          })}
+          {matchingItems.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
+        </div>
+        {selectedItem ? (
+          <article className="hatch-tool-diagnosis">
+            <div className="hatch-tool-diagnosis-topline">
+              <span className="resource-status resource-status-verified">CHECK THIS FIRST</span>
+              <span className="hatch-tool-progress">{completed.length}/{selectedItem.fixes.length} checked</span>
+            </div>
+            <h3>{selectedItem.issue}</h3>
+            <p className="hatch-tool-cause"><strong>Likely cause:</strong> {selectedItem.cause}</p>
+            <div className="hatch-tool-fixes">
+              <span className="overline">STEP-BY-STEP CHECKLIST</span>
+              {selectedItem.fixes.map((fix, fixIndex) => {
+                const isComplete = completed.includes(fixIndex);
+                return (
+                  <button type="button" className={`hatch-tool-fix ${isComplete ? "is-complete" : ""}`} onClick={() => toggleFix(fixIndex)} key={fix}>
+                    <span className="hatch-tool-fix-box">{isComplete && <Check size={13} />}</span>
+                    <span>{fix}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </article>
+        ) : (
+          <p className="resource-empty">Search result ကို ရွေးချယ်ပါ</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function HatchPatternGuide({ guide }: { guide: HatchGuideContent }) {
   return (
     <section className="hatch-guide-section" aria-labelledby="hatch-guide-title">
@@ -208,11 +290,13 @@ function HatchPatternGuide({ guide }: { guide: HatchGuideContent }) {
         ))}
       </div>
 
+      <HatchTroubleshootingTool items={guide.troubleshooting} />
+
       <div className="hatch-troubleshooting">
         <div className="hatch-guide-heading hatch-troubleshooting-heading">
           <div>
-            <div className="eyebrow"><span />TROUBLESHOOTING</div>
-            <h2>When the pattern does not behave as expected.</h2>
+            <div className="eyebrow"><span />REFERENCE DETAILS</div>
+            <h2>Keep these common fixes nearby.</h2>
           </div>
           <p>အောက်ပါအချက်များကို အစဉ်လိုက်စစ်ဆေးပါ။ Path ပြဿနာ၊ .PAT file ပြဿနာနှင့် drawing boundary ပြဿနာကို ခွဲခြားစစ်ဆေးလျှင် ဖြေရှင်းရ ပိုမြန်ပါသည်။</p>
         </div>
