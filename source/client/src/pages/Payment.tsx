@@ -45,7 +45,7 @@ export default function Payment() {
             </div>
           </div>
           <div className="payment-cover-wrap">
-            <img src="/books/cad-manager-handbook-cover.png" alt="CAD Manager Handbook cover" />
+            <img src="/books/cad-manager-handbook-cover.webp" alt="CAD Manager Handbook cover" />
           </div>
         </div>
         <div className="payment-details-grid">

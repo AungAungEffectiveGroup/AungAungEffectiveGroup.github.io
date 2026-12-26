@@ -29,7 +29,7 @@ export const caseStudies: CaseStudy[] = [
     client: null,
     disciplines: ["Structural Engineering", "MEP Engineering", "Project Consultancy"],
     standardsAndTools: ["Project brief review", "Design coordination", "Information review"],
-    coverImage: "/images/project-commercial.jpg",
+    coverImage: "/images/project-commercial.webp",
     imageAlt: "Modern glass commercial building with layered office floors and an illuminated entrance",
     summary:
       "Illustrative commercial reference focused on adaptable workplaces, coordinated structure, and practical building systems.",
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     client: null,
     disciplines: ["Civil & Infrastructure", "Project Consultancy"],
     standardsAndTools: ["Site constraints review", "Levels and drainage review", "Utility coordination"],
-    coverImage: "/images/project-infrastructure.jpg",
+    coverImage: "/images/project-infrastructure.webp",
     imageAlt: "Concrete elevated infrastructure deck supported by a large central column",
     summary:
       "Illustrative infrastructure reference focused on movement, water management, site levels, and utility interfaces.",
@@ -81,7 +81,7 @@ export const caseStudies: CaseStudy[] = [
     client: null,
     disciplines: ["Structural Engineering", "MEP Engineering", "Project Consultancy"],
     standardsAndTools: ["Operational brief review", "Equipment interface review", "Buildability review"],
-    coverImage: "/images/project-industrial.jpg",
+    coverImage: "/images/project-industrial.webp",
     imageAlt: "Industrial refinery complex with processing towers and smokestacks beside a waterfront",
     summary:
       "Illustrative industrial reference focused on operational requirements, robust structure, coordinated services, and maintenance access.",
@@ -107,7 +107,7 @@ export const caseStudies: CaseStudy[] = [
     client: null,
     disciplines: ["Structural Engineering", "Civil & Infrastructure", "MEP Engineering"],
     standardsAndTools: ["Site response review", "Building-systems coordination", "Buildability review"],
-    coverImage: "/images/project-residential.jpg",
+    coverImage: "/images/project-residential.webp",
     imageAlt: "Contemporary timber and concrete home set among trees, rocks, and a landscaped path",
     summary:
       "Illustrative residential reference focused on site response, structure, water management, and coordinated building services.",
@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
     client: null,
     disciplines: ["Structural Engineering", "MEP Engineering", "Project Consultancy"],
     standardsAndTools: ["Plant interface review", "Equipment coordination", "Constructability review"],
-    coverImage: "/images/project-oil-gas.jpg",
+    coverImage: "/images/project-oil-gas.webp",
     imageAlt: "Oil pipeline pumping station with storage tanks, separators, pipes, and vertical stacks",
     summary:
       "Illustrative Oil & Gas reference focused on plant interfaces, equipment support, utilities, access, and maintainability.",
