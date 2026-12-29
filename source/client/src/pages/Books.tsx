@@ -67,6 +67,7 @@ export default function Books() {
   const paidBook = ebookCatalog[1];
   const powerUserBook = ebookCatalog[2];
   const revitPowerUserBook = ebookCatalog.find(book => book.number === "04")!;
+  const aiPractitionerBook = ebookCatalog.find(book => book.number === "15.1")!;
 
   return (
     <>
@@ -96,11 +97,13 @@ export default function Books() {
                   ? "#book-02"
                   : book.number === "03.1"
                     ? "#book-03"
-                    : book.number.startsWith("03.")
-                      ? "#book-03-volumes"
-                      : book.number === "04"
-                        ? "#book-04"
-                        : "/contact";
+                        : book.number.startsWith("03.")
+                          ? "#book-03-volumes"
+                          : book.number === "04"
+                            ? "#book-04"
+                            : book.number === "15.1"
+                              ? "#book-15-1"
+                            : "/contact";
             return (
               <article className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
                 <span className="catalogue-number">{book.number}</span>
@@ -320,6 +323,39 @@ export default function Books() {
         <FoldableToc
           label="TABLE OF CONTENTS"
           chapters={revitPowerUserBook.chapters}
+          panelClassName="paid-book-panel"
+          numbered
+        />
+      </section>
+
+      <section className="shell paid-book-detail power-user-book-detail" id="book-15-1">
+        <div className="paid-book-cover-wrap">
+          <img src={aiPractitionerBook.cover} alt={`${aiPractitionerBook.title} cover`} />
+        </div>
+        <div className="paid-book-copy">
+          <div className="library-label">
+            <BookOpen size={19} />
+            <span>MULTI-AI PRACTITIONER SERIES · BOOK 1</span>
+            <span className="library-free">FREE VERSION</span>
+          </div>
+          <h2>{localizeBookText(aiPractitionerBook.title, language)}</h2>
+          <p className="ebook-lede">{localizeBookText(aiPractitionerBook.description, language)}</p>
+          <div className="paid-book-actions">
+            <a href={aiPractitionerBook.file} download className="button button-copper">
+              {language === "my" ? "အခမဲ့ eBook Download လုပ်ရန်" : "Download free eBook"} <Download size={17} />
+            </a>
+          </div>
+          <p className="ebook-note">
+            {language === "my" ? "Educational use အတွက် Free Version ဖြစ်ပါသည်။" : "Free Version for educational use."}
+          </p>
+        </div>
+        <article className="paid-book-panel">
+          <span className="ebook-panel-label">{language === "my" ? "ဤစာအုပ်အကြောင်း" : "ABOUT THIS BOOK"}</span>
+          <p>{localizeBookText(aiPractitionerBook.about, language)}</p>
+        </article>
+        <FoldableToc
+          label="TABLE OF CONTENTS"
+          chapters={aiPractitionerBook.chapters}
           panelClassName="paid-book-panel"
           numbered
         />
