@@ -103,9 +103,9 @@ export default function Books() {
                             ? "#book-04"
                             : book.number === "15.1"
                               ? "#book-15-1"
-                            : "/contact";
+                              : `/books#catalogue-book-${book.number.replace(".", "-")}`;
             return (
-              <article className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
+              <article id={`catalogue-book-${book.number.replace(".", "-")}`} className={`catalogue-row ${book.status === "free" ? "catalogue-row-featured" : ""}`} key={book.number}>
                 <span className="catalogue-number">{book.number}</span>
                 <h2><a href={target}>{localizeBookText(book.title, language)}</a></h2>
                 <span className={`catalogue-status ${book.status}`}>

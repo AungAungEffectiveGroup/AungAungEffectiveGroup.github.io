@@ -2,9 +2,11 @@ import type { Language } from "@/contexts/LanguageContext";
 
 const translations: Record<string, string> = {
   Home: "ပင်မစာမျက်နှာ",
-  Services: "ဝန်ဆောင်မှုများ",
   Projects: "စီမံကိန်းများ",
   Books: "စာအုပ်များ",
+  Training: "သင်တန်းများ",
+  About: "မိတ်ဆက်",
+  "About Aung Myat Kyaw": "Aung Myat Kyaw အကြောင်း",
   "Educational Programme": "ပညာရေးအစီအစဉ်",
   "EDUCATIONAL PROGRAMME": "ပညာရေးအစီအစဉ်",
   "Educational Programme.": "ပညာရေးအစီအစဉ်။",
@@ -39,7 +41,7 @@ const translations: Record<string, string> = {
   "KEEP EXPLORING": "ဆက်လက်လေ့လာရန်",
   "Explore Books & Resources": "စာအုပ်များနှင့် အရင်းအမြစ်များကို လေ့လာရန်",
   "View Projects": "စီမံကိန်းများကို ကြည့်ရန်",
-  "Explore Our Services": "ဝန်ဆောင်မှုများကို လေ့လာရန်",
+  "Discuss this discipline": "ဤလုပ်ငန်းအပိုင်းအကြောင်း ဆွေးနွေးရန်",
   "Discover our capabilities": "ကျွန်ုပ်တို့၏ စွမ်းဆောင်ရည်များကို လေ့လာရန်",
   "View the complete catalogue": "စာအုပ်စာရင်းအပြည့်အစုံကို ကြည့်ရန်",
   "Explore the showcase": "Project showcase ကို လေ့လာရန်",

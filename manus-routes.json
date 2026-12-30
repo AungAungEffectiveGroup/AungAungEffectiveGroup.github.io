@@ -1,14 +1,22 @@
 {
   "routes": [
     { "path": "/", "title": "Home" },
-    { "path": "/services", "title": "Services" },
     { "path": "/projects", "title": "Projects" },
     { "path": "/books", "title": "Books" },
     { "path": "/contact", "title": "Contact" },
-    { "path": "/index.html", "title": "Home" },
-    { "path": "/services.html", "title": "Services" },
-    { "path": "/projects.html", "title": "Projects" },
-    { "path": "/books.html", "title": "Books" },
-    { "path": "/contact.html", "title": "Contact" }
+    { "path": "/payment", "title": "Payment" },
+    { "path": "/educational-programme", "title": "Educational Programme" },
+    { "path": "/training", "title": "Training" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing", "title": "Tekla Structures Free Knowledge Sharing Programme" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-01", "title": "Tekla Training — Lesson 01" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-02", "title": "Tekla Training — Lesson 02" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-03", "title": "Tekla Training — Lesson 03" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-04", "title": "Tekla Training — Lesson 04" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-05", "title": "Tekla Training — Lesson 05" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-06", "title": "Tekla Training — Lesson 06" },
+    { "path": "/training/tekla-structures-free-knowledge-sharing/lesson-07", "title": "Tekla Training — Lesson 07" },
+    { "path": "/about-aung-myat-kyaw", "title": "About Aung Myat Kyaw" },
+    { "path": "/recommended-web-resources", "title": "Recommended Web Resources" },
+    { "path": "/free-resources", "title": "Free Resources" }
   ]
 }

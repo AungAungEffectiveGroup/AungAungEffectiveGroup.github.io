@@ -4,21 +4,16 @@ import { Router } from "wouter";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import App from "../client/src/App";
+import { teklaLessons, teklaSeriesPath } from "../client/src/data/teklaTraining";
 
 const site = "https://effectivegroup.org";
 
 const pages = [
   {
     route: "/",
-    title: "Effective Engineering Group — Engineering, CAD & eBooks",
+    title: "Effective Engineering Group — Engineering, CAD, Training & eBooks",
     description:
-      "Effective Engineering Group provides engineering services and practical eBooks written by Aung Myat Kyaw, including AutoCAD Power User Guide, Revit and 100 BIM Problems volumes.",
-  },
-  {
-    route: "/services",
-    title: "Engineering Services — Effective Engineering Group",
-    description:
-      "Explore Structural Engineering, Civil & Infrastructure, MEP Engineering, Project Consultancy, and Oil & Gas engineering support.",
+      "Effective Engineering Group provides practical engineering, CAD and BIM resources, free training, and eBooks by Aung Myat Kyaw.",
   },
   {
     route: "/projects",
@@ -49,6 +44,29 @@ const pages = [
     title: "Educational Programme — Effective Engineering Group",
     description:
       "Join the AutoCAD Foundations educational programme from Effective Engineering Group. Learn from the first line to a finished drawing through live Zoom training.",
+  },
+  {
+    route: "/training",
+    title: "Training — Effective Engineering Group",
+    description:
+      "Explore free engineering and CAD learning resources, including Aung Myat Kyaw's Tekla Structures knowledge-sharing video programme.",
+  },
+  {
+    route: teklaSeriesPath,
+    title: "Tekla Structures Free Knowledge Sharing Programme — Effective Engineering Group",
+    description:
+      "Follow Aung Myat Kyaw's seven ordered Tekla Structures recordings, with Burmese lesson summaries, related eBooks, and Telegram links.",
+  },
+  ...teklaLessons.map(lesson => ({
+    route: `${teklaSeriesPath}/${lesson.slug}`,
+    title: `${lesson.title} — Tekla Structures Training — Effective Engineering Group`,
+    description: lesson.summaryMm,
+  })),
+  {
+    route: "/about-aung-myat-kyaw",
+    title: "About Aung Myat Kyaw — Effective Engineering Group",
+    description:
+      "Learn about Aung Myat Kyaw's teaching journey, from Tekla Structures training that began in 2010 to sharing engineering knowledge online.",
   },
   {
     route: "/recommended-web-resources",

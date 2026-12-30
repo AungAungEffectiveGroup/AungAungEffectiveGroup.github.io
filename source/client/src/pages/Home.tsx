@@ -39,8 +39,8 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Effective Engineering Group — Engineering, CAD & eBooks"
-        description="Effective Engineering Group provides Structural, Civil & Infrastructure, MEP Engineering, Project Consultancy, and practical CAD/BIM eBooks by Aung Myat Kyaw."
+        title="Effective Engineering Group — Engineering, CAD, Training & eBooks"
+        description="Effective Engineering Group provides practical engineering, CAD and BIM resources, free training, and eBooks by Aung Myat Kyaw."
       />
       <section className="hero">
         <div className="hero-image">
@@ -75,8 +75,8 @@ export default function Home() {
                 : "Purpose in every project."}
             </p>
             <div className="hero-buttons">
-              <Link href="/services" className="button button-copper">
-                {localize("Explore Our Services", language)}{" "}
+              <Link href="/contact" className="button button-copper">
+                {localize("Discuss your requirements", language)}{" "}
                 <ArrowUpRight size={18} />
               </Link>
               <Link href="/projects" className="button button-plain">
@@ -187,7 +187,7 @@ export default function Home() {
                 ? "အဆင့်တိုင်းတွင် လက်တွေ့ကျသော ဆုံးဖြတ်ချက်များ။"
                 : "Practical decisions at every scale."}
             </p>
-            <Link href="/services" className="text-link">
+            <Link href="/contact" className="text-link">
               {localize("Discover our capabilities", language)}{" "}
               <ArrowUpRight size={17} />
             </Link>
@@ -197,7 +197,7 @@ export default function Home() {
           {services.map((service, index) => {
             const Icon = icons[index];
             return (
-              <Link key={service.id} href="/services" className="service-card">
+              <Link key={service.id} href="/contact" className="service-card">
                 <div className="service-card-top">
                   <Icon size={29} strokeWidth={1.2} />
                   <span>0{index + 1}</span>
@@ -205,7 +205,7 @@ export default function Home() {
                 <h3>{service.title}</h3>
                 <p>{service.short}</p>
                 <div className="service-card-bottom">
-                  <span>EXPLORE DISCIPLINE</span>
+                  <span>{localize("Discuss this discipline", language)}</span>
                   <ArrowUpRight size={21} />
                 </div>
               </Link>
@@ -314,6 +314,16 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="shell tutorial-library-callout home-training-callout">
+        <div>
+          <span className="overline">{language === "my" ? "TRAINING / KNOWLEDGE SHARING" : "TRAINING / KNOWLEDGE SHARING"}</span>
+          <h2>{language === "my" ? "လက်တွေ့လေ့လာပါ။" : "Practical lessons."}<br /><em>{language === "my" ? "အသိပညာကို မျှဝေပါ။" : "Knowledge, shared."}</em></h2>
+          <p>{language === "my" ? "Tekla Structures အခမဲ့ video သင်ခန်းစာများနှင့် လက်ရှိ educational programmes များကို အစဉ်လိုက်လေ့လာပါ။" : "Explore the free Tekla Structures video series and current educational programmes."}</p>
+        </div>
+        <Link href="/training" className="button button-outline">
+          {language === "my" ? "Training အားလုံးကို ကြည့်ရန်" : "Explore Training"} <ArrowRight size={17} />
+        </Link>
+      </section>
       <section className="work-section section">
         <div className="shell">
           <div className="section-top">
@@ -395,6 +405,9 @@ export default function Home() {
           </p>
           <Link href="/contact" className="text-link">
             Let’s shape what comes next <ArrowUpRight size={17} />
+          </Link>
+          <Link href="/about-aung-myat-kyaw" className="text-link">
+            About Aung Myat Kyaw <ArrowUpRight size={17} />
           </Link>
         </div>
       </section>

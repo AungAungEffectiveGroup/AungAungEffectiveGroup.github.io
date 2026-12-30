@@ -4,12 +4,14 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { Layout } from "./components/site/Layout";
 import Home from "./pages/Home";
-import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import Books from "./pages/Books";
 import Contact from "./pages/Contact";
 import Payment from "./pages/Payment";
 import EducationalProgramme from "./pages/EducationalProgramme";
+import Training from "./pages/Training";
+import AboutAungMyatKyaw from "./pages/AboutAungMyatKyaw";
+import { TeklaLessonPage, TeklaTrainingSeries } from "./pages/TeklaTraining";
 import ResourceHub from "./pages/ResourceHub";
 import { resourcePages } from "./data/resourcePages";
 import NotFound from "./pages/NotFound";
@@ -22,12 +24,15 @@ export default function App() {
           <Layout>
             <Switch>
               <Route path="/" component={Home} />
-              <Route path="/services" component={Services} />
               <Route path="/projects" component={Projects} />
               <Route path="/books" component={Books} />
               <Route path="/contact" component={Contact} />
               <Route path="/payment" component={Payment} />
               <Route path="/educational-programme" component={EducationalProgramme} />
+              <Route path="/training" component={Training} />
+              <Route path="/training/tekla-structures-free-knowledge-sharing" component={TeklaTrainingSeries} />
+              <Route path="/training/tekla-structures-free-knowledge-sharing/:lessonSlug" component={TeklaLessonPage} />
+              <Route path="/about-aung-myat-kyaw" component={AboutAungMyatKyaw} />
               <Route path="/recommended-web-resources">
                 <ResourceHub page={resourcePages.web} />
               </Route>
@@ -35,7 +40,6 @@ export default function App() {
                 <ResourceHub page={resourcePages.free} />
               </Route>
               <Route path="/index.html" component={Home} />
-              <Route path="/services.html" component={Services} />
               <Route path="/projects.html" component={Projects} />
               <Route path="/books.html" component={Books} />
               <Route path="/contact.html" component={Contact} />

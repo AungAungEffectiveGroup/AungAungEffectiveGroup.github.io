@@ -1,18 +1,25 @@
-import { ArrowUpRight, Mail, MessageCircle, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Facebook, Mail, MessageCircle, Phone, Send, Youtube } from "lucide-react";
 import { PageMeta, PageHeading } from "@/components/site/Layout";
+import { teklaChannelUrl, telegramUrl } from "@/data/teklaTraining";
 
 const socialContacts = [
-  {
-    label: "Telegram",
-    detail: "@uaungmyatkyaw",
-    href: "https://t.me/uaungmyatkyaw",
-    icon: Send,
-  },
   {
     label: "Facebook",
     detail: "Effective Engineering Design",
     href: "https://www.facebook.com/Effective.Engineering.Design",
-    icon: MessageCircle,
+    icon: Facebook,
+  },
+  {
+    label: "YouTube",
+    detail: "@aungmyatkyawlesson",
+    href: teklaChannelUrl,
+    icon: Youtube,
+  },
+  {
+    label: "Telegram",
+    detail: "@uaungmyatkyaw",
+    href: telegramUrl,
+    icon: Send,
   },
   {
     label: "WhatsApp",
@@ -40,7 +47,7 @@ export default function Contact() {
     <>
       <PageMeta
         title="Contact Effective Engineering Group"
-        description="Contact Effective Engineering Group through social media or email."
+        description="Contact Effective Engineering Group through Facebook, YouTube, Telegram, email, or phone."
       />
       <PageHeading
         eyebrow="CONTACT EFFECTIVE ENGINEERING GROUP"
@@ -59,11 +66,11 @@ export default function Contact() {
             <em>Direct answers.</em>
           </h2>
           <p>
-            Choose the channel that works best for you. These links are available for book enquiries, engineering services, project discussions, and general contact.
+            Choose the channel that works best for you. These links are available for book enquiries, engineering discussions, learning updates, and general contact.
           </p>
         </div>
         <div className="contact-social-panel">
-          <span className="ebook-panel-label">SOCIAL MEDIA</span>
+          <span className="ebook-panel-label">FOLLOW / CONNECT</span>
           <div className="social-contact-grid">
             {socialContacts.map(({ label, detail, href, icon: Icon }) => (
               <a key={label} href={href} target="_blank" rel="noreferrer" className="social-contact-link">
@@ -81,9 +88,9 @@ export default function Contact() {
           <h2>Write or call.</h2>
           <p>For detailed enquiries, use email or phone. Our office address is below.</p>
           <address className="contact-address">
-            58th, 21st Street, Lower Block,
+            No. 58, 21st Street, Lower Block,
             <br />
-            Latha TS, Yangon, Myanmar
+            Latha Township, Yangon, Myanmar
           </address>
         </div>
         <div className="contact-email-list">

@@ -371,7 +371,7 @@ export const ebookCatalog: {
   { number: "13.1", title: "100 BIM Problems: How to Solve Them — Volume 1", status: "coming-soon" },
   { number: "13.2", title: "100 BIM Problems: How to Solve Them — Volume 2", status: "coming-soon" },
   { number: "14", title: "Microsoft Excel Formula and Function Quick Reference Guide", status: "coming-soon" },
-  { number: "15", title: "Co-Working With Multi-AI", status: "coming-soon" },
+  { number: "15", title: "Co-Working With Multi-AI", status: "free", cover: "/books/co-working-with-ai-cover.webp", file: "/books/co-working-with-ai.pdf" },
   { number: "16", title: "Multi-AI Edge", status: "coming-soon" },
 ];
 

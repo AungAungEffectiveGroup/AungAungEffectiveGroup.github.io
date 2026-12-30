@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowUpRight, ArrowRight, Menu, X, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Menu, X, Sun, Moon, Facebook, Send, Youtube } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { localize } from "@/data/language";
 
 export const navigation = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/books", label: "Books" },
+  { href: "/training", label: "Training" },
   { href: "/educational-programme", label: "Educational Programme" },
+  { href: "/about-aung-myat-kyaw", label: "About" },
   { href: "/free-resources", label: "Free Resources" },
   { href: "/recommended-web-resources", label: "Web Resources" },
   { href: "/contact", label: "Contact" },
@@ -210,6 +211,18 @@ export function Layout({ children }: { children: ReactNode }) {
                 {localize(item.label, language)}
               </Link>
             ))}
+          </div>
+          <div className="footer-social">
+            <span className="overline">{language === "my" ? "လူမှုကွန်ရက်များ" : "FOLLOW / CONNECT"}</span>
+            <a href="https://www.facebook.com/Effective.Engineering.Design" target="_blank" rel="noreferrer" className="footer-social-link">
+              <Facebook size={16} /><span>Facebook<small>Effective Engineering Design</small></span><ArrowUpRight size={14} />
+            </a>
+            <a href="https://www.youtube.com/@aungmyatkyawlesson" target="_blank" rel="noreferrer" className="footer-social-link">
+              <Youtube size={16} /><span>YouTube<small>@aungmyatkyawlesson</small></span><ArrowUpRight size={14} />
+            </a>
+            <a href="https://t.me/uaungmyatkyaw" target="_blank" rel="noreferrer" className="footer-social-link">
+              <Send size={16} /><span>Telegram<small>@uaungmyatkyaw</small></span><ArrowUpRight size={14} />
+            </a>
           </div>
           <div className="footer-note">
             <span className="overline">

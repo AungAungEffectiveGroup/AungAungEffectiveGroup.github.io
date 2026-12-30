@@ -871,7 +871,7 @@ img {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1.3fr;
+  grid-template-columns: 1.6fr 0.8fr 1.2fr 1.3fr;
   gap: 50px;
   padding-bottom: 54px;
 }
@@ -896,6 +896,43 @@ img {
 }
 .footer-nav a:hover {
   color: var(--copper);
+}
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+.footer-social > .overline {
+  margin-bottom: 7px;
+  font-size: 8px;
+}
+.footer-social-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 10px;
+  transition: color 0.2s;
+}
+.footer-social-link:hover {
+  color: var(--copper);
+}
+.footer-social-link > svg:first-child {
+  flex: 0 0 auto;
+  color: var(--copper);
+}
+.footer-social-link > svg:last-child {
+  flex: 0 0 auto;
+}
+.footer-social-link span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.footer-social-link small {
+  color: var(--muted);
+  font-size: 8px;
 }
 .footer-note .overline {
   font-size: 8px;
@@ -1693,6 +1730,70 @@ img {
   }
   .hero h1 {
     font-size: 104px;
+  }
+}
+@media (max-width: 1320px) {
+  .site-header {
+    height: 78px;
+  }
+  .desktop-nav,
+  .header-cta,
+  .language-switcher {
+    display: none;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .mobile-toggle {
+    display: grid;
+    place-items: center;
+    padding: 7px;
+  }
+  .mobile-toggle svg {
+    width: 21px;
+  }
+  .mobile-nav {
+    display: block;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    z-index: 31;
+    width: 100%;
+    max-height: calc(100vh - 78px);
+    overflow-y: auto;
+    padding: 10px 40px 22px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 25px #0003;
+  }
+  .mobile-nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .mobile-nav a[aria-current="page"] {
+    color: var(--copper);
+  }
+  .mobile-nav a:last-child {
+    border: none;
+  }
+  .mobile-language-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0 5px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .mobile-language-switcher > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
 }
 @media (max-width: 1150px) {
@@ -3608,6 +3709,345 @@ img {
   .tutorial-library-callout, .tutorial-next-course { align-items: flex-start; flex-direction: column; }
 }
 
+/* Training, Tekla lessons, and educator profile */
+.home-training-callout { margin-top: 4px; }
+.training-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 55px;
+  padding-bottom: 58px;
+}
+.training-intro h2,
+.educator-story-lead h2 {
+  margin: 18px 0 17px;
+  font-family: var(--display);
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 450;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+.training-intro h2 em,
+.educator-story-lead h2 em { color: var(--copper); font-style: normal; }
+.training-intro p,
+.educator-story-lead p {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.training-intro-stat {
+  align-self: end;
+  padding: 22px 0 0 23px;
+  border-left: 1px solid var(--copper);
+}
+.training-intro-stat span {
+  color: var(--copper);
+  font-family: var(--display);
+  font-size: 70px;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+}
+.training-intro-stat p {
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.training-programme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 55px;
+}
+.training-programme-card {
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+}
+.training-programme-featured { border-color: rgba(174, 126, 85, 0.6); }
+.training-programme-top,
+.training-programme-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.training-number,
+.training-tag,
+.training-programme-meta {
+  color: var(--copper);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.training-tag { color: var(--muted); }
+.training-programme-mark {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  margin: 38px 0 23px;
+  place-items: center;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  color: var(--copper);
+}
+.training-programme-card h2 {
+  margin: 11px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(25px, 2.5vw, 36px);
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+.training-programme-card > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.training-programme-meta {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding: 19px 0 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+}
+.training-programme-meta span + span { padding-left: 13px; border-left: 1px solid var(--line); }
+.training-programme-card .text-link { font-size: 10px; }
+.training-library-callout {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 42px 0 92px;
+  border-top: 1px solid var(--line);
+}
+.training-library-callout h2,
+.educator-learning-links h2 {
+  margin: 16px 0 10px;
+  font-family: var(--display);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.training-library-callout p,
+.educator-learning-links p {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.tekla-series-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.55fr);
+  gap: 55px;
+  padding-bottom: 70px;
+}
+.tekla-series-main h2 {
+  margin: 18px 0 12px;
+  font-family: var(--display);
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 450;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+.tekla-series-intro {
+  max-width: 700px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.tekla-playlist-player { width: 100%; }
+.tekla-lesson-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 38px 0 17px;
+}
+.tekla-lesson-list-heading > a,
+.tekla-series-source > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--copper);
+  font-size: 10px;
+}
+.tekla-lesson-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.tekla-lesson-list li { border-bottom: 1px solid var(--line); }
+.tekla-lesson-list-link {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  gap: 13px;
+  align-items: start;
+  padding: 18px 5px;
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+.tekla-lesson-list-link:hover { background: rgba(174, 126, 85, 0.055); color: var(--copper); }
+.tekla-lesson-number { color: var(--copper); font-size: 10px; }
+.tekla-lesson-copy strong { display: block; font-size: 12px; font-weight: 500; }
+.tekla-lesson-copy small { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.tekla-lesson-list-link > svg { margin-top: 1px; color: var(--muted); }
+.tekla-series-aside,
+.tekla-watch-aside,
+.tekla-related-links { display: grid; align-content: start; gap: 16px; }
+.tekla-version-note {
+  padding: 22px;
+  border: 1px solid rgba(174, 126, 85, 0.4);
+  background: rgba(174, 126, 85, 0.05);
+}
+.tekla-version-note p { margin-top: 11px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.tekla-related-links .tutorial-side-panel { padding: 22px; }
+.tekla-social-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 11px;
+}
+.tekla-social-link:hover { color: var(--copper); }
+.tekla-social-link > svg:first-child { color: var(--copper); }
+.tekla-social-link > svg:last-child { margin-left: auto; }
+.tekla-social-link span { display: flex; flex-direction: column; gap: 3px; }
+.tekla-social-link small { color: var(--muted); font-size: 9px; }
+.tekla-series-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-top: 23px;
+  padding-bottom: 75px;
+  border-top: 1px solid var(--line);
+}
+.tekla-series-source p { max-width: 600px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.tekla-watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(270px, 0.6fr);
+  gap: 48px;
+  padding-bottom: 90px;
+}
+.tekla-video-player { margin-bottom: 20px; }
+.tekla-summary-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.018);
+}
+.tekla-summary-panel p { margin: 12px 0 15px; color: var(--text); font-size: 14px; line-height: 1.8; }
+.tekla-summary-panel .text-link { font-size: 10px; }
+.tekla-lesson-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.tekla-lesson-nav-link {
+  display: flex;
+  min-height: 70px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.tekla-lesson-nav-link:hover { border-color: var(--copper); color: var(--copper); }
+.tekla-lesson-nav-link > span { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+.tekla-lesson-nav-link small { color: var(--copper); font-size: 8px; letter-spacing: 0.12em; }
+.tekla-lesson-nav-link strong { overflow: hidden; font-size: 10px; font-weight: 500; text-overflow: ellipsis; }
+.tekla-next-link { justify-content: flex-end; text-align: right; }
+.tekla-lesson-nav-placeholder { min-height: 1px; }
+.educator-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.7fr);
+  gap: 70px;
+  padding-top: 35px;
+  padding-bottom: 85px;
+  border-top: 1px solid var(--line);
+}
+.educator-story-lead p + p { margin-top: 15px; }
+.educator-story-aside {
+  padding: 27px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.018);
+}
+.educator-story-mark {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 28px;
+  place-items: center;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  color: var(--copper);
+  font-family: var(--display);
+  font-size: 24px;
+}
+.educator-timeline { display: grid; gap: 0; margin: 16px 0 0; padding: 0; list-style: none; }
+.educator-timeline li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); }
+.educator-timeline strong { color: var(--copper); font-size: 10px; }
+.educator-timeline span { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.educator-learning-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 0.75fr);
+  gap: 55px;
+  padding-top: 35px;
+  padding-bottom: 90px;
+  border-top: 1px solid var(--line);
+}
+.educator-link-list { display: grid; }
+.educator-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 11px;
+}
+.educator-link:hover { color: var(--copper); }
+.educator-link > svg:first-child { color: var(--copper); }
+.educator-link > svg:last-child { margin-left: auto; }
+.educator-link span { display: flex; flex-direction: column; gap: 3px; }
+.educator-link small { color: var(--muted); font-size: 9px; }
+@media (max-width: 900px) {
+  .tekla-series-overview,
+  .tekla-watch-layout,
+  .educator-story,
+  .educator-learning-links { grid-template-columns: 1fr; gap: 30px; }
+  .tekla-series-aside,
+  .tekla-watch-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tekla-related-links { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .training-intro { grid-template-columns: 1fr; gap: 30px; }
+  .training-intro-stat { max-width: 260px; }
+  .training-programme-grid { grid-template-columns: 1fr; }
+  .training-programme-card { min-height: 390px; }
+  .training-library-callout,
+  .tekla-series-source { align-items: flex-start; flex-direction: column; }
+  .tekla-series-aside,
+  .tekla-watch-aside,
+  .tekla-related-links { grid-template-columns: 1fr; }
+  .tekla-related-links { grid-column: auto; }
+  .tekla-lesson-list-heading { align-items: flex-start; flex-direction: column; }
+  .tekla-lesson-navigation { grid-template-columns: 1fr; }
+  .tekla-lesson-nav-placeholder { display: none; }
+  .educator-story { padding-bottom: 60px; }
+}
 
 /* Microsoft Office to Control Project */
 .office-course { padding-bottom: 82px; }
