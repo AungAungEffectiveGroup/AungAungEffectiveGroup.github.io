@@ -2,7 +2,8 @@ import { ArrowRight, ArrowUpRight, BookOpen, PlayCircle } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeading, PageMeta } from "@/components/site/Layout";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { teklaLessons, teklaSeriesPath } from "@/data/teklaTraining";
+import { teklaSeriesPath } from "@/data/teklaTraining";
+import { tekla2020PublishedLessonCount, tekla2020SeriesPath } from "@/data/tekla2020Training";
 
 export default function Training() {
   const { language } = useLanguage();
@@ -12,7 +13,7 @@ export default function Training() {
     <>
       <PageMeta
         title="Training & Knowledge Sharing — Effective Engineering Group"
-        description="Explore free, practical engineering and software training from Aung Myat Kyaw, including a seven-lesson Tekla Structures video series."
+        description="Explore practical engineering and software training from Aung Myat Kyaw, including a 30+ lesson Tekla Structures 2020 course and a Tekla 2016 archive."
       />
       <PageHeading
         eyebrow={isMyanmar ? "သင်တန်းများနှင့် Knowledge Sharing" : "TRAINING / KNOWLEDGE SHARING"}
@@ -38,8 +39,9 @@ export default function Training() {
           </p>
         </div>
         <div className="training-intro-stat">
-          <span>{String(teklaLessons.length).padStart(2, "0")}</span>
-          <p>{isMyanmar ? "Tekla Structures အခမဲ့ recorded lessons" : "free recorded Tekla Structures lessons"}</p>
+          <span>30+</span>
+          <p>{isMyanmar ? "Tekla Structures 2020 သင်တန်းသင်ခန်းစာများ" : "planned Tekla Structures 2020 course lessons"}</p>
+          <small>{isMyanmar ? `လက်ရှိရရှိနိုင်သည်မှာ ${tekla2020PublishedLessonCount} ခု` : `${tekla2020PublishedLessonCount} lessons currently published`}</small>
         </div>
       </section>
 
@@ -50,19 +52,19 @@ export default function Training() {
             <span className="training-tag">{isMyanmar ? "အခမဲ့ · ကိုယ်တိုင်လေ့လာရန်" : "FREE / SELF-PACED"}</span>
           </div>
           <div className="training-programme-mark"><PlayCircle size={34} strokeWidth={1.2} /></div>
-          <span className="tutorial-card-category">TEKLA STRUCTURES / KNOWLEDGE SHARING</span>
-          <h2>{isMyanmar ? "Tekla Structures အခမဲ့ Knowledge Sharing Programme" : "Tekla Structures Free Knowledge Sharing Programme"}</h2>
+          <span className="tutorial-card-category">TEKLA STRUCTURES 2020 / TRAINING COURSE</span>
+          <h2>{isMyanmar ? "Tekla Structures 2020 သင်တန်း" : "Tekla Structures 2020 Training Course"}</h2>
           <p>
             {isMyanmar
-              ? "Tekla Structures တပ်ဆင်ခြင်း၊ အသုံးပြုရသည့်အကြောင်းရင်းများ၊ ပထမဆုံးအဆင့်များနှင့် modelling အခြေခံစည်းမျဉ်းများကို သင်ခန်းစာ ၇ ခုဖြင့် အစဉ်လိုက် လေ့လာပါ။"
-              : "Seven ordered recordings cover installation, why Tekla Structures is used, first steps, and foundational modelling rules."}
+              ? `သင်ခန်းစာ ၃၀ ကျော်ပါဝင်မည့် အဆင့်လိုက် course ဖြစ်ပါသည်။ လက်ရှိ playlist တွင် ပထမသင်ခန်းစာ ${tekla2020PublishedLessonCount} ခု ရရှိနိုင်ပါသည်။`
+              : `A step-by-step course planned for 30+ lessons. The playlist currently has its first ${tekla2020PublishedLessonCount} lessons available.`}
           </p>
           <div className="training-programme-meta">
-            <span>{isMyanmar ? "သင်ခန်းစာ ၇ ခု" : "7 lessons"}</span>
-            <span>{isMyanmar ? "YouTube ဗီဒီယိုများ" : "YouTube recordings"}</span>
+            <span>{isMyanmar ? "သင်ခန်းစာ ၃၀ ကျော်" : "30+ lessons"}</span>
+            <span>{isMyanmar ? `${tekla2020PublishedLessonCount} ခု ထုတ်ဝေပြီး` : `${tekla2020PublishedLessonCount} published`}</span>
           </div>
-          <Link href={teklaSeriesPath} className="text-link">
-            {isMyanmar ? "အစီအစဉ်ကို လေ့လာရန်" : "Explore the series"} <ArrowUpRight size={17} />
+          <Link href={tekla2020SeriesPath} className="text-link">
+            {isMyanmar ? "2020 သင်တန်းကို လေ့လာရန်" : "Explore the 2020 course"} <ArrowUpRight size={17} />
           </Link>
         </article>
 
@@ -73,7 +75,7 @@ export default function Training() {
           </div>
           <div className="training-programme-mark"><BookOpen size={34} strokeWidth={1.2} /></div>
           <span className="tutorial-card-category">AUTOCAD / FOUNDATIONS</span>
-          <h2>{isMyanmar ? "AutoCAD Foundations" : "AutoCAD Foundations"}</h2>
+          <h2>AutoCAD Foundations</h2>
           <p>
             {isMyanmar
               ? "AutoCAD ကို အခြေခံမှစတင်လေ့လာပြီး drawing ရေးဆွဲခြင်း၊ ပြင်ဆင်ခြင်း၊ dimension ထည့်ခြင်းနှင့် PDF ထုတ်ခြင်းအထိ လက်တွေ့သင်ယူနိုင်မည့် အစီအစဉ်။"
@@ -81,12 +83,27 @@ export default function Training() {
           </p>
           <div className="training-programme-meta">
             <span>{isMyanmar ? "၂၀၂၇ ဇန်နဝါရီ" : "January 2027"}</span>
-            <span>{isMyanmar ? "Online / Zoom" : "Online / Zoom"}</span>
+            <span>Online / Zoom</span>
           </div>
           <Link href="/educational-programme" className="text-link">
             {isMyanmar ? "သင်တန်းအသေးစိတ်" : "View programme details"} <ArrowUpRight size={17} />
           </Link>
         </article>
+      </section>
+
+      <section className="shell training-archive-callout">
+        <div>
+          <span className="overline">{isMyanmar ? "TEKLA STRUCTURES 2016 / ARCHIVE" : "TEKLA STRUCTURES 2016 / ARCHIVE"}</span>
+          <h2>{isMyanmar ? "ယခင် 2016 သင်ခန်းစာများ" : "Earlier Tekla 2016 lessons."}</h2>
+          <p>
+            {isMyanmar
+              ? "Tekla Structures 2016–2017 ခေတ်က မှတ်တမ်းတင်ထားသော သင်ခန်းစာ ၇ ခုကို သီးခြား archive အဖြစ် သိမ်းဆည်းထားပါသည်။"
+              : "The original seven recordings from the Tekla Structures 2016–2017 era remain available as a separate archive."}
+          </p>
+        </div>
+        <Link href={teklaSeriesPath} className="button button-outline">
+          {isMyanmar ? "2016 Archive ကို ကြည့်ရန်" : "Explore the Tekla 2016 archive"} <ArrowRight size={17} />
+        </Link>
       </section>
 
       <section className="shell training-library-callout">

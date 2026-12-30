@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import App from "../client/src/App";
 import { teklaLessons, teklaSeriesPath } from "../client/src/data/teklaTraining";
+import { tekla2020Lessons, tekla2020SeriesPath } from "../client/src/data/tekla2020Training";
 
 const site = "https://effectivegroup.org";
 
@@ -49,13 +50,24 @@ const pages = [
     route: "/training",
     title: "Training — Effective Engineering Group",
     description:
-      "Explore free engineering and CAD learning resources, including Aung Myat Kyaw's Tekla Structures knowledge-sharing video programme.",
+      "Explore practical engineering and software training, including Aung Myat Kyaw's 30+ lesson Tekla Structures 2020 course and a separate Tekla 2016 archive.",
   },
   {
-    route: teklaSeriesPath,
-    title: "Tekla Structures Free Knowledge Sharing Programme — Effective Engineering Group",
+    route: tekla2020SeriesPath,
+    title: "Tekla Structures 2020 Training Course — 30+ Lessons — Effective Engineering Group",
     description:
-      "Follow Aung Myat Kyaw's seven ordered Tekla Structures recordings, with Burmese lesson summaries, related eBooks, and Telegram links.",
+      "Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course. The playlist currently has its first two lessons published.",
+  },
+  ...tekla2020Lessons.map(lesson => ({
+    route: `${tekla2020SeriesPath}/${lesson.slug}`,
+    title: `${lesson.title} — Tekla Structures 2020 Training — Effective Engineering Group`,
+    description: lesson.summaryMm,
+  })),
+  {
+    route: teklaSeriesPath,
+    title: "Tekla Structures 2016 Archive — Effective Engineering Group",
+    description:
+      "Browse the archived seven-lesson Tekla Structures 2016–2017 knowledge-sharing series by Aung Myat Kyaw, with Burmese summaries, related eBooks, and Telegram links.",
   },
   ...teklaLessons.map(lesson => ({
     route: `${teklaSeriesPath}/${lesson.slug}`,

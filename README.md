@@ -12,9 +12,9 @@ The static build is Cloudflare Pages-compatible and includes Cloudflare `_redire
 
 ## Pages and content
 
-The website includes Home, Projects, Books, Contact, Payment, Educational Programme, Training, the Tekla Structures Free Knowledge Sharing Programme and its seven lesson pages, About Aung Myat Kyaw, Recommended Web Resources, and Free Resources. The former Services page has been removed and its legacy URLs redirect to Contact. Social channels are linked with clear labels in the footer and on the Contact page.
+The website includes Home, Projects, Books, Contact, Payment, Educational Programme, Training, a 30+ lesson Tekla Structures 2020 course (with two lessons currently published), a separate seven-lesson Tekla 2016 archive, About Aung Myat Kyaw, Recommended Web Resources, and Free Resources. The former Services page has been removed and its legacy URLs redirect to Contact. Social channels are linked with clear labels in the footer and on the Contact page.
 
-The “Co-Working With Multi-AI” catalogue entry is marked FREE NOW and links to the available PDF. The Tekla playlist lessons appear in their public YouTube order, with Burmese summaries, previous/next navigation, and related eBook and Telegram links. Recordings are identified as covering the Tekla Structures 2016–2017 era so visitors know that current software versions may differ.
+The “Co-Working With Multi-AI” catalogue entry is marked FREE NOW and links to the available PDF. The Tekla Structures 2020 course embeds the public playlist and lists its first two available videos in order, with Burmese summaries, previous/next navigation, and related eBook and Telegram links. The original Tekla Structures 2016–2017 recordings remain under a clearly labelled archive route.
 
 The Contact form creates a local downloadable inquiry brief; it does not send messages. The project showcase is illustrative, and resources are identified as samples where appropriate. Photography provenance and content boundaries are documented in `source/CONTENT_NOTES.md`.
 
@@ -39,7 +39,7 @@ Page components are in `source/client/src/pages/`, the visual system is in `sour
 
 ## YouTube tutorial series
 
-The existing `Microsoft Office to Control Project` tutorial page is available at `/free-tutorials/microsoft-office-control-project`. Its reusable implementation is in `source/client/src/pages/FreeTutorials.tsx` and `source/client/src/data/officeTutorial.ts`. The new Tekla series data is in `source/client/src/data/teklaTraining.ts`, with route generation handled in `source/scripts/prerender.tsx`.
+The existing `Microsoft Office to Control Project` tutorial page is available at `/free-tutorials/microsoft-office-control-project`. Its reusable implementation is in `source/client/src/pages/FreeTutorials.tsx` and `source/client/src/data/officeTutorial.ts`. Tekla 2020 playlist and lesson data is in `source/client/src/data/tekla2020Training.ts`; the original Tekla 2016 archive remains in `source/client/src/data/teklaTraining.ts`. Route generation is handled in `source/scripts/prerender.tsx`.
 
 ## Existing company contact information
 

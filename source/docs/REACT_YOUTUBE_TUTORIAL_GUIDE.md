@@ -6,12 +6,22 @@
 
 - `source/client/src/data/officeTutorial.ts` — Microsoft Office tracks, playlist IDs, summaries, lesson titles, durations and optional video IDs.
 - `source/client/src/pages/FreeTutorials.tsx` — Office tutorial route rendering, tabs, YouTube player, lesson search and play behavior.
-- `source/client/src/data/teklaTraining.ts` — verified Tekla playlist, lesson order, video IDs, durations, Burmese summaries and related links.
-- `source/client/src/pages/TeklaTraining.tsx` — Tekla series overview and individual lesson pages.
+- `source/client/src/data/tekla2020Training.ts` — Tekla Structures 2020 playlist and currently published lesson IDs, durations and Burmese summaries.
+- `source/client/src/data/teklaTraining.ts` — original Tekla 2016–2017 seven-lesson archive data and related links.
+- `source/client/src/pages/Tekla2020Training.tsx` — current 2020 course page and individual published lesson pages.
+- `source/client/src/pages/TeklaTraining.tsx` — preserved Tekla 2016 archive overview and individual archived lesson pages.
 - `source/client/src/index.css` — responsive player, lesson list and training styles.
 - `source/scripts/prerender.tsx` — route metadata, static route generation and sitemap.
 
-The Office tutorial route is `/free-tutorials/microsoft-office-control-project`. The Tekla series and lesson routes are:
+The Office tutorial route is `/free-tutorials/microsoft-office-control-project`. The current Tekla 2020 course route lists the first two published videos within the broader 30+ lesson course:
+
+```text
+/training/tekla-structures-2020-course
+/training/tekla-structures-2020-course/lesson-01
+/training/tekla-structures-2020-course/lesson-02
+```
+
+The original Tekla 2016 recordings remain on their established routes as a separate archive:
 
 ```text
 /training/tekla-structures-free-knowledge-sharing
@@ -49,7 +59,7 @@ The player uses privacy-enhanced YouTube embeds from `youtube-nocookie.com`. Wit
 
 Each track should have a short label, a distinct accent class, a practical summary, sequential lesson titles, and confirmed durations. Do not invent YouTube IDs or unverified download links. The curriculum table searches lesson number, title and duration in real time. Keep tables inside their overflow wrappers so long lesson titles remain usable on mobile.
 
-The Tekla series uses the order, titles, durations and video IDs from Aung Myat Kyaw's public playlist. Burmese summaries are original explanations of each video's topic. The recordings are from the Tekla Structures 2016–2017 era; keep the visible archive note so visitors understand current software menus and workflows can differ. Related eBook entries currently show as coming soon in the catalogue and must not be presented as downloadable.
+The Tekla 2020 course uses the new public playlist `PLOaICdiuGnwU`; its two currently listed videos are shown in playlist order with confirmed durations and IDs. The course is described as 30+ lessons, while the UI clarifies that only the first two are currently published. Keep the 2016–2017 material on its separate archive route and preserve its archive/version note. Related Tekla eBook entries currently show as coming soon in the catalogue and must not be presented as downloadable.
 
 ## Add another tutorial series
 

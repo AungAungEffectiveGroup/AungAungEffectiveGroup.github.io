@@ -2,7 +2,8 @@ import { ArrowRight, ArrowUpRight, BookOpen, Send, Youtube } from "lucide-react"
 import { Link } from "wouter";
 import { PageHeading, PageMeta } from "@/components/site/Layout";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { teklaChannelUrl, teklaSeriesPath, telegramUrl } from "@/data/teklaTraining";
+import { teklaChannelUrl, telegramUrl } from "@/data/teklaTraining";
+import { tekla2020SeriesPath } from "@/data/tekla2020Training";
 
 export default function AboutAungMyatKyaw() {
   const { language } = useLanguage();
@@ -65,7 +66,7 @@ export default function AboutAungMyatKyaw() {
           <p>{isMyanmar ? "Tekla Structures video အစီအစဉ်ကို ကြည့်ရှုပါ၊ eBooks များကို လေ့လာပါ၊ သို့မဟုတ် Telegram မှတစ်ဆင့် ဆက်သွယ်ပါ။" : "Explore the Tekla Structures series, browse the eBooks, or connect through Telegram."}</p>
         </div>
         <div className="educator-link-list">
-          <Link href={teklaSeriesPath} className="educator-link"><BookOpen size={17} /><span>{isMyanmar ? "Tekla Structures အခမဲ့သင်တန်း" : "Free Tekla Structures series"}</span><ArrowRight size={16} /></Link>
+          <Link href={tekla2020SeriesPath} className="educator-link"><BookOpen size={17} /><span>{isMyanmar ? "Tekla Structures 2020 သင်တန်း" : "Tekla Structures 2020 course"}</span><ArrowRight size={16} /></Link>
           <Link href="/books" className="educator-link"><BookOpen size={17} /><span>{isMyanmar ? "eBook စာအုပ်စာရင်း" : "eBook catalogue"}</span><ArrowRight size={16} /></Link>
           <a href={teklaChannelUrl} target="_blank" rel="noreferrer" className="educator-link"><Youtube size={17} /><span>YouTube <small>@aungmyatkyawlesson</small></span><ArrowUpRight size={16} /></a>
           <a href={telegramUrl} target="_blank" rel="noreferrer" className="educator-link"><Send size={17} /><span>Telegram <small>@uaungmyatkyaw</small></span><ArrowUpRight size={16} /></a>

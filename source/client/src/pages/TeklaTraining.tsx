@@ -17,11 +17,11 @@ function VersionNote() {
   const { language } = useLanguage();
   return (
     <aside className="tekla-version-note">
-      <span className="overline">{language === "my" ? "ဗီဒီယိုမှတ်ချက်" : "ARCHIVE NOTE"}</span>
+      <span className="overline">{language === "my" ? "TEKLA 2016 / ARCHIVE" : "TEKLA 2016 / ARCHIVE"}</span>
       <p>
         {language === "my"
           ? "ဤသင်ခန်းစာများသည် Tekla Structures 2016–2017 ခေတ်က မှတ်တမ်းတင်ထားခြင်းဖြစ်သည်။ လက်ရှိ version များတွင် menu နှင့် workflow အချို့ ကွဲပြားနိုင်ပါသည်။"
-          : "These recordings cover the Tekla Structures 2016–2017 era. Menus and workflows may differ in current software versions."}
+          : "This separate archive preserves recordings from the Tekla Structures 2016–2017 era. Menus and workflows may differ in current software versions."}
       </p>
     </aside>
   );
@@ -65,31 +65,31 @@ export function TeklaTrainingSeries() {
   return (
     <>
       <PageMeta
-        title="Tekla Structures Free Knowledge Sharing Programme — Effective Engineering Group"
-        description="Follow Aung Myat Kyaw's seven ordered Tekla Structures recordings, with Burmese lesson summaries, related eBooks, and Telegram links."
+        title="Tekla Structures 2016 Archive — Effective Engineering Group"
+        description="Browse the archived seven-lesson Tekla Structures 2016–2017 knowledge-sharing series by Aung Myat Kyaw, with Burmese summaries, related eBooks, and Telegram links."
       />
       <PageHeading
-        eyebrow={isMyanmar ? "အခမဲ့ Knowledge Sharing Programme" : "FREE KNOWLEDGE SHARING PROGRAMME"}
-        title={isMyanmar ? "Tekla Structures" : "Tekla Structures"}
-        accent={isMyanmar ? "အစဉ်လိုက် အတူလေ့လာပါ။" : "Learn in sequence."}
+        eyebrow={isMyanmar ? "TEKLA STRUCTURES 2016 / ARCHIVE" : "TEKLA STRUCTURES 2016 / ARCHIVE"}
+        title="Tekla Structures 2016"
+        accent={isMyanmar ? "သိမ်းဆည်းထားသော သင်ခန်းစာများ။" : "Archived lessons."}
         description={isMyanmar
-          ? "Aung Myat Kyaw ၏ Tekla Structures video သင်ခန်းစာ ၇ ခုကို အစဉ်လိုက်ကြည့်ရှုပြီး Burmese အကျဉ်းချုပ်များနှင့်အတူ လေ့လာပါ။"
-          : "A seven-lesson video series by Aung Myat Kyaw, organised in viewing order with short Burmese summaries and direct lesson links."}
+          ? "Tekla Structures 2016–2017 ခေတ်က Aung Myat Kyaw ၏ မှတ်တမ်းတင်ထားသော သင်ခန်းစာ ၇ ခုကို သီးခြား archive အဖြစ် လေ့လာပါ။"
+          : "A separate archive of seven recordings from Aung Myat Kyaw's Tekla Structures 2016–2017 training, with Burmese summaries and direct lesson links."}
       />
 
       <section className="shell tekla-series-overview">
         <div className="tekla-series-main">
-          <div className="tutorial-section-label"><PlayCircle size={18} /><span>{isMyanmar ? "PLAYLIST / သင်ခန်းစာ ၇ ခု" : "PLAYLIST / 7 LESSONS"}</span></div>
-          <h2>{isMyanmar ? "တစ်ဆင့်ချင်း လေ့လာပါ။" : "Follow the learning path."}</h2>
+          <div className="tutorial-section-label"><PlayCircle size={18} /><span>{isMyanmar ? "2016 ARCHIVE / သင်ခန်းစာ ၇ ခု" : "2016 ARCHIVE / 7 RECORDED LESSONS"}</span></div>
+          <h2>{isMyanmar ? "မူရင်းအစီအစဉ်အတိုင်း ကြည့်ရှုပါ။" : "Original Tekla 2016 learning path."}</h2>
           <p className="tekla-series-intro">
             {isMyanmar
               ? "တပ်ဆင်ခြင်းနှင့် software မိတ်ဆက်မှုမှ စတင်ကာ ပထမဆုံး model အဆင့်များနှင့် modelling အခြေခံစည်းမျဉ်းများအထိ သင်ခန်းစာများကို အစဉ်လိုက် ကြည့်ရှုနိုင်ပါသည်။"
-              : "Start with installation and software context, then continue through first steps and foundational modelling rules. The original public playlist order is preserved."}
+              : "These earlier recordings cover installation, software context, first steps, and foundational modelling rules. The original public playlist order is preserved as an archive."}
           </p>
           <div className="office-player tekla-playlist-player">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(teklaPlaylistId)}&rel=0&modestbranding=1&playsinline=1`}
-              title="Tekla Structures Free Knowledge Sharing Programme playlist"
+              title="Tekla Structures 2016 Archive playlist"
               loading="lazy"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
@@ -156,12 +156,12 @@ export function TeklaLessonPage() {
         </div>
         <div className="tutorial-course-hero-grid">
           <div>
-            <div className="eyebrow"><span />TEKLA STRUCTURES / LESSON {lesson.number}</div>
-            <h1>{lesson.title}<br /><em>{isMyanmar ? "အခမဲ့ Knowledge Sharing" : "Free Knowledge Sharing"}</em></h1>
+            <div className="eyebrow"><span />TEKLA STRUCTURES 2016 / ARCHIVE LESSON {lesson.number}</div>
+            <h1>{lesson.title}<br /><em>{isMyanmar ? "2016 Archive" : "Tekla 2016 archive"}</em></h1>
             <p className="tutorial-course-lede">{lesson.summaryMm}</p>
             <div className="tutorial-course-meta">
               <span>{isMyanmar ? "အခမဲ့" : "Free"}</span>
-              <span>{isMyanmar ? `သင်ခန်းစာ ${lesson.number} / ${teklaLessons.length}` : `Lesson ${lesson.number} of ${teklaLessons.length}`}</span>
+              <span>{isMyanmar ? `2016 Archive / သင်ခန်းစာ ${lesson.number} / ${teklaLessons.length}` : `2016 archive / Lesson ${lesson.number} of ${teklaLessons.length}`}</span>
               <span>{lesson.duration}</span>
             </div>
           </div>
