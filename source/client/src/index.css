@@ -3914,6 +3914,7 @@ img {
 .tekla-lesson-number { color: var(--copper); font-size: 10px; }
 .tekla-lesson-copy strong { display: block; font-size: 12px; font-weight: 500; }
 .tekla-lesson-copy small { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.tekla-lesson-copy .tekla-lesson-coming-soon { color: var(--copper); font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 .tekla-lesson-list-link > svg { margin-top: 1px; color: var(--muted); }
 .tekla-series-aside,
 .tekla-watch-aside,

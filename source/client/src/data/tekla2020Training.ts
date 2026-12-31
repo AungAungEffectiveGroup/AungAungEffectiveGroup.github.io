@@ -3,7 +3,7 @@ import type { TeklaLesson } from "./teklaTraining";
 export const tekla2020SeriesPath = "/training/tekla-structures-2020-course";
 export const tekla2020PlaylistId = "PLOaICdiuGnwU";
 export const tekla2020PlaylistUrl = `https://www.youtube.com/playlist?list=${tekla2020PlaylistId}`;
-export const tekla2020PublishedLessonCount = 6;
+export const tekla2020PublishedLessonCount = 2;
 export const tekla2020CourseLessonCountLabel = "30+ lessons";
 
 export const tekla2020Lessons: TeklaLesson[] = [

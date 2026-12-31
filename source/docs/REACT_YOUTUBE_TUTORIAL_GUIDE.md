@@ -13,16 +13,16 @@
 - `source/client/src/index.css` — responsive player, lesson list and training styles.
 - `source/scripts/prerender.tsx` — route metadata, static route generation and sitemap.
 
-The Office tutorial route is `/free-tutorials/microsoft-office-control-project`. The current Tekla 2020 course route lists the first six published videos within the broader 30+ lesson course:
+The Office tutorial route is `/free-tutorials/microsoft-office-control-project`. The current Tekla 2020 course route lists two public videos and linked Coming Soon entries for Lessons 03–06 within the broader 30+ lesson course:
 
 ```text
 /training/tekla-structures-2020-course
 /training/tekla-structures-2020-course/lesson-01
 /training/tekla-structures-2020-course/lesson-02
-/training/tekla-structures-2020-course/lesson-03
-/training/tekla-structures-2020-course/lesson-04
-/training/tekla-structures-2020-course/lesson-05
-/training/tekla-structures-2020-course/lesson-06
+/training/tekla-structures-2020-course/lesson-03 — Coming Soon
+/training/tekla-structures-2020-course/lesson-04 — Coming Soon
+/training/tekla-structures-2020-course/lesson-05 — Coming Soon
+/training/tekla-structures-2020-course/lesson-06 — Coming Soon
 ```
 
 The original Tekla 2016 recordings remain on their established routes as a separate archive:
@@ -63,7 +63,7 @@ The player uses privacy-enhanced YouTube embeds from `youtube-nocookie.com`. Wit
 
 Each track should have a short label, a distinct accent class, a practical summary, sequential lesson titles, and confirmed durations. Do not invent YouTube IDs or unverified download links. The curriculum table searches lesson number, title and duration in real time. Keep tables inside their overflow wrappers so long lesson titles remain usable on mobile.
 
-The Tekla 2020 course uses the public playlist `PLOaICdiuGnwU`; its first six lesson entries are rendered in the order specified by the owner, using supplied titles, durations and IDs. Public playlist extraction may hide unavailable items, so verify video visibility if a supplied video does not play. The course is described as 30+ lessons, while the UI clarifies that the first six are currently published. Keep the 2016–2017 material on its separate archive route and preserve its archive/version note. Related Tekla eBook entries currently show as coming soon in the catalogue and must not be presented as downloadable.
+The Tekla 2020 course uses the public playlist `PLOaICdiuGnwU`; Lessons 01–06 remain linked in the specified order, with Lessons 03–06 marked Coming Soon while their videos are private/scheduled. The published count remains two until those videos are released. The course is described as 30+ lessons. Keep the 2016–2017 material on its separate archive route and preserve its archive/version note. Related Tekla eBook entries currently show as coming soon in the catalogue and must not be presented as downloadable.
 
 ## Add another tutorial series
 

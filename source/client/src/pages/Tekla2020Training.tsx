@@ -52,15 +52,15 @@ export function Tekla2020TrainingSeries() {
     <>
       <PageMeta
         title="Tekla Structures 2020 Training Course — 30+ Lessons — Effective Engineering Group"
-        description="Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course, with the playlist embed and its first six published lessons."
+        description="Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course, with the playlist embed and its first two published lessons."
       />
       <PageHeading
         eyebrow={isMyanmar ? "TEKLA STRUCTURES 2020 / အဆင့်လိုက်သင်တန်း" : "TEKLA STRUCTURES 2020 / STEP-BY-STEP COURSE"}
         title="Tekla Structures 2020"
         accent={isMyanmar ? "အဆင့်လိုက် အတူလေ့လာပါ။" : "Learn step by step."}
         description={isMyanmar
-          ? "Aung Myat Kyaw ၏ Tekla Structures 2020 သင်တန်းကို lesson ၃၀ ကျော်အဖြစ် စီစဉ်ထားပါသည်။ ယခုအချိန်တွင် ပထမသင်ခန်းစာ ၆ ခုကို ကြည့်ရှုနိုင်ပါသည်။"
-          : "A 30+ lesson Tekla Structures 2020 course by Aung Myat Kyaw. The playlist currently has its first six lessons published."}
+          ? "Aung Myat Kyaw ၏ Tekla Structures 2020 သင်တန်းကို lesson ၃၀ ကျော်အဖြစ် စီစဉ်ထားပါသည်။ ယခုအချိန်တွင် ပထမသင်ခန်းစာ ၂ ခုကို ကြည့်ရှုနိုင်ပါသည်။"
+          : "A 30+ lesson Tekla Structures 2020 course by Aung Myat Kyaw. The playlist currently has its first two lessons published."}
       />
 
       <section className="shell tekla-series-overview">
@@ -69,8 +69,8 @@ export function Tekla2020TrainingSeries() {
           <h2>{isMyanmar ? "သင်ခန်းစာအစဉ်အတိုင်း လေ့လာပါ။" : "Follow the course in order."}</h2>
           <p className="tekla-series-intro">
             {isMyanmar
-              ? "ဤ course သည် Tekla Structures 2020 ကို အဆင့်လိုက် လေ့လာရန် ရည်ရွယ်ထားပြီး playlist တွင် ပထမသင်ခန်းစာ ၆ ခုကို လက်ရှိကြည့်ရှုနိုင်ပါသည်။ lesson အသစ်များ ထပ်မံထည့်သွင်းလာသည်နှင့် playlist ကို ဆက်လက်ကြည့်ရှုနိုင်ပါသည်။"
-              : "This course is planned as a 30+ lesson learning path for Tekla Structures 2020. The playlist currently contains the first six published lessons; follow the playlist as additional lessons are added."}
+              ? "ဤ course သည် Tekla Structures 2020 ကို အဆင့်လိုက် လေ့လာရန် ရည်ရွယ်ထားပြီး playlist တွင် ပထမသင်ခန်းစာ ၂ ခုကို လက်ရှိကြည့်ရှုနိုင်ပါသည်။ lesson အသစ်များ ထပ်မံထည့်သွင်းလာသည်နှင့် playlist ကို ဆက်လက်ကြည့်ရှုနိုင်ပါသည်။"
+              : "This course is planned as a 30+ lesson learning path for Tekla Structures 2020. The playlist currently contains the first two published lessons; follow the playlist as additional lessons are added."}
           </p>
           <div className="office-player tekla-playlist-player">
             <iframe
@@ -86,13 +86,14 @@ export function Tekla2020TrainingSeries() {
             <a href={tekla2020PlaylistUrl} target="_blank" rel="noreferrer">{isMyanmar ? "YouTube Playlist ဖွင့်ရန်" : "Open the full playlist"} <ArrowUpRight size={15} /></a>
           </div>
           <ol className="tekla-lesson-list">
-            {tekla2020Lessons.map(lesson => (
+            {tekla2020Lessons.map((lesson, index) => (
               <li key={lesson.slug}>
                 <Link href={`${tekla2020SeriesPath}/${lesson.slug}`} className="tekla-lesson-list-link">
                   <span className="tekla-lesson-number">{lesson.number}</span>
                   <span className="tekla-lesson-copy">
                     <strong>{lesson.title}</strong>
                     <small>{lesson.duration} · {lesson.summaryMm}</small>
+                    {index >= tekla2020PublishedLessonCount && <small className="tekla-lesson-coming-soon">Coming Soon</small>}
                   </span>
                   <ArrowRight size={17} />
                 </Link>
@@ -128,6 +129,7 @@ export function Tekla2020LessonPage() {
   const previous = tekla2020Lessons[lessonIndex - 1];
   const next = tekla2020Lessons[lessonIndex + 1];
   const isMyanmar = language === "my";
+  const isComingSoon = lessonIndex >= tekla2020PublishedLessonCount;
 
   return (
     <>
@@ -145,11 +147,11 @@ export function Tekla2020LessonPage() {
         </div>
         <div className="tutorial-course-hero-grid">
           <div>
-            <div className="eyebrow"><span />TEKLA STRUCTURES 2020 / LESSON {lesson.number}</div>
+            <div className="eyebrow"><span />TEKLA STRUCTURES 2020 / LESSON {lesson.number}{isComingSoon ? " / COMING SOON" : ""}</div>
             <h1>{lesson.title}<br /><em>{isMyanmar ? "အဆင့်လိုက်သင်တန်း" : "Step-by-Step Training"}</em></h1>
             <p className="tutorial-course-lede" lang="my">{lesson.summaryMm}</p>
             <div className="tutorial-course-meta">
-              <span>{isMyanmar ? "အခမဲ့" : "Free"}</span>
+              <span>{isComingSoon ? "Coming Soon" : isMyanmar ? "အခမဲ့" : "Free"}</span>
               <span>{isMyanmar ? `သင်ခန်းစာ ${lesson.number} / ၃၀ ကျော်` : `Lesson ${lesson.number} / 30+`}</span>
               <span>{lesson.duration}</span>
             </div>
