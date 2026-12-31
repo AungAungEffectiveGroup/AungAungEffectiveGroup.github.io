@@ -56,7 +56,7 @@ const pages = [
     route: tekla2020SeriesPath,
     title: "Tekla Structures 2020 Training Course — 30+ Lessons — Effective Engineering Group",
     description:
-      "Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course. The playlist currently has its first two lessons published.",
+      "Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course. The playlist currently has its first six lessons published.",
   },
   ...tekla2020Lessons.map(lesson => ({
     route: `${tekla2020SeriesPath}/${lesson.slug}`,

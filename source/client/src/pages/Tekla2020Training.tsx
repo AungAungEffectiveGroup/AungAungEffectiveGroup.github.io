@@ -52,15 +52,15 @@ export function Tekla2020TrainingSeries() {
     <>
       <PageMeta
         title="Tekla Structures 2020 Training Course — 30+ Lessons — Effective Engineering Group"
-        description="Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course, with the playlist embed and its first two published lessons." 
+        description="Aung Myat Kyaw's Tekla Structures 2020 step-by-step training course, with the playlist embed and its first six published lessons."
       />
       <PageHeading
         eyebrow={isMyanmar ? "TEKLA STRUCTURES 2020 / အဆင့်လိုက်သင်တန်း" : "TEKLA STRUCTURES 2020 / STEP-BY-STEP COURSE"}
         title="Tekla Structures 2020"
         accent={isMyanmar ? "အဆင့်လိုက် အတူလေ့လာပါ။" : "Learn step by step."}
         description={isMyanmar
-          ? "Aung Myat Kyaw ၏ Tekla Structures 2020 သင်တန်းကို lesson ၃၀ ကျော်အဖြစ် စီစဉ်ထားပါသည်။ ယခုအချိန်တွင် ပထမသင်ခန်းစာ ၂ ခုကို ကြည့်ရှုနိုင်ပါသည်။"
-          : "A 30+ lesson Tekla Structures 2020 course by Aung Myat Kyaw. The playlist currently has its first two lessons published."}
+          ? "Aung Myat Kyaw ၏ Tekla Structures 2020 သင်တန်းကို lesson ၃၀ ကျော်အဖြစ် စီစဉ်ထားပါသည်။ ယခုအချိန်တွင် ပထမသင်ခန်းစာ ၆ ခုကို ကြည့်ရှုနိုင်ပါသည်။"
+          : "A 30+ lesson Tekla Structures 2020 course by Aung Myat Kyaw. The playlist currently has its first six lessons published."}
       />
 
       <section className="shell tekla-series-overview">
@@ -69,8 +69,8 @@ export function Tekla2020TrainingSeries() {
           <h2>{isMyanmar ? "သင်ခန်းစာအစဉ်အတိုင်း လေ့လာပါ။" : "Follow the course in order."}</h2>
           <p className="tekla-series-intro">
             {isMyanmar
-              ? "ဤ course သည် Tekla Structures 2020 ကို အဆင့်လိုက် လေ့လာရန် ရည်ရွယ်ထားပြီး playlist တွင် ပထမသင်ခန်းစာ ၂ ခုကို လက်ရှိကြည့်ရှုနိုင်ပါသည်။ lesson အသစ်များ ထပ်မံထည့်သွင်းလာသည်နှင့် playlist ကို ဆက်လက်ကြည့်ရှုနိုင်ပါသည်။"
-              : "This course is planned as a 30+ lesson learning path for Tekla Structures 2020. The playlist currently contains the first two published lessons; follow the playlist as additional lessons are added."}
+              ? "ဤ course သည် Tekla Structures 2020 ကို အဆင့်လိုက် လေ့လာရန် ရည်ရွယ်ထားပြီး playlist တွင် ပထမသင်ခန်းစာ ၆ ခုကို လက်ရှိကြည့်ရှုနိုင်ပါသည်။ lesson အသစ်များ ထပ်မံထည့်သွင်းလာသည်နှင့် playlist ကို ဆက်လက်ကြည့်ရှုနိုင်ပါသည်။"
+              : "This course is planned as a 30+ lesson learning path for Tekla Structures 2020. The playlist currently contains the first six published lessons; follow the playlist as additional lessons are added."}
           </p>
           <div className="office-player tekla-playlist-player">
             <iframe

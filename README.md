@@ -12,9 +12,9 @@ The static build is Cloudflare Pages-compatible and includes Cloudflare `_redire
 
 ## Pages and content
 
-The website includes Home, Projects, Books, Contact, Payment, Educational Programme, Training, a 30+ lesson Tekla Structures 2020 course (with two lessons currently published), a separate seven-lesson Tekla 2016 archive, About Aung Myat Kyaw, Recommended Web Resources, and Free Resources. The former Services page has been removed and its legacy URLs redirect to Contact. Social channels are linked with clear labels in the footer and on the Contact page.
+The website includes Home, Projects, Books, Contact, Payment, Educational Programme, Training, a 30+ lesson Tekla Structures 2020 course (with six lessons currently published), a separate seven-lesson Tekla 2016 archive, About Aung Myat Kyaw, Recommended Web Resources, and Free Resources. The former Services page has been removed and its legacy URLs redirect to Contact. Social channels are linked with clear labels in the footer and on the Contact page.
 
-The “Co-Working With Multi-AI” catalogue entry is marked FREE NOW and links to the available PDF. The Tekla Structures 2020 course embeds the public playlist and lists its first two available videos in order, with Burmese summaries, previous/next navigation, and related eBook and Telegram links. The original Tekla Structures 2016–2017 recordings remain under a clearly labelled archive route.
+The “Co-Working With Multi-AI” catalogue entry is marked FREE NOW and links to the available PDF. The Tekla Structures 2020 course embeds the public playlist and lists its first six available videos in order, with Burmese summaries, previous/next navigation, and related eBook and Telegram links. The original Tekla Structures 2016–2017 recordings remain under a clearly labelled archive route.
 
 The Contact form creates a local downloadable inquiry brief; it does not send messages. The project showcase is illustrative, and resources are identified as samples where appropriate. Photography provenance and content boundaries are documented in `source/CONTENT_NOTES.md`.
 
