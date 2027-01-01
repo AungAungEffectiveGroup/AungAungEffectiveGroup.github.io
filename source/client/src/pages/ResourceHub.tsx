@@ -132,39 +132,12 @@ function FreeResourceCategories({ categories }: { categories: FreeResourceCatego
 }
 
 function BimPlaylistLibrary({ resources }: { resources: BimYoutubeResource[] }) {
-  const [query, setQuery] = useState("");
-  const [activeSoftware, setActiveSoftware] = useState("ALL");
-  const softwareNames = Array.from(new Set(resources.map(resource => resource.software))).sort((a, b) => a.localeCompare(b));
-  const normalizedQuery = query.trim().toLowerCase();
-  const filteredResources = [...resources]
-    .sort((a, b) => a.software.localeCompare(b.software) || a.name.localeCompare(b.name))
-    .filter(resource => {
-      const matchesSoftware = activeSoftware === "ALL" || resource.software === activeSoftware;
-      const matchesQuery = !normalizedQuery || [resource.software, resource.name, resource.focus, resource.level ?? ""].join(" ").toLowerCase().includes(normalizedQuery);
-      return matchesSoftware && matchesQuery;
-    });
+  const sortedResources = [...resources].sort((a, b) => a.software.localeCompare(b.software) || a.name.localeCompare(b.name));
 
   return (
-    <>
-      <div className="resource-search-toolbar bim-playlist-toolbar">
-        <label className="resource-search">
-          <Search size={16} aria-hidden="true" />
-          <span className="sr-only">Search YouTube learning resources</span>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search AutoCAD, Revit, Tekla or channel" />
-        </label>
-        <div className="resource-filter-tabs" role="group" aria-label="Filter YouTube learning resources by software">
-          {["ALL", ...softwareNames].map(software => (
-            <button type="button" className={activeSoftware === software ? "is-active" : ""} onClick={() => setActiveSoftware(software)} key={software}>
-              {software === "ALL" ? "All software" : software}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="bim-playlist-grid">
-        {filteredResources.map(resource => <BimPlaylistPlayer resource={resource} key={`${resource.software}-${resource.name}`} />)}
-        {filteredResources.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
-      </div>
-    </>
+    <div className="bim-playlist-grid">
+      {sortedResources.map(resource => <BimPlaylistPlayer resource={resource} key={`${resource.software}-${resource.name}`} />)}
+    </div>
   );
 }
 
@@ -362,7 +335,21 @@ function HatchPatternGuide({ guide }: { guide: HatchGuideContent }) {
 }
 
 export default function ResourceHub({ page }: { page: ResourcePageContent }) {
+  const [resourceQuery, setResourceQuery] = useState("");
+  const [resourceCategory, setResourceCategory] = useState("ALL");
   const hasBimLearning = Boolean(page.bimSoftware && page.bimSources && page.bimYoutubeResources);
+  const normalizedResourceQuery = resourceQuery.trim().toLowerCase();
+  const softwareCategories = Array.from(new Set((page.bimYoutubeResources ?? []).map(resource => resource.software))).sort((a, b) => a.localeCompare(b));
+  const filteredSources = (page.bimSources ?? []).filter(source => {
+    const matchesCategory = resourceCategory === "ALL" || resourceCategory === "OFFICIAL";
+    const matchesQuery = !normalizedResourceQuery || [source.title, source.category, source.description, source.actionLabel, source.href].join(" ").toLowerCase().includes(normalizedResourceQuery);
+    return matchesCategory && matchesQuery;
+  });
+  const filteredYoutubeResources = (page.bimYoutubeResources ?? []).filter(resource => {
+    const matchesCategory = resourceCategory === "ALL" || resourceCategory === "YOUTUBE" || resource.software === resourceCategory;
+    const matchesQuery = !normalizedResourceQuery || [resource.software, resource.name, resource.focus, resource.level ?? "", resource.resourceUrl].join(" ").toLowerCase().includes(normalizedResourceQuery);
+    return matchesCategory && matchesQuery;
+  });
 
   return (
     <>
@@ -433,6 +420,36 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
               </p>
             </div>
 
+            <div className="resource-search-toolbar bim-playlist-toolbar">
+              <label className="resource-search">
+                <Search size={16} aria-hidden="true" />
+                <span className="sr-only">Search recommended learning resources</span>
+                <input
+                  type="search"
+                  value={resourceQuery}
+                  onChange={event => setResourceQuery(event.target.value)}
+                  placeholder="Search software, source or topic"
+                />
+              </label>
+              <div className="resource-filter-tabs" role="group" aria-label="Filter recommended learning resources">
+                {[
+                  { value: "ALL", label: "All resources" },
+                  { value: "OFFICIAL", label: "Official sources" },
+                  { value: "YOUTUBE", label: "YouTube playlists" },
+                  ...softwareCategories.map(software => ({ value: software, label: software })),
+                ].map(category => (
+                  <button
+                    type="button"
+                    className={resourceCategory === category.value ? "is-active" : ""}
+                    onClick={() => setResourceCategory(category.value)}
+                    key={category.value}
+                  >
+                    {category.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="bim-software-list">
               {page.bimSoftware?.map(skill => (
                 <div className="bim-software-item" key={skill}>
@@ -442,8 +459,8 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
               ))}
             </div>
 
-            <div className="bim-source-grid">
-              {page.bimSources?.map(source => (
+            {filteredSources.length > 0 && <div className="bim-source-grid">
+              {filteredSources.map(source => (
                 <article className="bim-source-card" key={source.title}>
                   <span className="overline">{source.category}</span>
                   <h3>{source.title}</h3>
@@ -453,18 +470,25 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
                   </a>
                 </article>
               ))}
-            </div>
+            </div>}
 
-            <div className="bim-video-heading">
-              <div>
-                <div className="eyebrow"><span />YOUTUBE PLAYLISTS</div>
-                <h2>Learn through guided video practice.</h2>
-              </div>
-              <p>
-                Browse playlists and channels grouped alphabetically by software. Playlist players use YouTube’s privacy-enhanced host; channel links open on YouTube.
-              </p>
-            </div>
-            {page.bimYoutubeResources && <BimPlaylistLibrary resources={page.bimYoutubeResources} />}
+            {filteredYoutubeResources.length > 0 && (
+              <>
+                <div className="bim-video-heading">
+                  <div>
+                    <div className="eyebrow"><span />YOUTUBE PLAYLISTS</div>
+                    <h2>Learn through guided video practice.</h2>
+                  </div>
+                  <p>
+                    Browse playlists and channels grouped alphabetically by software. Playlist players use YouTube’s privacy-enhanced host; channel links open on YouTube.
+                  </p>
+                </div>
+                <BimPlaylistLibrary resources={filteredYoutubeResources} />
+              </>
+            )}
+            {filteredSources.length === 0 && filteredYoutubeResources.length === 0 && (
+              <p className="resource-empty" role="status">No learning resources match your search. Try another term or category.</p>
+            )}
           </section>
         )}
 

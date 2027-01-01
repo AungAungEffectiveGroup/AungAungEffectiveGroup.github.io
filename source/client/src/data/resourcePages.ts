@@ -493,16 +493,6 @@ export const resourcePages: Record<string, ResourcePageContent> = {
       "Links are being reviewed and will be added progressively with clear source names, topic coverage and access notes.",
     cards: [
       {
-        title: "YouTube Free Tutorial and Training Video Playlist Collection",
-        category: "FREE VIDEO LEARNING",
-        description:
-          "Free YouTube playlists and channels for CAD, BIM and engineering software, grouped alphabetically by software.",
-        details: ["Playlists and channels", "Grouped by software", "Open video practice"],
-        image: "/images/resource-placeholder-youtube.svg",
-        imageAlt: "Temporary abstract placeholder for a YouTube tutorial playlist collection",
-        status: "CURATED LINKS",
-      },
-      {
         title: "Premium & Subscription Courses Web Sites",
         category: "PAID LEARNING",
         description:
