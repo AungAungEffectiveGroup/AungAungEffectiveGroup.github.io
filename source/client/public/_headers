@@ -6,3 +6,6 @@
 
 /education/*.pdf
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
