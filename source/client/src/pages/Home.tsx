@@ -15,6 +15,7 @@ import {
   Plus,
 } from "lucide-react";
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
+import TrainingKnowledgeCTA from "@/components/site/TrainingKnowledgeCTA";
 import { services, projects, ebookCatalog } from "@/data/content";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { localize } from "@/data/language";
@@ -112,6 +113,7 @@ export default function Home() {
             : "EEG — 01 / ENGINEERED FOR TOMORROW"}
         </div>
       </section>
+      <TrainingKnowledgeCTA className="home-training-cta" />
       <section className="principles-strip">
         <div className="shell principles-inner">
           <div>
@@ -313,16 +315,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
-      <section className="shell tutorial-library-callout home-training-callout">
-        <div>
-          <span className="overline">{language === "my" ? "TRAINING / KNOWLEDGE SHARING" : "TRAINING / KNOWLEDGE SHARING"}</span>
-          <h2>{language === "my" ? "လက်တွေ့လေ့လာပါ။" : "Practical lessons."}<br /><em>{language === "my" ? "အသိပညာကို မျှဝေပါ။" : "Knowledge, shared."}</em></h2>
-          <p>{language === "my" ? "Tekla Structures အခမဲ့ video သင်ခန်းစာများနှင့် လက်ရှိ educational programmes များကို အစဉ်လိုက်လေ့လာပါ။" : "Explore the free Tekla Structures video series and current educational programmes."}</p>
-        </div>
-        <Link href="/training" className="button button-outline">
-          {language === "my" ? "Training အားလုံးကို ကြည့်ရန်" : "Explore Training"} <ArrowRight size={17} />
-        </Link>
       </section>
       <section className="work-section section">
         <div className="shell">

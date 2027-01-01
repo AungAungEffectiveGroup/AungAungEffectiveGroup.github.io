@@ -1,4 +1,5 @@
-import { Route, Switch } from "wouter";
+import { useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -17,13 +18,27 @@ import ResourceHub from "./pages/ResourceHub";
 import { resourcePages } from "./data/resourcePages";
 import NotFound from "./pages/NotFound";
 
+function normalizeStaticAlias(path: string) {
+  if (path === "/index.html") return "/";
+  return path.endsWith(".html") ? path.slice(0, -5) || "/" : path;
+}
+
 export default function App() {
+  const [location, setLocation] = useLocation();
+  const routeLocation = normalizeStaticAlias(location);
+
+  useEffect(() => {
+    if (location !== routeLocation) {
+      setLocation(`${routeLocation}${window.location.search}${window.location.hash}`, { replace: true });
+    }
+  }, [location, routeLocation, setLocation]);
+
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark" switchable>
         <LanguageProvider>
           <Layout>
-            <Switch>
+            <Switch location={routeLocation}>
               <Route path="/" component={Home} />
               <Route path="/projects" component={Projects} />
               <Route path="/books" component={Books} />
@@ -42,10 +57,6 @@ export default function App() {
               <Route path="/free-resources">
                 <ResourceHub page={resourcePages.free} />
               </Route>
-              <Route path="/index.html" component={Home} />
-              <Route path="/projects.html" component={Projects} />
-              <Route path="/books.html" component={Books} />
-              <Route path="/contact.html" component={Contact} />
               <Route path="/404" component={NotFound} />
               <Route component={NotFound} />
             </Switch>

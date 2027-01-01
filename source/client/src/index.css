@@ -3084,6 +3084,17 @@ img {
     grid-column: 2;
   }
 }
+@media (max-width: 380px) {
+  .power-user-volume-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .power-user-volume-cover {
+    width: min(100%, 190px);
+  }
+  .power-user-volume-copy {
+    min-width: 0;
+  }
+}
 
 .catalogue-buy {
   display: inline-flex;
@@ -4389,6 +4400,60 @@ img {
 .education-gallery-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
 .education-gallery-dots button { width: 7px; height: 7px; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: transparent; transition: transform .2s, background .2s, border-color .2s; }
 .education-gallery-dots button:hover, .education-gallery-dots button.is-selected { border-color: var(--copper); background: var(--copper); transform: scale(1.35); }
+
+.training-knowledge-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+  margin-block: 28px 46px;
+  padding: clamp(22px, 3.5vw, 40px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--copper);
+  background: var(--surface);
+}
+.training-knowledge-cta .overline { margin-bottom: 12px; color: var(--copper); }
+.training-knowledge-cta h2 { max-width: 700px; font-size: clamp(28px, 3.5vw, 46px); line-height: 1.07; }
+.training-knowledge-cta p { max-width: 60ch; margin-top: 13px; font-size: 12px; line-height: 1.75; }
+.training-knowledge-cta-actions { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.training-knowledge-cta-actions .button { width: 100%; min-height: 52px; justify-content: space-between; gap: 12px; text-align: left; }
+.training-knowledge-cta-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 0; color: var(--muted); font-size: 12px; }
+.training-knowledge-cta-all:hover { color: var(--copper); }
+.home-training-cta { margin-block: 28px 36px; }
+.books-training-cta { margin-top: 20px; margin-bottom: 42px; }
+.tekla-lesson-list-heading > a { min-height: 44px; padding-block: 10px; }
+
+@media (max-width: 800px) {
+  .home-ebooks-carousel { grid-template-columns: 46px minmax(0, 1fr) 46px; }
+  .home-ebooks-arrow { width: 44px; height: 44px; }
+}
+@media (max-width: 700px) {
+  .training-knowledge-cta { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-block: 24px 34px; padding: 23px 20px; }
+  .training-knowledge-cta h2 { font-size: clamp(28px, 8vw, 38px); }
+  .training-knowledge-cta-actions { width: 100%; }
+  .home-training-cta { margin-block: 20px 28px; }
+  .books-training-cta { margin-block: 18px 32px; }
+  .theme-button,
+  .mobile-toggle { width: 44px; height: 44px; padding: 0; }
+}
+@media (max-width: 560px) {
+  .catalogue-row { grid-template-columns: 34px minmax(0, 1fr) 44px 44px; gap: 8px; }
+  .catalogue-download { width: 44px; height: 44px; }
+  .catalogue-buy { min-height: 44px; padding-inline: 5px; }
+}
+@media (max-width: 700px) {
+  .hero,
+  .hero-inner { min-height: 460px; }
+  .hero-bottom { display: none; }
+}
+@media (min-width: 361px) and (max-width: 700px) {
+  .hero,
+  .hero-inner { min-height: 450px; }
+  .hero-buttons { flex-wrap: nowrap; gap: 8px; }
+  .hero-buttons .button { gap: 10px; padding-inline: 12px; white-space: nowrap; }
+  .hero-buttons .button-plain { padding-inline: 0; }
+}
+
 @media (max-width: 900px) {
   .education-gallery-item { flex-basis: 50%; }
 }

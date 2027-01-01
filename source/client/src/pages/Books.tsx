@@ -8,6 +8,7 @@ import {
   FileText,
 } from "lucide-react";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
+import TrainingKnowledgeCTA from "@/components/site/TrainingKnowledgeCTA";
 import Modal from "@/components/site/Modal";
 import { books, ebookCatalog, powerUserVolumes } from "@/data/content";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -81,6 +82,7 @@ export default function Books() {
         accent="Better thinking, built in."
         description="Practical guides for CAD, BIM, design technology and the people who use them every day."
       />
+      <TrainingKnowledgeCTA className="books-training-cta" />
 
       <section className="shell catalogue-section catalogue-section-top" id="catalogue">
         <div className="library-label">
@@ -162,6 +164,8 @@ export default function Books() {
             src={featuredBook.cover}
             alt={`${featuredBook.title} cover`}
             className="ebook-cover-image"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>
@@ -188,7 +192,7 @@ export default function Books() {
 
       <section className="shell paid-book-detail" id="book-02">
         <div className="paid-book-cover-wrap">
-          <img src={paidBook.cover} alt={`${paidBook.title} cover`} />
+          <img src={paidBook.cover} alt={`${paidBook.title} cover`} loading="lazy" decoding="async" />
         </div>
         <div className="paid-book-copy">
           <div className="library-label">
@@ -220,7 +224,7 @@ export default function Books() {
 
       <section className="shell paid-book-detail power-user-book-detail" id="book-03">
         <div className="paid-book-cover-wrap">
-          <img src={powerUserBook.cover} alt={`${powerUserBook.title} cover`} />
+          <img src={powerUserBook.cover} alt={`${powerUserBook.title} cover`} loading="lazy" decoding="async" />
         </div>
         <div className="paid-book-copy">
           <div className="library-label">
@@ -274,7 +278,7 @@ export default function Books() {
           {powerUserVolumes.map(volume => (
             <article className="power-user-volume-card" key={volume.number}>
               <div className="power-user-volume-cover">
-                <img src={volume.cover} alt={`${volume.title} cover`} />
+                <img src={volume.cover} alt={`${volume.title} cover`} loading="lazy" decoding="async" />
               </div>
               <div className="power-user-volume-copy">
                 <span className="ebook-kicker">{volume.number} / {volume.price ?? "PAID VERSION"}</span>
@@ -297,7 +301,7 @@ export default function Books() {
 
       <section className="shell paid-book-detail power-user-book-detail" id="book-04">
         <div className="paid-book-cover-wrap">
-          <img src={revitPowerUserBook.cover} alt={`${revitPowerUserBook.title} cover`} />
+          <img src={revitPowerUserBook.cover} alt={`${revitPowerUserBook.title} cover`} loading="lazy" decoding="async" />
         </div>
         <div className="paid-book-copy">
           <div className="library-label">
@@ -330,7 +334,7 @@ export default function Books() {
 
       <section className="shell paid-book-detail power-user-book-detail" id="book-15-1">
         <div className="paid-book-cover-wrap">
-          <img src={aiPractitionerBook.cover} alt={`${aiPractitionerBook.title} cover`} />
+          <img src={aiPractitionerBook.cover} alt={`${aiPractitionerBook.title} cover`} loading="lazy" decoding="async" />
         </div>
         <div className="paid-book-copy">
           <div className="library-label">
