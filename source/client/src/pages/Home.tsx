@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PageMeta, ProjectCTA } from "@/components/site/Layout";
 import TrainingKnowledgeCTA from "@/components/site/TrainingKnowledgeCTA";
+import PartnerSponsors from "@/components/site/PartnerSponsors";
 import { services, projects, ebookCatalog } from "@/data/content";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { localize } from "@/data/language";
@@ -403,6 +404,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <PartnerSponsors className="home-partner-sponsors" />
       <ProjectCTA />
     </>
   );

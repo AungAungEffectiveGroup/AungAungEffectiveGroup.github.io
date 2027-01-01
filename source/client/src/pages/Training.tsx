@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, BookOpen, PlayCircle } from "lucide-react";
 import { Link } from "wouter";
 import { PageHeading, PageMeta } from "@/components/site/Layout";
+import PartnerSponsors from "@/components/site/PartnerSponsors";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { teklaSeriesPath } from "@/data/teklaTraining";
 import { tekla2020PublishedLessonCount, tekla2020SeriesPath } from "@/data/tekla2020Training";
@@ -120,6 +121,7 @@ export default function Training() {
           {isMyanmar ? "eBook စာအုပ်များ" : "Explore eBooks"} <ArrowRight size={17} />
         </Link>
       </section>
+      <PartnerSponsors className="training-partner-sponsors" />
     </>
   );
 }
