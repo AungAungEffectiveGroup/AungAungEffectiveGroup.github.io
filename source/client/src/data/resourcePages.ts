@@ -18,12 +18,13 @@ export type BimLearningSource = {
   actionLabel: string;
 };
 
-export type BimYoutubeChannel = {
+export type BimYoutubeResource = {
+  software: string;
   name: string;
   focus: string;
-  level: string;
-  channelUrl: string;
-  playlistId: string;
+  level?: string;
+  resourceUrl: string;
+  playlistId?: string;
 };
 
 export type FreeResourceLink = {
@@ -83,7 +84,7 @@ export type ResourcePageContent = {
   cards: ResourceCard[];
   bimSoftware?: string[];
   bimSources?: BimLearningSource[];
-  bimYoutubeChannels?: BimYoutubeChannel[];
+  bimYoutubeResources?: BimYoutubeResource[];
   freeCategories?: FreeResourceCategory[];
   libraryDownloads?: ResourceDownload[];
   hatchGuide?: HatchGuideContent;
@@ -495,11 +496,11 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         title: "YouTube Free Tutorial and Training Video Playlist Collection",
         category: "FREE VIDEO LEARNING",
         description:
-          "A planned collection of useful free YouTube playlists for CAD, BIM, engineering software, project control and technical practice.",
-        details: ["Playlist links", "Topic categories", "Beginner to advanced paths"],
+          "Free YouTube playlists and channels for CAD, BIM and engineering software, grouped alphabetically by software.",
+        details: ["Playlists and channels", "Grouped by software", "Open video practice"],
         image: "/images/resource-placeholder-youtube.svg",
         imageAlt: "Temporary abstract placeholder for a YouTube tutorial playlist collection",
-        status: "CURATING",
+        status: "CURATED LINKS",
       },
       {
         title: "Premium & Subscription Courses Web Sites",
@@ -544,34 +545,127 @@ export const resourcePages: Record<string, ResourcePageContent> = {
         actionLabel: "Visit BIM Corner",
       },
     ],
-    bimYoutubeChannels: [
+    bimYoutubeResources: [
       {
-        name: "Balkan Architect",
-        focus: "Revit Architecture, modelling tips and workflow speed",
-        level: "Beginner to Intermediate",
-        channelUrl: "https://www.youtube.com/@balkanarchitect",
-        playlistId: "PL1n-0H6b0FkV4L2vgcydcLMjWdxohTJtw",
+        software: "AutoCAD",
+        name: "AutoLISP.To.Learn",
+        focus: "AutoLISP learning and automation resources for AutoCAD.",
+        resourceUrl: "https://youtube.com/playlist?list=PLHDpM0cGn6xJ34_5Eldfbs80IfVmTbioG&si=1mKST0VStHULqcKN",
+        playlistId: "PLHDpM0cGn6xJ34_5Eldfbs80IfVmTbioG",
       },
       {
+        software: "Dynamo",
         name: "Aussie BIM Guru",
         focus: "Dynamo, Python and Revit automation workflows",
         level: "Intermediate to Advanced",
-        channelUrl: "https://www.youtube.com/aussiebimguru",
+        resourceUrl: "https://www.youtube.com/aussiebimguru",
         playlistId: "PLBKwx9iS-Lun4z5igR9dCzTG3-GdNayq7",
       },
       {
-        name: "BIM Pure",
-        focus: "Revit families, standards, clean modelling and documentation",
-        level: "Beginner to Advanced",
-        channelUrl: "https://www.youtube.com/@BIMPure",
-        playlistId: "PLfskuxO2qb-lpqmAdJRtUIQxhRBMyNIyA",
+        software: "Dynamo",
+        name: "DynamoBIM",
+        focus: "Dynamo visual programming and BIM resources.",
+        resourceUrl: "https://youtube.com/@dynamobim7900?si=8o2eOFbXdPcjJ_VN",
       },
       {
+        software: "MicroStation",
+        name: "MicroStation Training",
+        focus: "MicroStation software training playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PL2A8A1C3167E4A4E6&si=GAixBeQKUGGJZNPj",
+        playlistId: "PL2A8A1C3167E4A4E6",
+      },
+      {
+        software: "Navisworks",
         name: "BIM Manager Pro",
         focus: "Navisworks coordination, clash detection and MEP modelling",
         level: "Intermediate",
-        channelUrl: "https://www.youtube.com/@BimManagerPro",
+        resourceUrl: "https://www.youtube.com/@BimManagerPro",
         playlistId: "PLtfWNjcPqhBeAgeqKmW0KGMf1XIadWGuD",
+      },
+      {
+        software: "Revit Architecture",
+        name: "Autodesk Revit Full Courses",
+        focus: "General Autodesk Revit course playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PLldoOFXblkpoKUXyXhIYEm3xSO_Rb4PZi&si=f0R-ZPytyUrq2krI",
+        playlistId: "PLldoOFXblkpoKUXyXhIYEm3xSO_Rb4PZi",
+      },
+      {
+        software: "Revit Architecture",
+        name: "Balkan Architect",
+        focus: "Revit Architecture, modelling tips and workflow speed",
+        level: "Beginner to Intermediate",
+        resourceUrl: "https://www.youtube.com/@balkanarchitect",
+        playlistId: "PL1n-0H6b0FkV4L2vgcydcLMjWdxohTJtw",
+      },
+      {
+        software: "Revit Architecture",
+        name: "BIM Pure",
+        focus: "Revit families, standards, clean modelling and documentation",
+        level: "Beginner to Advanced",
+        resourceUrl: "https://www.youtube.com/@BIMPure",
+        playlistId: "PLfskuxO2qb-lpqmAdJRtUIQxhRBMyNIyA",
+      },
+      {
+        software: "Revit Architecture",
+        name: "REVIT by Sayar U Aung Myat Kyaw",
+        focus: "Revit tutorials from Sayar U Aung Myat Kyaw.",
+        resourceUrl: "https://youtube.com/playlist?list=PLPZ7MYHL1rDNah6wijbktLykiKcQJbpsZ&si=akeEU1CetZueknXA",
+        playlistId: "PLPZ7MYHL1rDNah6wijbktLykiKcQJbpsZ",
+      },
+      {
+        software: "Revit Architecture",
+        name: "Revit Tutorial Lesson",
+        focus: "General Revit tutorial playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PLKSJSl-HsRA0sYak6pZiUz6IOGN72vG3c&si=2oHDYHo1b27FTxk3",
+        playlistId: "PLKSJSl-HsRA0sYak6pZiUz6IOGN72vG3c",
+      },
+      {
+        software: "Revit MEP",
+        name: "Basic Revit Modeling for ACMV",
+        focus: "Introductory Revit modelling for ACMV and MEP workflows.",
+        resourceUrl: "https://youtube.com/playlist?list=PLviTUmF7Xg97OCWnzjZEOiHPLnQj6MgOa&si=rLr5mWIx3mocy9gB",
+        playlistId: "PLviTUmF7Xg97OCWnzjZEOiHPLnQj6MgOa",
+      },
+      {
+        software: "Revit MEP",
+        name: "Basic Revit MEP Tutorial for Beginners",
+        focus: "Beginner-focused Revit MEP tutorial playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PLM7hlfS3Tn5iAiE2CCsh1v0goeuxzo5Ep&si=qGEtUIguFpApT1Lr",
+        playlistId: "PLM7hlfS3Tn5iAiE2CCsh1v0goeuxzo5Ep",
+      },
+      {
+        software: "Revit MEP",
+        name: "Revit MEP Full Tutorial",
+        focus: "Full Revit MEP tutorial playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PLCpgueQDWMF5fmGPOAyGoQbLfEkeNThLm&si=cwmy1M2K09XfT2w5",
+        playlistId: "PLCpgueQDWMF5fmGPOAyGoQbLfEkeNThLm",
+      },
+      {
+        software: "Revit Structure",
+        name: "Autodesk Revit Structure Tutorials for Beginners",
+        focus: "Beginner Revit Structure tutorial playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PLTscI_CLWNfAVpcjPEMlkxJhwsL0mjDU2&si=3GjesB94hRUgyvTx",
+        playlistId: "PLTscI_CLWNfAVpcjPEMlkxJhwsL0mjDU2",
+      },
+      {
+        software: "Tekla Structures",
+        name: "Maurice Dimba",
+        focus: "BIM, design and steel detailing tutorials.",
+        resourceUrl: "https://youtube.com/@mauricedimba?si=mQiM26gVfY6fKYlp",
+      },
+      {
+        software: "Tekla Structures",
+        name: "TEKLA Structures Basic Training Tutorials",
+        focus: "Basic Tekla Structures training playlist.",
+        resourceUrl: "https://youtube.com/playlist?list=PL9D25F37A6DFFA4C5&si=B7r_GGad-qiRQwrX",
+        playlistId: "PL9D25F37A6DFFA4C5",
+      },
+      {
+        software: "V-Ray for SketchUp",
+        name: "V-Ray for SketchUp Tutorials",
+        focus: "V-Ray rendering tutorials for SketchUp.",
+        resourceUrl: "https://youtube.com/playlist?list=PLE2F8B612F375E98E&si=QdibZy3GfiPBIAEf",
+        playlistId: "PLE2F8B612F375E98E",
       },
     ],
   },

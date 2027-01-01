@@ -2,22 +2,22 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowUpRight, Check, ChevronDown, Download, ExternalLink, PlayCircle, Search, Terminal, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta, PageHeading, ProjectCTA } from "@/components/site/Layout";
-import type { BimYoutubeChannel, FreeResourceCategory, HatchGuideContent, HatchTroubleshootItem, ResourcePageContent } from "@/data/resourcePages";
+import type { BimYoutubeResource, FreeResourceCategory, HatchGuideContent, HatchTroubleshootItem, ResourcePageContent } from "@/data/resourcePages";
 
 function isConfiguredPlaylist(playlistId: string) {
   return playlistId && !playlistId.startsWith("REPLACE_");
 }
 
-function BimPlaylistPlayer({ channel }: { channel: BimYoutubeChannel }) {
-  const configured = isConfiguredPlaylist(channel.playlistId);
+function BimPlaylistPlayer({ resource }: { resource: BimYoutubeResource }) {
+  const configured = isConfiguredPlaylist(resource.playlistId ?? "");
 
   return (
     <article className="bim-playlist-card">
       <div className="bim-playlist-player">
         {configured ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/videoseries?list=${channel.playlistId}&rel=0&modestbranding=1&playsinline=1`}
-            title={`${channel.name} BIM learning playlist`}
+            src={`https://www.youtube-nocookie.com/embed/videoseries?list=${resource.playlistId}&rel=0&modestbranding=1&playsinline=1`}
+            title={`${resource.name} ${resource.software} learning playlist`}
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -25,19 +25,19 @@ function BimPlaylistPlayer({ channel }: { channel: BimYoutubeChannel }) {
         ) : (
           <div className="bim-playlist-placeholder">
             <PlayCircle size={28} />
-            <strong>Playlist embed ready</strong>
-            <span>Add a verified public playlist ID in the resource data file.</span>
+            <strong>YouTube channel</strong>
+            <span>{resource.focus}</span>
           </div>
         )}
       </div>
       <div className="bim-playlist-body">
         <div>
-          <span className="overline">{channel.level}</span>
-          <h3>{channel.name}</h3>
+          <span className="overline">{resource.level ? `${resource.software} · ${resource.level}` : resource.software}</span>
+          <h3>{resource.name}</h3>
         </div>
-        <p>{channel.focus}</p>
-        <a className="text-link" href={channel.channelUrl} target="_blank" rel="noreferrer">
-          Open YouTube channel <ArrowUpRight size={16} />
+        <p>{resource.focus}</p>
+        <a className="text-link" href={resource.resourceUrl} target="_blank" rel="noreferrer">
+          {configured ? "Open YouTube playlist" : "Open YouTube channel"} <ArrowUpRight size={16} />
         </a>
       </div>
     </article>
@@ -131,36 +131,38 @@ function FreeResourceCategories({ categories }: { categories: FreeResourceCatego
   );
 }
 
-function BimPlaylistLibrary({ channels }: { channels: BimYoutubeChannel[] }) {
+function BimPlaylistLibrary({ resources }: { resources: BimYoutubeResource[] }) {
   const [query, setQuery] = useState("");
-  const [activeLevel, setActiveLevel] = useState("ALL");
-  const levels = ["ALL", ...Array.from(new Set(channels.map(channel => channel.level)))];
+  const [activeSoftware, setActiveSoftware] = useState("ALL");
+  const softwareNames = Array.from(new Set(resources.map(resource => resource.software))).sort((a, b) => a.localeCompare(b));
   const normalizedQuery = query.trim().toLowerCase();
-  const filteredChannels = channels.filter(channel => {
-    const matchesLevel = activeLevel === "ALL" || channel.level === activeLevel;
-    const matchesQuery = !normalizedQuery || [channel.name, channel.focus, channel.level].join(" ").toLowerCase().includes(normalizedQuery);
-    return matchesLevel && matchesQuery;
-  });
+  const filteredResources = [...resources]
+    .sort((a, b) => a.software.localeCompare(b.software) || a.name.localeCompare(b.name))
+    .filter(resource => {
+      const matchesSoftware = activeSoftware === "ALL" || resource.software === activeSoftware;
+      const matchesQuery = !normalizedQuery || [resource.software, resource.name, resource.focus, resource.level ?? ""].join(" ").toLowerCase().includes(normalizedQuery);
+      return matchesSoftware && matchesQuery;
+    });
 
   return (
     <>
       <div className="resource-search-toolbar bim-playlist-toolbar">
         <label className="resource-search">
           <Search size={16} aria-hidden="true" />
-          <span className="sr-only">Search BIM YouTube channels</span>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search Revit, Dynamo, Navisworks or channel" />
+          <span className="sr-only">Search YouTube learning resources</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search AutoCAD, Revit, Tekla or channel" />
         </label>
-        <div className="resource-filter-tabs" role="group" aria-label="Filter BIM YouTube playlists by level">
-          {levels.map(level => (
-            <button type="button" className={activeLevel === level ? "is-active" : ""} onClick={() => setActiveLevel(level)} key={level}>
-              {level === "ALL" ? "All levels" : level}
+        <div className="resource-filter-tabs" role="group" aria-label="Filter YouTube learning resources by software">
+          {["ALL", ...softwareNames].map(software => (
+            <button type="button" className={activeSoftware === software ? "is-active" : ""} onClick={() => setActiveSoftware(software)} key={software}>
+              {software === "ALL" ? "All software" : software}
             </button>
           ))}
         </div>
       </div>
       <div className="bim-playlist-grid">
-        {filteredChannels.map(channel => <BimPlaylistPlayer channel={channel} key={channel.name} />)}
-        {filteredChannels.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
+        {filteredResources.map(resource => <BimPlaylistPlayer resource={resource} key={`${resource.software}-${resource.name}`} />)}
+        {filteredResources.length === 0 && <p className="resource-empty">Result မတွေ့ပါ</p>}
       </div>
     </>
   );
@@ -360,7 +362,7 @@ function HatchPatternGuide({ guide }: { guide: HatchGuideContent }) {
 }
 
 export default function ResourceHub({ page }: { page: ResourcePageContent }) {
-  const hasBimLearning = Boolean(page.bimSoftware && page.bimSources && page.bimYoutubeChannels);
+  const hasBimLearning = Boolean(page.bimSoftware && page.bimSources && page.bimYoutubeResources);
 
   return (
     <>
@@ -459,10 +461,10 @@ export default function ResourceHub({ page }: { page: ResourcePageContent }) {
                 <h2>Learn through guided video practice.</h2>
               </div>
               <p>
-                Playlist embeds use YouTube’s privacy-enhanced host. A player appears after a verified public playlist ID is added; channel URLs remain available for browsing in the meantime.
+                Browse playlists and channels grouped alphabetically by software. Playlist players use YouTube’s privacy-enhanced host; channel links open on YouTube.
               </p>
             </div>
-            {page.bimYoutubeChannels && <BimPlaylistLibrary channels={page.bimYoutubeChannels} />}
+            {page.bimYoutubeResources && <BimPlaylistLibrary resources={page.bimYoutubeResources} />}
           </section>
         )}
 
