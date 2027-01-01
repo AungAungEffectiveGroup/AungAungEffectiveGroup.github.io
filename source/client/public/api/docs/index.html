@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Information API — Effective Engineering Group</title>
+    <meta name="description" content="Documentation for the public, read-only Effective Engineering Group site-information API." />
+  </head>
+  <body>
+    <main>
+      <h1>Site Information API</h1>
+      <p>This public, read-only API returns basic metadata about the Effective Engineering Group website. It is served as a static JSON resource and requires no authentication.</p>
+      <h2>Endpoint</h2>
+      <p><code>GET https://effectivegroup.org/api/site-info.json</code></p>
+      <h2>Successful response</h2>
+      <pre><code>{
+  "name": "Effective Engineering Group",
+  "url": "https://effectivegroup.org/",
+  "description": "Public website information for Effective Engineering Group, including engineering, CAD, training, and eBook resources.",
+  "apiVersion": "1.0.0",
+  "languages": ["en", "my"]
+}</code></pre>
+      <h2>OpenAPI specification</h2>
+      <p><a href="/api/openapi.json">View the OpenAPI 3.1 specification</a>.</p>
+    </main>
+  </body>
+</html>

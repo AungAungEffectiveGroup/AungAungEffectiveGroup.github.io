@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Effective Engineering Group Site Information API",
+    "version": "1.0.0",
+    "description": "A public, read-only API that returns basic metadata about the Effective Engineering Group website. The endpoint is served as a static JSON resource and requires no authentication."
+  },
+  "servers": [
+    {
+      "url": "https://effectivegroup.org"
+    }
+  ],
+  "paths": {
+    "/api/site-info.json": {
+      "get": {
+        "operationId": "getSiteInformation",
+        "summary": "Get public site information",
+        "description": "Returns the public name, canonical URL, summary, API version, and supported language codes for the website.",
+        "responses": {
+          "200": {
+            "description": "Site information returned successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteInformation"
+                },
+                "example": {
+                  "name": "Effective Engineering Group",
+                  "url": "https://effectivegroup.org/",
+                  "description": "Public website information for Effective Engineering Group, including engineering, CAD, training, and eBook resources.",
+                  "apiVersion": "1.0.0",
+                  "languages": ["en", "my"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SiteInformation": {
+        "type": "object",
+        "required": ["name", "url", "description", "apiVersion", "languages"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The public name of the website publisher."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The canonical website URL."
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the publisher's website and resources."
+          },
+          "apiVersion": {
+            "type": "string",
+            "description": "The version of this site-information API."
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Language codes used by the public site."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

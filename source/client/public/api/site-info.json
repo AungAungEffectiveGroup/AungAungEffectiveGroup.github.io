@@ -1,0 +1,7 @@
+{
+  "name": "Effective Engineering Group",
+  "url": "https://effectivegroup.org/",
+  "description": "Public website information for Effective Engineering Group, including engineering, CAD, training, and eBook resources.",
+  "apiVersion": "1.0.0",
+  "languages": ["en", "my"]
+}
